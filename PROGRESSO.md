@@ -6,13 +6,59 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 |---|---|---|
 | 1 — Estrutura, `.gitignore` e cópia das amostras | concluída | 2026-12-16 |
 | 2 — Parser do cabeçalho | concluída | 2026-12-16 |
-| 3 — Análise estrutural | pendente | — |
+| 3 — Análise estrutural | concluída | 2026-12-16 |
 | 4 — Spike de descriptografia | pendente | — |
 | 5 — Mapeamento por diferença | pendente | — |
 | 6 — Exportador | pendente | — |
 | 7 — Site local | pendente | — |
 
 ## Registro
+
+### 2026-12-16 — Etapa 3: análise estrutural do binário
+
+**O que foi feito**
+
+- `rdr2save/analise.py`: análise sem descriptografar, sempre lendo os saves em `"rb"`:
+  - campos da região `0x100`: zeros em `0x100`, data Unix (`u32` BE) em `0x104`, `u32` zero em `0x108` e checksum em `0x10C`, recalculado e conferido (`checksum_cabecalho`);
+  - entropia por janela de 4 KB e por região de 64 KB;
+  - blocos de 16 bytes repetidos, com contagem, primeiro e último offset e maior sequência. Os blocos aparecem só como rótulos `R1`, `R2`… e nunca como bytes;
+  - prova de alinhamento (`repeticoes_desalinhadas`): conta janelas desalinhadas que se repetem sem que o par de blocos alinhados se repita;
+  - comparação bloco a bloco (`comparar`): regiões alteradas quando os tamanhos são iguais, e alinhamento por âncoras (blocos únicos nos dois arquivos) quando há dados inseridos ou movidos.
+- CLI `python -m rdr2save.analise samples/` gera em `relatorios/` (ignorado pelo git) um `mapa_<save>.md` por conteúdo distinto, os `diff_*.md` dos três pares do plano e um `indice.md`. A escrita passa por `validar_destino` (regra 1).
+- `docs/FORMATO.md` ganhou as seções Região `0x100`, Corpo cifrado, Evidências de ECB, Mapa de mudanças, Fontes públicas consultadas e Hipóteses levadas para a etapa 4.
+- Principais conclusões (detalhes e evidências no `FORMATO.md`):
+  - **`0x10C` é um checksum joaat encadeado** do marcador e dos 8 bytes de `0x104`. O método veio do código público do HTOS, e a nossa implementação reproduz o valor nas **11 de 11** amostras.
+  - **`0x104` é a data do save em segundos Unix**, de 46 a 55 s antes do horário do título.
+  - **O corpo (`0x110` até o fim) é uma cifra de bloco determinística alinhada a 16 bytes, com a mesma chave em todos os saves.** Nenhuma repetição fora do alinhamento, e 324 blocos cifrados se repetem nas 6 amostras distintas, inclusive de jogadas diferentes.
+  - Na jogada atual, o "bloco P" forma uma sequência de exatamente 64 KiB. Entre `30000` e `30001`, o corpo só começa a mudar em `0x10680`.
+  - Entre saves de tamanhos diferentes (`30000` × `30015`), 75,7% dos blocos reaparecem deslocados por blocos inteiros. O texto plano deve ser dividido em seções com tamanho múltiplo de 16 (hipótese).
+
+**Arquivos criados ou alterados**
+
+`rdr2save/analise.py`, `tests/test_analise.py`, `docs/FORMATO.md`, `PLANO.md` (status) e `PROGRESSO.md`. Fora do git: `relatorios/` (mapas, diffs e índice).
+
+**Como foi validado** (critério "pronto quando" da etapa 3)
+
+| Critério | Resultado |
+|---|---|
+| `python -m rdr2save.analise samples/` | gerou `relatorios/mapa_<save>.md` para as 6 amostras distintas (os `.bak` idênticos aparecem só no índice), 3 `diff_*.md` e o `indice.md`, em cerca de 3 s. `git check-ignore relatorios/indice.md` devolve o caminho. |
+| `FORMATO.md` com as seções Cabeçalho, Região `0x100`, Corpo cifrado, Evidências de ECB e Fontes públicas consultadas | presentes, cada item marcado CONFIRMADO (com teste ou relatório) ou HIPÓTESE (com o que falta). |
+| `pytest tests/test_analise.py` confirma que todo bloco repetido está alinhado a 16 bytes | **16 passed**. `test_amostras_blocos_repetidos_alinhados` verifica o alinhamento e zero repetições desalinhadas nas 6 amostras. Os testes sintéticos mostram que o método detecta repetição desalinhada quando ela existe e que a comparação acha inserções de blocos. |
+| Suíte completa | `pytest`: **64 passed**; a guarda do `conftest.py` não acusou mudança na pasta de saves. |
+
+**Problemas e decisões**
+
+- **Fonte pública com a chave:** o `rstar_crypt.py` do HTOS (GPL-3.0) traz a chave AES de PC. O código foi lido com os bytes da chave mascarados na saída. A chave **não** foi copiada, gravada nem usada: testar a chave é a hipótese 1 da etapa 4, e a distribuição dela segue a regra 5. Do HTOS vieram só a descrição do método (offsets, joaat, `RSAV`, `CHKS`). O código do projeto é nosso, e o joaat é o algoritmo público de Jenkins, sem cópia de código GPL.
+- A semente fixa do joaat dos blocos `CHKS` aparece no código público, mas ficou fora do `FORMATO.md` por cautela. Ela só importa na etapa 4.
+- A página do deepwiki sobre o HTOS recusou o acesso automático (HTTP 429). O código foi lido direto no GitHub, com `gh api`.
+- Na prova de alinhamento, os deslocamentos de 1–3 e 13–15 bytes dão coincidências esperadas ao acaso (cerca de 1 em 256 por par de blocos vizinhos). Por isso o teste usa os deslocamentos de 4–12, em que uma coincidência tem chance de 2⁻³².
+- Os relatórios ficam fora do git, mas também não trazem bytes: os blocos viram rótulos, e um teste confirma que os blocos mais comuns não aparecem em hex. Os asserts dos testes com amostras reais também não imprimem bytes quando falham.
+- A data em `0x104` difere do título em cerca de 50 s. A causa (outro relógio) ficou como hipótese.
+
+**O que ficou para depois**
+
+- Etapa 4 (spike de descriptografia). A hipótese mais barata é a chave da fonte pública, validada contra o bloco Z. Ela só será testada com o seu aval, porque envolve usar uma chave de terceiros (pergunta registrada em "Perguntas pendentes" do PLANO.md).
+- A etapa 6 continua liberada só com o cabeçalho.
 
 ### 2026-12-16 — Etapa 2: parser do cabeçalho
 

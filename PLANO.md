@@ -214,7 +214,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
   - Cada achado entra no `FORMATO.md` como CONFIRMADO, com o comando que o reproduz, ou como HIPÓTESE.
 - **Depende de:** 1 (pode andar em paralelo com a 2).
 - **Pronto quando:** `python -m rdr2save.analise samples/` gera `relatorios/mapa_<save>.md`, ignorado pelo git, com as tabelas de entropia e repetição. O `FORMATO.md` tem as seções Cabeçalho, Região `0x100`, Corpo cifrado, Evidências de ECB e Fontes públicas consultadas, cada item marcado CONFIRMADO ou HIPÓTESE. `pytest tests/test_analise.py` confirma de novo que todo bloco repetido está alinhado a 16 bytes.
-- **Esforço:** M · **Status:** pendente
+- **Esforço:** M · **Status:** concluída em 2026-12-16 (16 testes novos, 64 na suíte; checksum de `0x10C` e alinhamento ECB confirmados; detalhes em [PROGRESSO.md](PROGRESSO.md) e `docs/FORMATO.md`).
 
 ### Etapa 4 — SPIKE de descriptografia e descompressão (com limite de tempo)
 - **Objetivo:** chegar a um texto plano legível do corpo do save, testando uma hipótese de cada vez.
@@ -311,4 +311,6 @@ Itens combinados para o futuro. Nenhum deles entra antes do MVP, mas o desenho a
 
 ## Perguntas pendentes
 
-Nenhuma. A próxima sessão começa pela etapa 3 (a etapa 6 já pode começar só com o cabeçalho).
+- **Etapa 4, hipótese 1:** a fonte pública HTOS publica a chave AES de PC. Posso testá-la contra o bloco Z (só leitura, chave guardada em `keys/`, fora do git) antes de qualquer leitura do `RDR2.exe`? A decisão 3 só autoriza ler o executável.
+
+A próxima sessão começa pela etapa 4. A etapa 6 já pode começar só com o cabeçalho.
