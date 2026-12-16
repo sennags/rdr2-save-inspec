@@ -1,0 +1,37 @@
+# saves e outros arquivos da pasta Profiles (regras 1, 2 e 5)
+samples/*
+!samples/LEIAME.md
+SRDR3*
+PRDR3*
+*.bak
+cloudsavedata.dat
+Player
+ProfileSettings
+cfg.dat
+KeyMappings
+
+# chave, executável e bibliotecas do jogo
+keys/
+*.exe
+*.dll
+*.key
+
+# dados derivados dos saves
+dumps/
+relatorios/
+*.bin
+progresso.json
+
+# configuração local (caminhos, ID do perfil)
+config.local.toml
+
+# ferramentas locais
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.log
+.claude/settings.local.json
+.vscode/
+.idea/
+capturas/
