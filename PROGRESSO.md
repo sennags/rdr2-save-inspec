@@ -7,12 +7,59 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 | 1 — Estrutura, `.gitignore` e cópia das amostras | concluída | 2026-12-16 |
 | 2 — Parser do cabeçalho | concluída | 2026-12-16 |
 | 3 — Análise estrutural | concluída | 2026-12-16 |
-| 4 — Spike de descriptografia | pendente | — |
+| 4 — Spike de descriptografia | concluída (sucesso) | 2026-12-16 |
 | 5 — Mapeamento por diferença | pendente | — |
 | 6 — Exportador | pendente | — |
 | 7 — Site local | pendente | — |
 
 ## Registro
+
+### 2026-12-16 — Etapa 4: spike de descriptografia
+
+**O que foi feito**
+
+- **Chave:** a pergunta pendente sobre a chave da fonte HTOS ficou sem resposta, então segui pelo caminho já autorizado pela decisão 3: procurar a chave no `RDR2.exe` local, só lendo o arquivo. Cada janela de 32 bytes das seções de dados do PE (`.data`, `.rdata`, `_RDATA`) foi testada como chave AES-256 contra o bloco Z. **Uma única** candidata, na seção `.data`, cifra 16 zeros no bloco Z, em cerca de 25 s. A chave da fonte pública não foi baixada nem usada.
+- **Descriptografia:** o corpo é AES-256-ECB a partir de `0x110`, **sem compressão**. O bloco Z vira 16 zeros, e o bloco P vira 16 bytes `FF`: é um buffer de 64 KiB de `FF` na seção `CODE`, que só aparece na jogada atual.
+- **Estrutura do texto plano:** marca `RSAV` (versão 3), tabela de seções e 10 seções contíguas (`CODE`, `S000`…`S008`), cada uma com marca de início, um contêiner PSO da RAGE (`PSIN`, `PMAP`, `PSCH`, `PSIG`, `CHKS`), preenchimento `0x70` e marca de fim (`ENDC`/`ENDS`). A última marca termina exatamente no fim do arquivo. Isso explica os achados da etapa 3: o "último bloco repetido" é a marca `ENDS`, e os deslocamentos por blocos inteiros vêm das seções completadas até múltiplo de 16.
+- **Achados para a etapa 5:** entre saves seguidos sem ação, **só a seção `CODE` muda** (5.614 bytes em `30000` × `30001`; 3.161 em `30003` × `30004`). O esquema `PSCH` das seções `S` é idêntico em todas as amostras, inclusive de jogadas diferentes. O hash de cada entrada da tabela aparece no índice do `PSCH` da própria seção (45 de 45).
+- `rdr2save/crypto.py` (**versionado**): carrega a chave de `keys/`, valida pelo bloco Z, descriptografa, lê a tabela `RSAV`, confere o contêiner inteiro (`verificar_estrutura`) e grava o dump em `dumps/` por `validar_destino`. O CLI imprime só offsets, tamanhos, contagens e entropia.
+- `rdr2save/localizar_chave.py` (**local, fora do git** via `.git/info/exclude`): a rotina de busca no executável. Ela grava `keys/rdr2_pc.key` e `keys/rdr2_pc.json` (seção, offset, SHA-1 e tamanho do executável), sem imprimir a chave. Pela decisão da regra 5 no fim desta etapa, ela fica só local.
+- **Proteções novas:**
+  - `validar_destino` aceita pastas proibidas extras, e `protecoes_locais()` acrescenta a pasta do jogo. Toda escrita nova (dump e chave) recusa a pasta de saves, qualquer `Profiles` e a pasta do jogo.
+  - O `conftest.py` também confere o tamanho e a data do executável no início e no fim da suíte.
+  - O hook de commit lê `keys/*.key` e recusa arquivos ou mensagens com a chave em forma bruta, em hex (com ou sem separadores, `0x`, `\x`) ou em base64, sem mostrá-la.
+- `docs/FORMATO.md`: as hipóteses da etapa 3 que a descriptografia confirmou mudaram de status, e entraram as seções Spike, Texto plano (contêiner RSAV) e Hipóteses levadas para a etapa 5.
+- Dependência nova: `cryptography` (PyPI), no `pyproject.toml` e no `.venv`.
+
+**Arquivos criados ou alterados**
+
+Versionados: `rdr2save/crypto.py`, `rdr2save/copiar_amostras.py` (`validar_destino` com pastas proibidas, `Config.executavel`, `protecoes_locais`), `tools/verificar_commit.py`, `tests/test_crypto.py`, `tests/test_somente_leitura.py`, `tests/test_verificar_commit.py`, `tests/conftest.py`, `pyproject.toml`, `docs/FORMATO.md`, `README.md`, `PLANO.md` e `PROGRESSO.md`. Locais (fora do git): `rdr2save/localizar_chave.py`, `tests/test_localizar_chave.py`, `.git/info/exclude`, `keys/rdr2_pc.key`, `keys/rdr2_pc.json` e `dumps/`.
+
+**Como foi validado** (critério "pronto quando (sucesso)" da etapa 4)
+
+| Critério | Resultado |
+|---|---|
+| `pytest tests/test_crypto.py` mostra que o bloco conhecido descriptografa para `00×16` | **16 passed**. `test_bloco_z_vira_16_zeros` confere as 6 amostras distintas; `test_bloco_p_vira_preenchimento_ff` confere o bloco P nas 3 da jogada atual. |
+| `python -m rdr2save.crypto samples/…SRDR30015 --dump dumps/` gera um arquivo com estrutura visível (tags ou strings ASCII, entropia < 6 nas regiões de dados) | gerou `dumps/2026-12-10_SRDR30015.bin` (790.832 bytes, ignorado pelo git). Saída: marca `RSAV`, versão 3, 10 seções com os 5 blocos PSO cada, `entropia_corpo` 4,502, `entropia_max_psin` 5,609, 1.038 strings ASCII e `problemas: []`. Nas 6 amostras distintas, a entropia máxima de um `PSIN` vai de 5,0 a 5,61 (`test_amostras_texto_plano_com_entropia_de_dados`). |
+| Estrutura nas 11 amostras | `test_amostras_estrutura_rsav_completa`: a chave confere pelo bloco Z e `verificar_estrutura` não acusa nada. |
+| Localizador | `tests/test_localizar_chave.py` (local): **5 passed** com `RDR2_TESTAR_EXE=1`, inclusive `test_exe_real_tem_uma_unica_candidata`. Nos testes sintéticos, o executável e a amostra só são abertos em `"rb"`, e a gravação fica só em `keys/`. |
+| A chave não vaza | `test_chave_nao_aparece_em_arquivos_versionados` procura a chave (bruta, hex, base64 e hex sem separadores) em todos os arquivos versionados; o hook recusa a chave (`test_hook_recusa_chave_de_keys`, `test_chave_em_varias_formas_e_recusada`). Nenhuma saída de comando imprime a chave. |
+| Suíte completa | `pytest`: **91 passed, 1 skipped** (o teste com o executável real, que só roda com `RDR2_TESTAR_EXE=1`). As guardas do `conftest.py` não acusaram mudança na pasta de saves nem no executável. |
+
+**Problemas e decisões**
+
+- **Pergunta pendente sobre a chave do HTOS:** não foi preciso respondê-la. O caminho autorizado (executável local) deu certo na primeira varredura.
+- **Publicar a rotina de busca?** Decisão sua no fim da etapa (regra 5): **fica só local.** `localizar_chave.py` e o teste dela seguem fora do git via `.git/info/exclude`. O `crypto.py` publicado não sabe achar a chave, só usá-la.
+- **Não ficam no repositório:** o offset da chave no executável fica só em `keys/rdr2_pc.json`, porque publicá-lo equivale a publicar a rotina; e os hashes das estruturas do esquema ficam fora do `FORMATO.md`, como bytes do save (regra 5).
+- O hash do rodapé `CHKS` não foi verificado. O plano só pede documentação, e não reescrevemos saves.
+- A instalação do pacote `cryptography` veio do PyPI. A busca leva cerca de 6 µs por candidata; a varredura das seções de dados testa cerca de 4 milhões de janelas, porque as que repetem demais os bytes são puladas antes.
+- O `sys.stdout.reconfigure` dos CLIs novos só roda quando existe, para os testes poderem capturar a saída com `StringIO`.
+- Comandos das verificações pontuais citadas no `FORMATO.md` (hash da tabela no `PSCH`, esquemas iguais entre amostras, diff por seção): feitos com `crypto.ler_rsav` e `crypto.descriptografar` num script descartável. Eles viram código na etapa 5, junto com o diff por seção.
+
+**O que ficou para depois**
+
+- **Decisão sua:** publicar ou não a rotina que acha a chave (veja "Perguntas pendentes" no PLANO.md).
+- Etapa 5: decodificar `PSCH`/`PMAP` e mapear campos com pares de saves (o protocolo com o passo a passo para você jogar vem nessa etapa). A etapa 6 já pode começar só com o cabeçalho.
 
 ### 2026-12-16 — Etapa 3: análise estrutural do binário
 

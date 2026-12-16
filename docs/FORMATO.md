@@ -40,14 +40,14 @@ Os 16 bytes de `0x100` a `0x10F` ficam fora da cifra. Todos os campos são big-e
 | Não há texto legível nem tags ASCII no corpo; a entropia do corpo inteiro fica entre 7,68 e 7,72 bits/byte | **CONFIRMADO** nas 6 amostras distintas | `relatorios/mapa_*.md`, seção Geral |
 | A entropia abaixo de 8 vem só de blocos cifrados repetidos: 45–46,5% dos blocos do corpo são cópias de outro bloco do mesmo arquivo; nas janelas de 64 KB sem repetição a entropia chega a 7,997 | **CONFIRMADO** | `relatorios/mapa_*.md`, seções "Blocos repetidos" e "Mapa por 64 KB" |
 | O bloco mais frequente (rótulo **R1**, o "bloco Z") aparece de 8.355 a 10.965 vezes por arquivo, espalhado pelo corpo todo, com sequências de até 483 blocos | **CONFIRMADO** | idem, tabela de blocos repetidos |
-| O bloco Z é a cifra de 16 bytes zero | **HIPÓTESE** forte | é o bloco mais comum, aparece em sequências longas e é o mesmo em todas as amostras. Confirmação na etapa 4 (texto plano conhecido) |
+| O bloco Z é a cifra de 16 bytes zero | **CONFIRMADO** (etapa 4) | descriptografado, vira 16 bytes `00` nas 6 amostras distintas: `tests/test_crypto.py::test_bloco_z_vira_16_zeros` |
 | Na jogada atual (`30000`, `30001`, `30015`) o segundo bloco mais frequente (**R2**, o "bloco P") forma uma sequência de **exatamente 4.096 blocos (64 KiB)**, terminando em `0x11010` (`30000`/`30001`) e `0x11020` (`30015`). Nas outras jogadas o mesmo bloco aparece só 345–390 vezes, em sequências de até 14 | **CONFIRMADO** | `relatorios/mapa_*.md` (coluna "Maior sequência") |
-| O bloco P é um buffer de 64 KiB preenchido com um valor constante (preenchimento ou área reservada) | **HIPÓTESE** | o tamanho exato de 64 KiB sugere um buffer fixo; falta o texto plano |
+| O bloco P é um buffer de 64 KiB preenchido com um valor constante | **CONFIRMADO** (etapa 4): são 65.536 bytes `FF` no `PSIN` da seção `CODE`, a `0x2E0` do início do `PSIN`, nas 3 amostras da jogada atual; nas amostras das outras jogadas não há sequência de `FF` desse tamanho. O significado (vetor ainda não usado, iniciado com −1?) é **HIPÓTESE** | `test_bloco_p_vira_preenchimento_ff`; seção "Texto plano" abaixo |
 | O primeiro bloco do corpo (`0x110`) é igual entre saves **do mesmo tamanho** e diferente entre saves de tamanhos diferentes | **CONFIRMADO** nas 6 amostras distintas | relatórios `diff_*.md` ("primeiro bloco do corpo igual") |
-| O primeiro bloco de texto plano começa com a marca `RSAV` e traz um campo que depende do tamanho dos dados | **HIPÓTESE** | a marca vem da fonte pública HTOS; a dependência do tamanho é a explicação mais simples para o item anterior. Confirmação na etapa 4 |
+| O primeiro bloco de texto plano começa com a marca `RSAV` e traz um campo que depende do tamanho dos dados | **CONFIRMADO** (etapa 4): o bloco tem a marca, a versão, o offset e o **tamanho** da seção `CODE` | `test_amostras_estrutura_rsav_completa`; seção "Texto plano" abaixo |
 | Não há área vazia no fim do arquivo (a fonte HTOS menciona espaço vazio no fim de autosaves) | **CONFIRMADO** nas 6 amostras, inclusive o autosave `30015`: o último bloco não é zero literal e não forma sequência com o penúltimo | `test_amostras_corpo_sem_tags_e_sem_cauda_vazia` |
 | As tags `RSAV`, `CHKS` e `PSIN` não aparecem em claro no corpo | **CONFIRMADO** nas 6 amostras | idem |
-| O último bloco do arquivo também aparece em outros pontos do corpo (9 vezes no `30000`) | **CONFIRMADO** no `30000`; significado **HIPÓTESE** (preenchimento final ou rodapé que se repete no fim de cada seção) | observado ao escrever o teste acima; confirmar na etapa 4 |
+| O último bloco do arquivo também aparece em outros pontos do corpo (9 vezes no `30000`) | **CONFIRMADO**, e explicado na etapa 4: é a marca de fim `ENDS` (mais 12 zeros), que fecha cada uma das 9 seções `S000`–`S008` | seção "Texto plano" abaixo |
 
 ## Evidências de ECB
 
@@ -60,8 +60,8 @@ O corpo se comporta como uma cifra de bloco de 128 bits determinística, aplicad
 | A mesma chave vale para todos os saves, sem IV ou sal por arquivo | **CONFIRMADO** | 324 blocos cifrados se repetem em **todas** as 6 amostras distintas, inclusive de jogadas diferentes (`relatorios/indice.md`; `test_amostras_compartilham_blocos_repetidos`). Uma coincidência ao acaso de 128 bits é impossível na prática |
 | Saves gravados em sequência mudam pouco: `30000` × `30001` (3 s): 1.974 de 49.337 blocos (4,0%); `30003` × `30004` (5 s): 1.369 de 48.899 (2,8%) | **CONFIRMADO** | `relatorios/diff_SRDR30000_x_SRDR30001.md` e `diff_SRDR30003_x_SRDR30004.md`; `test_par_30000_30001` |
 | Mudar dados no meio desloca o resto por blocos inteiros: entre `30000` e `30015` (tamanhos diferentes, +90 blocos), 75,7% dos blocos de `30000` reaparecem em `30015`, em trechos deslocados por números inteiros de blocos | **CONFIRMADO** | `relatorios/diff_SRDR30000_x_SRDR30015.md` (alinhamento por âncoras); `test_par_30000_30015_conserva_blocos_deslocados`. Se o texto plano deslocasse por um número de bytes que não fosse múltiplo de 16, nenhum bloco depois do ponto de mudança se repetiria |
-| O texto plano é organizado em seções cujos tamanhos são múltiplos de 16 (preenchimento por seção) | **HIPÓTESE** | é a explicação mais simples do item anterior; confirmar na etapa 4 |
-| A cifra é AES-256 em modo ECB | **HIPÓTESE** forte | tudo acima é compatível; a fonte HTOS diz AES-ECB com chave de 32 bytes. Só a etapa 4 confirma (bloco Z → 16 zeros) |
+| O texto plano é organizado em seções cujos tamanhos são múltiplos de 16 (preenchimento por seção) | **CONFIRMADO** (etapa 4) | cada seção é completada com bytes `0x70` até múltiplo de 16 (`crypto.verificar_estrutura`, `test_amostras_estrutura_rsav_completa`) |
+| A cifra é AES-256 em modo ECB | **CONFIRMADO** (etapa 4) | uma chave de 32 bytes descriptografa o corpo das 11 amostras: bloco Z → 16 zeros, `RSAV` em `0x110` e contêiner completo (seção "Spike") |
 
 ## Mapa de mudanças (sem descriptografar)
 
@@ -72,13 +72,13 @@ O corpo se comporta como uma cifra de bloco de 128 bits determinística, aplicad
 | Nas duas comparações também mudam um bloco do título (onde está o horário: `0x60` em `30000` × `30001`, `0x50` em `30003` × `30004`), o bloco `0x100` (data em `0x104` e checksum em `0x10C`) e mais nada antes do corpo | **CONFIRMADO** | idem |
 | Parte das mudanças entre saves seguidos é ruído (tempo de jogo, posição, relógio do jogo) e não progresso | **HIPÓTESE** | sem ação do jogador entre os saves, quase todo o diff deve ser ruído; o par de controle da etapa 5 mede isso |
 
-Esse mapa só localiza **onde** os blocos mudam. Ler **o que** mudou exige descriptografar (etapa 4).
+Esse mapa só localiza **onde** os blocos mudam. Com o corpo em claro (etapa 4), as mesmas comparações mostram que só a seção `CODE` muda entre saves seguidos (seção "Texto plano").
 
 Implementação: `rdr2save/analise.py`. Reproduzir: `python -m rdr2save.analise samples/` (gera `relatorios/`, ignorado pelo git) e `pytest tests/test_analise.py`.
 
 ## Fontes públicas consultadas (2026-12-16)
 
-Só consulta de páginas e de código-fonte. Nenhum binário foi baixado e nenhuma chave foi copiada ou usada.
+Só consulta de páginas e de código-fonte. Nenhum binário foi baixado e nenhuma chave foi copiada ou usada. Na etapa 4 a chave foi obtida do `RDR2.exe` local (decisão 3), e a chave da fonte pública **nunca** foi baixada nem testada.
 
 - **HTOS** (`github.com/hzhreal/HTOS`, licença GPL-3.0), arquivo `data/crypto/rstar_crypt.py`. É a fonte mais técnica encontrada. Para o RDR2 no PC, ela descreve:
   - corpo cifrado com AES em modo ECB a partir de `0x110`, com uma chave de 32 bytes para PC (a página traz a chave; ela **não** foi copiada nem usada nesta etapa);
@@ -92,9 +92,43 @@ Só consulta de páginas e de código-fonte. Nenhum binário foi baixado e nenhu
 - **Editor de saves do XB36Hazard** (listado no Nexus Mods): editor fechado, distribuído como executável. Não foi usado nem baixado.
 - Não foi encontrada documentação pública do formato do GTA V para PC além do mesmo código do HTOS (marca `PSIN` em `0x108`).
 
-## Hipóteses levadas para a etapa 4
+## Spike (etapa 4, 2026-12-16)
 
-1. A chave AES-256 (32 bytes) é a mesma da fonte pública e está no `RDR2.exe`. Validação: o bloco Z vira 16 zeros.
-2. O texto plano começa com `RSAV` em `0x110`.
-3. Os dados se dividem em blocos com rodapé `CHKS` (`0x14` bytes: marca, tamanho do rodapé, tamanho dos dados, joaat).
-4. Não há compressão (a fonte não menciona e o corpo tem regiões de blocos repetidos longas demais para dados comprimidos).
+Resultado: **sucesso**, em uma sessão e bem abaixo do limite de 8 h. O corpo foi descriptografado e não há compressão.
+
+| Hipótese | Resultado | Evidência |
+|---|---|---|
+| 1. Usar a chave da fonte pública (HTOS) | **Não testada**: a autorização estava pendente e ficou desnecessária | — |
+| 2. AES-ECB com chave fixa de 32 bytes, validada pelo bloco Z | **CONFIRMADO** | `test_bloco_z_vira_16_zeros` (6 amostras distintas) |
+| 3. A chave está no `RDR2.exe` | **CONFIRMADO**: existe **uma única** janela de 32 bytes nas seções de dados do executável (build `13773296`) que cifra 16 zeros no bloco Z. A busca lê o executável só em `"rb"` e leva cerca de 25 s | localizador local (abaixo); teste opcional `test_exe_real_tem_uma_unica_candidata` (`RDR2_TESTAR_EXE=1`) |
+| 4. Depois de descriptografar: tags e compressão | **CONFIRMADO**: marca `RSAV`, tabela de seções e, em cada seção, um contêiner PSO (`PSIN`, `PMAP`, `PSCH`, `PSIG`, `CHKS`). **Sem compressão**: entropia de 4,1–4,5 bits/byte no corpo e de no máximo 5,61 em cada `PSIN`; centenas de strings ASCII legíveis (1.038 com 6 ou mais caracteres no `30015`) | `test_amostras_texto_plano_com_entropia_de_dados`; `python -m rdr2save.crypto <save>` |
+| 5. Checksum dos blocos `CHKS` | Só documentado (não recalculamos, porque nunca escrevemos saves). O campo de tamanho coberto foi conferido; o hash de 32 bits não foi verificado | `crypto.verificar_estrutura` |
+
+**Método da chave** (sem publicar a chave nem trechos do executável, regra 5): o bloco Z é o bloco mais frequente do corpo de qualquer save. Cada janela de 32 bytes das seções `.data`, `.rdata` e `_RDATA` do PE é testada como chave AES-256. A chave certa cifra 16 bytes zero exatamente no bloco Z, e uma coincidência ao acaso tem chance de 2⁻¹²⁸. Antes de gravar, a candidata ainda precisa produzir `RSAV` em `0x110`. A chave fica em `keys/rdr2_pc.key`, ignorado pelo git, e o hook de commit recusa qualquer arquivo ou mensagem que contenha a chave (bruta, em hex ou em base64). A rotina de busca existe só localmente: publicá-la ou não é uma decisão pendente (PLANO.md, regra 5, "Distribuição da chave").
+
+Implementação publicada: `rdr2save/crypto.py` (carrega a chave de `keys/`, valida pelo bloco Z, descriptografa, confere o contêiner e grava o dump em `dumps/`). Reproduzir: `python -m rdr2save.crypto samples/atual/<data>_SRDR30015 --dump dumps/` e `pytest tests/test_crypto.py`.
+
+## Texto plano (contêiner RSAV)
+
+Offsets absolutos no arquivo. O corpo em claro começa em `0x110`. Os campos do `RSAV` são **little-endian**; os blocos PSO usam **big-endian**.
+
+| Item | Status | Evidência |
+|---|---|---|
+| `0x110`: marca `RSAV`; `0x114`: `u32` versão = 3; `0x118`: offset da seção `CODE` (relativo a `0x110`); `0x11C`: tamanho do bloco PSO da `CODE`; `0x120`: `u32` número de seções `S` (9) | **CONFIRMADO** nas 11 amostras | `test_amostras_estrutura_rsav_completa` |
+| `0x124`: tabela com uma entrada de 16 bytes por seção `S`: hash de 32 bits, zero, offset (relativo a `0x110`) e tamanho do bloco PSO. Depois da tabela, zeros até a seção `CODE` (em `0x1C0` em todas as amostras) | **CONFIRMADO** nas 11 amostras | idem; `crypto.ler_rsav` |
+| O hash de cada entrada é o de uma estrutura do esquema (`PSCH`) da própria seção (provavelmente a estrutura raiz) | **CONFIRMADO** que o hash aparece no índice do `PSCH` da seção em 45 de 45 seções `S` (5 saves distintos × 9). Ser a raiz é **HIPÓTESE** | verificação pontual feita na etapa 4 (comando no PROGRESSO.md) |
+| Cada seção é: marca de 16 bytes (`CODE` ou `S000`…`S008`, seguida de 12 zeros), bloco PSO do tamanho da tabela e marca de fim de 16 bytes (`ENDC` na `CODE`, `ENDS` nas outras). As seções são contíguas, e a última marca termina exatamente no fim do arquivo | **CONFIRMADO** nas 11 amostras | `crypto.verificar_estrutura` |
+| Cada bloco PSO é a cadeia `PSIN`, `PMAP`, `PSCH`, `PSIG`, `CHKS`, cada um com tag de 4 bytes e tamanho `u32` BE que inclui o cabeçalho; depois do `CHKS`, preenchimento com `0x70` até múltiplo de 16 | **CONFIRMADO** nas 11 amostras | idem |
+| O `PSIN` começa com 8 bytes `0x70` depois da tag e do tamanho | **CONFIRMADO** nas 11 amostras | `crypto.verificar_estrutura` (`test_amostras_estrutura_rsav_completa`) |
+| O rodapé `CHKS` tem 0x14 bytes: tag, tamanho (0x14), tamanho coberto (do início do `PSIN` até o fim do `CHKS`) e um hash de 32 bits, mais 4 bytes de uso desconhecido | **CONFIRMADO** (tamanho coberto); o hash ser um joaat com semente fixa é **HIPÓTESE** (fonte HTOS; não verificado, não é necessário) | `crypto.verificar_estrutura` |
+| O formato é o PSO da RAGE (o mesmo dos arquivos `.ymt` do GTA V): `PSIN` são os dados, `PMAP` o mapa de instâncias, `PSCH` o esquema (estruturas e membros por hash) e `PSIG` uma assinatura | **HIPÓTESE** forte: os nomes e a ordem dos blocos coincidem, e o `PSCH` tem um índice de 112 a 214 entradas (hash, offset). O layout interno de `PMAP` e `PSCH` **ainda não foi decodificado** e difere em pelo menos um campo do que se conhece do GTA V | inspeção da etapa 4 |
+| Tamanhos no `30015`: `CODE` 379.456 bytes (`PSIN` 353.016); `S000` 144.240; `S001` 52.832; `S002` 36.848; `S003` 35.536; `S004` 17.936; `S005` 27.072; `S006` 7.824; `S007` 42.464; `S008` 45.856 | **CONFIRMADO** | `python -m rdr2save.crypto samples/atual/<data>_SRDR30015` |
+| O esquema (`PSCH`) de cada seção `S` é idêntico nas 5 amostras distintas com arquivo principal, inclusive de jogadas diferentes; o da `CODE` varia (3 versões diferentes) | **CONFIRMADO** | comparação feita na etapa 4 (PROGRESSO.md) |
+| Entre saves seguidos, **só a seção `CODE` muda**: `30000` × `30001` (3 s), 5.614 bytes diferentes no `PSIN` da `CODE` e nenhum nas seções `S`; `30003` × `30004` (5 s), 3.161 bytes, também só na `CODE` | **CONFIRMADO** | `test_par_30000_30001_texto_plano_muda_pouco`; comparação da etapa 4 |
+| A `CODE` guarda o estado dos scripts (variáveis globais: progresso de missões, contadores, relógio), e as seções `S` guardam dados mais estáveis | **HIPÓTESE** | só o padrão de mudanças acima; os pares da etapa 5 vão dizer |
+
+## Hipóteses levadas para a etapa 5
+
+1. Decodificar o `PSCH` (estruturas, membros, tipos e offsets por hash) e o `PMAP` permite ler o `PSIN` como campos tipados, em vez de bytes soltos.
+2. O progresso (colecionáveis, desafios, compêndio, lendários) está na `CODE` ou em uma das seções `S`. Os pares de saves com uma única ação dizem em qual seção e em qual campo.
+3. O buffer de 64 KiB de `FF` da `CODE`, presente só na jogada atual (capítulo 2), muda conforme o jogo avança.

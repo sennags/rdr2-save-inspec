@@ -46,16 +46,31 @@ def foto_inicial_saves():
     return foto_da_pasta(cfg.saves) if cfg else None
 
 
+def foto_do_executavel(cfg) -> tuple[int, int] | None:
+    """(tamanho, mtime_ns) do executável do jogo, sem lê-lo (None se não configurado)."""
+    exe = getattr(cfg, "executavel", None) if cfg else None
+    if exe is None or not exe.is_file():
+        return None
+    st = exe.stat()
+    return (st.st_size, st.st_mtime_ns)
+
+
 def pytest_sessionstart(session):
     cfg = config_local()
     session.config._foto_saves = foto_da_pasta(cfg.saves) if cfg else None
+    session.config._foto_exe = foto_do_executavel(cfg)
 
 
 def pytest_sessionfinish(session, exitstatus):
+    cfg = config_local()
+    antes_exe = getattr(session.config, "_foto_exe", None)
+    if antes_exe is not None and foto_do_executavel(cfg) != antes_exe:
+        print("\nREGRA 1 VIOLADA: o executável do jogo mudou (tamanho ou data) durante a suíte")
+        session.exitstatus = 1
     antes = getattr(session.config, "_foto_saves", None)
     if antes is None:
         return
-    depois = foto_da_pasta(config_local().saves)
+    depois = foto_da_pasta(cfg.saves)
     if antes != depois:
         mudados = sorted(set(antes) ^ set(depois) | {k for k in antes if antes.get(k) != depois.get(k)})
         print(f"\nREGRA 1 VIOLADA: a pasta de saves mudou durante a suíte: {mudados}")

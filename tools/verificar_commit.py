@@ -6,14 +6,18 @@ Modos:
   --todos             verifica todos os arquivos versionados (usado pelo pytest)
 
 Os termos proibidos (nome do usuário do Windows, ID do perfil) são lidos de
-config.local.toml em tempo de execução, então este script não os contém.
+config.local.toml em tempo de execução, então este script não os contém. Do mesmo
+jeito, as chaves em keys/*.key são lidas na hora e procuradas em forma bruta, em hex
+(com ou sem separadores) e em base64; a saída nunca mostra a chave.
 Sai com código 1 e lista os problemas quando encontra algo.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import fnmatch
+import re
 import subprocess
 import sys
 import tomllib
@@ -61,13 +65,28 @@ def termos_da_config(caminho_config: Path) -> list[str]:
     return [t for t in dict.fromkeys(termos) if t and len(t) >= 3]
 
 
+def segredos_locais(raiz: Path) -> list[bytes]:
+    """Chaves guardadas em keys/*.key (ignorado pelo git), para nunca serem versionadas."""
+    pasta = raiz / "keys"
+    if not pasta.is_dir():
+        return []
+    segredos = []
+    for arq in sorted(pasta.glob("*.key")):
+        with open(arq, "rb") as f:
+            dados = f.read()
+        if len(dados) >= 8:
+            segredos.append(dados)
+    return segredos
+
+
 # --- regras -----------------------------------------------------------------
 
 def _eh_binario(dados: bytes) -> bool:
     return b"\x00" in dados[:8192]
 
 
-def verificar_arquivo(caminho: str, dados: bytes, termos: list[str]) -> list[str]:
+def verificar_arquivo(caminho: str, dados: bytes, termos: list[str],
+                      segredos: list[bytes] = ()) -> list[str]:
     """Devolve a lista de problemas de um arquivo (caminho relativo, com '/')."""
     erros: list[str] = []
     nome = caminho.rsplit("/", 1)[-1]
@@ -87,7 +106,23 @@ def verificar_arquivo(caminho: str, dados: bytes, termos: list[str]) -> list[str
             erros.append(f"{caminho}: binário acima de 100 KB ({len(dados)} bytes)")
 
     erros.extend(f"{caminho}: {m}" for m in procurar_termos(caminho, dados, termos))
+    erros.extend(f"{caminho}: {m}" for m in procurar_segredos(dados, segredos))
     return erros
+
+
+_NAO_HEX = re.compile(rb"0x|\\x|[^0-9a-f]")
+
+
+def procurar_segredos(dados: bytes, segredos: list[bytes]) -> list[str]:
+    """Procura cada chave em forma bruta, em base64 e em hex (ignorando separadores)."""
+    if not segredos:
+        return []
+    so_hex = _NAO_HEX.sub(b"", dados.lower())
+    achados = []
+    for i, chave in enumerate(segredos, 1):
+        if chave in dados or base64.b64encode(chave) in dados or chave.hex().encode() in so_hex:
+            achados.append(f"contém a chave nº {i} de keys/ (a chave não é mostrada)")
+    return achados
 
 
 def procurar_termos(caminho: str, dados: bytes, termos: list[str]) -> list[str]:
@@ -108,8 +143,9 @@ def verificar_email(email: str) -> list[str]:
     return []
 
 
-def verificar_mensagem(texto: str, termos: list[str]) -> list[str]:
-    return [f"mensagem de commit: {m}" for m in procurar_termos("", texto.encode("utf-8"), termos)]
+def verificar_mensagem(texto: str, termos: list[str], segredos: list[bytes] = ()) -> list[str]:
+    dados = texto.encode("utf-8")
+    return [f"mensagem de commit: {m}" for m in procurar_termos("", dados, termos) + procurar_segredos(dados, segredos)]
 
 
 # --- integração com o git ---------------------------------------------------
@@ -125,24 +161,24 @@ def _raiz() -> Path:
     return Path(saida)
 
 
-def verificar_indice(raiz: Path, termos: list[str]) -> list[str]:
+def verificar_indice(raiz: Path, termos: list[str], segredos: list[bytes] = ()) -> list[str]:
     nomes = _git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z", raiz=raiz)
     erros: list[str] = []
     for nome in filter(None, nomes.decode("utf-8").split("\0")):
         dados = _git("show", f":{nome}", raiz=raiz)
-        erros.extend(verificar_arquivo(nome, dados, termos))
+        erros.extend(verificar_arquivo(nome, dados, termos, segredos))
     email = _git("config", "user.email", raiz=raiz).decode().strip()
     erros.extend(verificar_email(email))
     return erros
 
 
-def verificar_todos(raiz: Path, termos: list[str]) -> list[str]:
+def verificar_todos(raiz: Path, termos: list[str], segredos: list[bytes] = ()) -> list[str]:
     nomes = _git("ls-files", "-z", raiz=raiz)
     erros: list[str] = []
     for nome in filter(None, nomes.decode("utf-8").split("\0")):
         caminho = raiz / nome
         dados = caminho.read_bytes() if caminho.exists() else b""
-        erros.extend(verificar_arquivo(nome, dados, termos))
+        erros.extend(verificar_arquivo(nome, dados, termos, segredos))
     return erros
 
 
@@ -157,16 +193,17 @@ def main(argv: list[str] | None = None) -> int:
     raiz = _raiz()
     config = raiz / "config.local.toml"
     termos = termos_da_config(config)
+    segredos = segredos_locais(raiz)
     if not termos:
         print("AVISO: config.local.toml ausente ou sem caminhos; termos pessoais não verificados.",
               file=sys.stderr)
 
     if args.pre_commit:
-        erros = verificar_indice(raiz, termos)
+        erros = verificar_indice(raiz, termos, segredos)
     elif args.commit_msg:
-        erros = verificar_mensagem(Path(args.commit_msg).read_text(encoding="utf-8"), termos)
+        erros = verificar_mensagem(Path(args.commit_msg).read_text(encoding="utf-8"), termos, segredos)
     else:
-        erros = verificar_todos(raiz, termos)
+        erros = verificar_todos(raiz, termos, segredos)
 
     if erros:
         print("Commit recusado pela verificação de privacidade (PLANO.md, regra 5):", file=sys.stderr)

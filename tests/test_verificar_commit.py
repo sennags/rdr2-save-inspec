@@ -52,6 +52,35 @@ def test_termos_em_conteudo_caminho_e_utf16():
     assert all(PERFIL_FALSO not in e for e in erros), "a saída não pode repetir o termo"
 
 
+def test_chave_em_varias_formas_e_recusada():
+    import base64
+    chave = bytes(range(7, 39))
+    formas = [
+        chave,
+        chave.hex().encode(),
+        chave.hex().upper().encode(),
+        chave.hex(" ").encode(),
+        ", ".join(f"0x{b:02X}" for b in chave).encode(),
+        "".join(f"\\x{b:02x}" for b in chave).encode(),
+        base64.b64encode(chave),
+        b"prefixo " + chave.hex()[:32].encode() + b"\n" + chave.hex()[32:].encode(),
+    ]
+    for forma in formas:
+        erros = vc.verificar_arquivo("docs/a.md", b"texto " + forma + b" fim", [], [chave])
+        assert erros, forma[:8]
+        assert all(chave.hex() not in e.lower() for e in erros)
+    assert vc.verificar_arquivo("docs/a.md", chave.hex()[:40].encode(), [], [chave]) == []
+    assert vc.verificar_mensagem(f"chave {chave.hex()}", [], [chave])
+
+
+def test_segredos_locais_le_keys(tmp_path):
+    assert vc.segredos_locais(tmp_path) == []
+    (tmp_path / "keys").mkdir()
+    (tmp_path / "keys" / "a.key").write_bytes(b"\x01" * 32)
+    (tmp_path / "keys" / "a.json").write_text("{}")
+    assert vc.segredos_locais(tmp_path) == [b"\x01" * 32]
+
+
 def test_email():
     assert vc.verificar_email(EMAIL_OK) == []
     assert vc.verificar_email("alguem@outlook.com")
@@ -138,6 +167,19 @@ def test_hook_recusa_email_pessoal(repo):
     (repo / "ok.md").write_text("conteúdo neutro\n", encoding="utf-8")
     _git(repo, "add", "ok.md")
     assert _tentar_commit(repo).returncode != 0
+
+
+def test_hook_recusa_chave_de_keys(repo):
+    chave = os.urandom(32)
+    (repo / ".gitignore").write_text("config.local.toml\nsamples/*\n!samples/LEIAME.md\nkeys/\n")
+    (repo / "keys").mkdir()
+    (repo / "keys" / "rdr2_pc.key").write_bytes(chave)
+    (repo / "notas.py").write_text(f"CHAVE = bytes.fromhex('{chave.hex()}')\n", encoding="utf-8")
+    _git(repo, "add", ".gitignore", "notas.py")
+    r = _tentar_commit(repo)
+    assert r.returncode != 0
+    assert "chave" in r.stderr
+    assert chave.hex() not in (r.stderr + r.stdout).lower()
 
 
 def test_hook_aceita_commit_limpo(repo):

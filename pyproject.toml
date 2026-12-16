@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi",
     "uvicorn",
+    "cryptography>=42",
 ]
 
 [project.optional-dependencies]

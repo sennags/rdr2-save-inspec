@@ -26,7 +26,7 @@ Andamento: [PROGRESSO.md](PROGRESSO.md). Formato do save (fatos e hipóteses): `
    - **Material da Rockstar e de terceiros:** nada de mapas, ícones, fontes, logotipos, capturas ou imagens do jogo ou de sites de fãs, e nada de textos copiados de guias ou wikis. O catálogo é escrito por nós; usar nomes de itens e missões é permitido. Para o mapa (roadmap R2), usamos coordenadas próprias e, se houver imagem, ela vem da instalação local ou de uma fonte externa, sem cópia no repositório.
    - **Bibliotecas proprietárias:** se a etapa 4 precisar do Oodle (`oo2core*.dll`), ele é carregado da pasta do jogo em tempo de execução e nunca copiado para o projeto.
    - **Arquivos locais de ferramenta:** `.venv/`, `__pycache__/`, `.pytest_cache/`, logs, `.claude/settings.local.json`, configurações do editor e capturas de tela do site (podem mostrar caminhos locais).
-   - **Distribuição da chave (decisão adiada para o fim da etapa 4):** a ferramenta publicada não traz a chave. A opção mais segura é obtê-la na hora, a partir do `RDR2.exe` de quem usa. Publicar ou não a rotina que localiza a chave no executável é uma zona cinzenta em relação aos termos da Rockstar, e será decidido com você quando a etapa 4 der resultado.
+   - **Distribuição da chave (decidida no fim da etapa 4):** a ferramenta publicada não traz a chave. A opção mais segura é obtê-la na hora, a partir do `RDR2.exe` de quem usa. Publicar ou não a rotina que localiza a chave no executável é uma zona cinzenta em relação aos termos da Rockstar. **Decidido no fim da etapa 4 (2026-12-16): a rotina fica só local, fora do repositório público.**
    - **Verificação automática:** um hook de `pre-commit` (script em `tools/verificar_commit.py`) recusa o commit se encontrar arquivos em `samples/`, `keys/`, `dumps/` ou `relatorios/`, arquivos `*.dll`, `*.exe`, imagens fora de `web/`, binários acima de 100 KB, e-mail de commit diferente do noreply, o ID do perfil ou o nome do usuário em arquivos versionados (os valores a procurar vêm do `config.local.toml`, então o próprio hook também não os expõe). Este `PLANO.md` e o `PROGRESSO.md` passam pelo mesmo filtro. Esse script roda também como teste no `pytest`.
 
 ---
@@ -229,7 +229,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
 - **Depende de:** 3.
 - **Pronto quando (sucesso):** `pytest tests/test_crypto.py` mostra que o bloco conhecido descriptografa para `00×16`, e `python -m rdr2save.crypto samples/…SRDR30015 --dump dumps/` gera um arquivo com estrutura visível (tags ou strings ASCII, entropia < 6 nas regiões de dados).
 - **Pronto quando (critério de parada):** ao fim do limite sem texto plano legível, o `FORMATO.md` registra cada hipótese testada, o resultado e a evidência. O projeto segue para as etapas 6 e 7 **só com o cabeçalho**, e a etapa 5 passa a mapear apenas blocos cifrados (veja abaixo).
-- **Esforço:** G (incerto) · **Status:** pendente
+- **Esforço:** G (incerto) · **Status:** concluída em 2026-12-16, com sucesso e em 1 sessão. A chave saiu do `RDR2.exe` local e fica em `keys/`; a chave da fonte pública não foi usada. O corpo é AES-256-ECB, sem compressão, e o texto plano é um contêiner `RSAV` com 10 seções PSO. 28 testes novos (5 deles locais, junto com o localizador), 92 na suíte. Detalhes em [PROGRESSO.md](PROGRESSO.md) e `docs/FORMATO.md`.
 
 ### Etapa 5 — Mapeamento de campos por diferença
 - **Objetivo:** associar ações do jogo a offsets ou campos, usando pares de saves que diferem em **uma única** ação.
@@ -249,6 +249,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
   - **só cifrado** (se a etapa 4 falhar): mostra só os blocos de 16 bytes que mudaram. Isso localiza a região, mas **não permite ler o valor**. Nesse modo, a etapa produz um mapa de regiões, e não campos para o site.
 - **Depende de:** 3 (modo cifrado) ou 4 (modo útil).
 - **Pronto quando:** `pytest tests/test_diff.py` passa com pares sintéticos. Com um par real de "pegar 1 carta de cigarro", o script aponta um campo (contador +1 ou bit/flag que liga) que aparece nas 2 repetições e não aparece no controle. Esse campo entra em `campos.md` como CONFIRMADO.
+- **Depois da etapa 4:** o diff roda no modo descriptografado e pode comparar por seção (`CODE`, `S000`…`S008`). Entre saves seguidos sem ação, só a `CODE` muda. Decodificar o esquema `PSCH` dá nome (hash) e tipo a cada campo, e isso entra no começo desta etapa.
 - **Observação:** gastar $1 é o par de calibração mais fácil (valor conhecido, delta exato), mesmo sem dinheiro no site. Ele pode servir só para validar o método no primeiro par.
 - **Esforço:** G (cada campo novo ≈ P, mas depende de você jogar) · **Status:** pendente
 
@@ -287,7 +288,8 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
 
 ## Riscos conhecidos
 - **Chave no executável:** pode exigir análise do binário. Atualizações do jogo podem mudar o formato, e o `FORMATO.md` registra a versão do jogo de cada amostra.
-- **Compressão proprietária (Oodle):** se o corpo estiver comprimido assim, a leitura pode ficar inviável sem a biblioteca do jogo. Esse é o critério de parada provável da etapa 4.
+- **Compressão proprietária (Oodle):** descartada na etapa 4: o corpo não é comprimido.
+- **Mudança de chave em atualizações do jogo:** a chave foi achada no build `13773296`. Uma atualização pode trocá-la; nesse caso basta rodar a busca de novo no executável novo.
 - **Catálogo do 100%:** os nomes e listas oficiais de missões e desafios precisam ser escritos à mão, em português e com a mesma grafia do jogo. Nenhum dado vem do save até a etapa 5 confirmar.
 
 ---
@@ -311,6 +313,7 @@ Itens combinados para o futuro. Nenhum deles entra antes do MVP, mas o desenho a
 
 ## Perguntas pendentes
 
-- **Etapa 4, hipótese 1:** a fonte pública HTOS publica a chave AES de PC. Posso testá-la contra o bloco Z (só leitura, chave guardada em `keys/`, fora do git) antes de qualquer leitura do `RDR2.exe`? A decisão 3 só autoriza ler o executável.
+- ~~**Etapa 4, hipótese 1:** testar a chave da fonte HTOS?~~ Ficou desnecessária: a chave foi achada no `RDR2.exe` local (decisão 3), e a chave da fonte pública nunca foi baixada nem usada.
+- ~~**Distribuição da chave (regra 5):** publicar a rotina que acha a chave no executável?~~ **Decidido em 2026-12-16: fica só local.** `rdr2save/localizar_chave.py` e `tests/test_localizar_chave.py` continuam fora do git via `.git/info/exclude`. O repositório público tem só o `crypto.py`, que lê a chave de `keys/` e não sabe encontrá-la. A decisão pode ser revista depois; publicar não tem volta.
 
-A próxima sessão começa pela etapa 4. A etapa 6 já pode começar só com o cabeçalho.
+A próxima sessão começa pela etapa 5, que precisa de pares de saves gerados no jogo, ou pela etapa 6, que já pode começar só com o cabeçalho.

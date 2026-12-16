@@ -58,6 +58,25 @@ def test_cli_recusa_destino_em_profiles(tmp_path):
     assert not (saves.parent / "samples").exists()
 
 
+@pytest.mark.parametrize("sub", ["", "x", "x/y.bin"])
+def test_destino_na_pasta_do_jogo_e_recusado(tmp_path, sub):
+    saves = _saves_falsos(tmp_path)
+    jogo = tmp_path / "Jogos" / "Red Dead Redemption 2"
+    with pytest.raises(DestinoProibido):
+        validar_destino(jogo / sub, saves, proibidas=[jogo])
+    assert validar_destino(tmp_path / "keys", saves, proibidas=[jogo]) == (tmp_path / "keys").resolve()
+
+
+def test_protecoes_locais_incluem_a_pasta_do_jogo(cfg_local):
+    saves, proibidas = ca.protecoes_locais()
+    assert saves == cfg_local.saves
+    if cfg_local.executavel is None:
+        pytest.skip("config.local.toml sem [caminhos] executavel")
+    assert cfg_local.executavel.parent in proibidas
+    with pytest.raises(DestinoProibido):
+        validar_destino(cfg_local.executavel.parent / "keys", saves, proibidas)
+
+
 def test_pasta_de_saves_real_e_recusada_como_destino(cfg_local):
     # só valida o caminho (função pura); nada é escrito
     with pytest.raises(DestinoProibido):

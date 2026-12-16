@@ -27,6 +27,14 @@ git config core.hooksPath .githooks          # ativa o hook de privacidade
 
 Copia os slots configurados (com os `.bak`) para `samples/atual/` e `samples/outras/`, preserva a data do arquivo e registra tamanho e SHA-1 em `samples/manifest.json`. A pasta de saves é aberta só para leitura.
 
+## Descriptografar um save (etapa 4)
+
+```powershell
+.venv\Scripts\python -m rdr2save.crypto samples\atual\<data>_SRDR30015 --dump dumps\
+```
+
+Precisa da chave em `keys/rdr2_pc.key` (fora do git). A chave nunca é publicada: ela vem do `RDR2.exe` de quem usa (veja a etapa 4 no [PLANO.md](PLANO.md)). O comando confere a chave pelo bloco de zeros do próprio save, imprime a estrutura (seções e blocos, sem bytes do save) e grava o texto plano em `dumps/`, também fora do git.
+
 ## Testes
 
 ```powershell

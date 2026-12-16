@@ -22,6 +22,7 @@ import sys
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Iterable
 
 RAIZ_PROJETO = Path(__file__).resolve().parent.parent
 GRUPOS = ("atual", "outras")
@@ -36,19 +37,34 @@ class DestinoProibido(Exception):
 class Config:
     saves: Path
     slots: dict[str, list[str]]
+    executavel: Path | None = None
 
 
 def carregar_config(caminho: Path) -> Config:
     with open(caminho, "rb") as f:
         cfg = tomllib.load(f)
     saves = Path(cfg["caminhos"]["saves"])
+    exe = cfg["caminhos"].get("executavel")
     amostras = cfg.get("amostras", {})
     slots = {g: list(amostras.get(g, [])) for g in GRUPOS}
-    return Config(saves=saves, slots=slots)
+    return Config(saves=saves, slots=slots, executavel=Path(exe) if exe else None)
 
 
-def validar_destino(destino: Path, saves: Path) -> Path:
-    """Garante que `destino` não está dentro de Profiles nem da pasta de saves.
+def protecoes_locais(config: Path = RAIZ_PROJETO / "config.local.toml") -> tuple[Path, tuple[Path, ...]]:
+    """(pasta de saves, outras pastas protegidas) para usar em validar_destino.
+
+    A pasta do jogo (a do executável) também é protegida. Sem config.local.toml não há
+    pasta de saves conhecida; validar_destino ainda recusa qualquer pasta Profiles.
+    """
+    if not config.exists():
+        return RAIZ_PROJETO / "__sem_pasta_de_saves__", ()
+    cfg = carregar_config(config)
+    return cfg.saves, ((cfg.executavel.parent,) if cfg.executavel else ())
+
+
+def validar_destino(destino: Path, saves: Path, proibidas: Iterable[Path] = ()) -> Path:
+    """Garante que `destino` não está dentro de Profiles, da pasta de saves nem de
+    nenhuma pasta de `proibidas` (ex.: a pasta do jogo).
 
     Devolve o destino resolvido. Levanta DestinoProibido caso contrário.
     """
@@ -62,6 +78,10 @@ def validar_destino(destino: Path, saves: Path) -> Path:
         profiles = saves_r.parent
         if destino_r == profiles or profiles in destino_r.parents:
             raise DestinoProibido(f"destino dentro de Profiles: {destino_r}")
+    for pasta in proibidas:
+        pasta_r = Path(pasta).resolve()
+        if destino_r == pasta_r or pasta_r in destino_r.parents:
+            raise DestinoProibido(f"destino dentro de uma pasta protegida (ex.: pasta do jogo): {destino_r}")
     return destino_r
 
 
