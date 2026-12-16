@@ -8,11 +8,175 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 | 2 — Parser do cabeçalho | concluída | 2026-12-16 |
 | 3 — Análise estrutural | concluída | 2026-12-16 |
 | 4 — Spike de descriptografia | concluída (sucesso) | 2026-12-16 |
-| 5 — Mapeamento por diferença | pendente | — |
+| 5 — Mapeamento por diferença | concluída (compêndio, cartas de cigarro, dinheiro e inventário; desafios e lendários seguem pelo protocolo) | 2026-12-16 |
 | 6 — Exportador | pendente | — |
 | 7 — Site local | pendente | — |
 
 ## Registro
+
+### 2026-12-16 — Etapa 5 (complemento): trainer, esculturas e lendários pelo mapa
+
+- **Fonte:** o trainer Rampage, na pasta do jogo. Os arquivos de lista dele são de objetos e roupas. Os nomes úteis estão como texto dentro do `Rampage.asi`. As strings (~33 mil) foram extraídas **só em memória**, lendo o arquivo em `"rb"`; nada foi copiado para o projeto. 939 delas têm joaat presente no save.
+- **Achado principal:** uma estrutura da `CODE` com 2 listas de ícones do mapa (ativos e inativos), cada ícone pelo joaat do nome `MAP_*`:
+  - **esculturas rupestres:** as 10 (`MAP_COLLECTABLE_ROCK_CARVING_00`–`09`) estão na lista de ativos no save atual e na de inativos na outra jogada. **CONFIRMADO** pelo seu relato (todas encontradas);
+  - **lendários:** os 12 que você caçou têm o ícone "riscado" (`_CROSS`) ativo; os 4 restantes (Tatanka, jacaré, puma, antilocapra) estão inativos. **CONFIRMADO**, e bate com o compêndio;
+  - **ossos de dinossauro:** 21 ativos e 8 inativos. **CONFIRMADO** pelo seu relato (todos os disponíveis para o Arthur foram coletados). Que os inativos sejam do epílogo é hipótese;
+  - também aparecem pontos de interesse (fazendas, marcos, descobertas), úteis mais tarde.
+- **Compêndio:** com as strings do trainer, 60 dos 178 animais ganham nome. O registro 166 (Tatanka?) continua sem nome.
+- **Significado dos marcadores do compêndio:** o "registrado" está ligado nos lendários caçados mesmo sem estudo. Você não estudou o lobo, o que confirma esse caso; o alce provavelmente também não foi estudado.
+
+### 2026-12-16 — Etapa 5 (complemento): lendários e esculturas sem pares?
+
+- **Pergunta sua:** achar os lendários e as esculturas sem jogar, já que você caçou todos os lendários disponíveis para o Arthur e pegou todas as esculturas.
+- **Tentativas, só leitura e sem pares:**
+  - grupos de 10 e ~16 marcadores ligados no save atual e diferentes na outra jogada: o único candidato de 16 é uma lista que cresce (28 registros no `30003`), e não uma coleção fixa;
+  - inteiros com 8 a 20 bits todos ligados: nenhum.
+- **Descoberta:** os ids de itens são o **joaat do nome interno** do jogo, confirmado em 3 de 3 itens e em 10 modelos de animal (`docs/FORMATO.md`). Com a lista de nomes internos, lendários, esculturas, cartas e animais do compêndio se identificam por cálculo, sem pares.
+- **Lista pública (sua escolha):** fonte localizada, `femga/rdr3_discoveries` no GitHub (sem licença declarada). Nada foi baixado: a lista de ícones do inventário só foi exibida na tela. Os nomes de ícone dos lendários (15, padrão `animal_legendary_*`) e 10 variações de prefixo **não bateram** com nenhum valor dos saves. Ícone não é item: falta achar no repositório a lista dos nomes de item (ou de estatísticas e awards) e pedir seu OK para baixá-la.
+- **Continuação (com seu OK para a lista pública):** em vez de baixar arquivos, cada lista do `femga/rdr3_discoveries` foi **lida de passagem** (sem gravar em disco). Calculei o joaat de todos os nomes e contei os acertos no save. A lista de ícones do inventário acerta 628 nomes, e a de estatísticas, 219. O mais importante foi o padrão de nome do compêndio, `cmpndm_*`. Montando nomes nesse padrão, achei:
+  - a antilocapra estudada: o registro 109 é `cmpndm_bajapronghorn`, e o 108 resolve como `cmpndm_sonoranpronghornf` (talvez um dos animais fosse de outra subespécie);
+  - **15 dos 16 lendários** (registros 162–177, `cmpndm_legendary_<animal>`). No save atual: 10 com os dois `bool` ligados, alce e lobo só com o 2º, e jacaré, puma, antilocapra lendária e o 166 (não resolvido) com nenhum. Você confirmou que caçou alce e lobo, o que inverte a primeira leitura. O 2º `bool` é o **registrado** (caçado ou estudado) e o 1º é o **estudado**: o 1º nunca aparece ligado sem o 2º nos 4 saves. **Lendários caçados: CONFIRMADO** (os 12 caçados têm o 2º ligado, os 4 não caçados não têm) em `docs/campos.md`.
+  - Esculturas rupestres: ainda não encontradas. Só o cartão de visita da missão delas está no inventário.
+- **Ideia sua para depois:** usar os dados do trainer instalado (só leitura dos arquivos dele, sem tocar no processo do jogo).
+- **Bloqueio:** não temos os nomes internos dos lendários e das esculturas. Chutar padrões de nome não achou nenhum. Pegar esses nomes de uma fonte pública ou do jogo precisa da sua decisão (pergunta pendente).
+
+### 2026-12-16 — Etapa 5: sessão 2 (cartas de cigarro) e fim da etapa
+
+**O que foi feito**
+
+- **Dinheiro confirmado na tela:** o valor que o jogo mostra no P6 é igual ao registro do inventário (em centavos). O outro campo não é o dinheiro da tela.
+- **Sessão 2:** 3 saves (SRDR30010, 30012, 30011, nessa ordem pelo título), copiados para `samples/pares/`. Pelo seu relato: S1→S2, 1 maço de cigarros de primeira ($5,00) com 1 carta; S2→S3, outro maço ($5,00) com 1 carta e 1 reanimador equino ($9,50). A primeira análise, sem o relato, só via duas compras misturadas. Com o relato, cada item do inventário foi separado:
+  - **cartas de cigarro:** cada carta é um **item próprio do inventário** (id por hash), que entra com quantidade 1; uma carta nova em cada par;
+  - **cigarros:** +10 por maço; **reanimador equino:** 2 → 3; **dinheiro:** −500 e −1.450, que batem com os preços;
+  - um campo da `S003` subiu exatamente o valor gasto (+500, +1.450) e um contador de estatística subiu +1 e +2 (itens comprados?). Os dois ficam como hipótese.
+- Os caminhos com hash foram para `relatorios/campos.local.json` (local), e `docs/campos.md` ganhou 5 linhas.
+
+**Como foi validado** (critério "pronto quando" da etapa 5)
+
+| Critério | Resultado |
+|---|---|
+| `pytest tests/test_diff.py` passa com pares sintéticos | **17 passed** |
+| Par real de "pegar 1 carta de cigarro": o script aponta um campo nas 2 repetições e fora do controle, e ele entra em `campos.md` como CONFIRMADO | `diff S1 S2 --repeticao S2 S3 --controle P1 P2 --familia`: o registro novo do inventário com quantidade 1 (a carta) aparece no sinal; na repetição, outro registro novo com quantidade 1 (a outra carta); nenhum no controle. Entrou em `campos.md` como `cartas_de_cigarro`, **CONFIRMADO**. |
+| Campos de prioridade já confirmados | compêndio de animais (sessão 1) e cartas de cigarro (sessão 2), mais dinheiro e inventário como calibração |
+| Suíte | `pytest`: **124 passed, 1 skipped**; nenhum hash do esquema em arquivo versionado; pasta de saves e executável sem mudança |
+
+**Problemas e decisões**
+
+- A sessão teve 3 saves em vez de 4, e a carta veio da compra do maço, e não do chão. O campo é "possuir a carta", que é o que o checklist precisa.
+- **Nomes das cartas:** o save só traz o id (hash) de cada carta. Para mostrar "qual carta" no site, a etapa 6 precisa de uma tabela id → nome. Uma ideia a testar: os ids podem ser o joaat do nome interno do item, e aí a tabela se calcula.
+- **Etapa 5 dada como concluída**, porque o critério foi atingido. Desafios, lendários e os outros colecionáveis seguem pelo mesmo protocolo, um par de cada vez, quando você quiser (esforço ≈ P por campo).
+
+**O que ficou para depois**
+
+- Sessões de desafios e lendários (protocolo, sessões 3 e 4) e de ossos/apanhadores/esculturas.
+- Decisão pendente sobre publicar os caminhos dos campos (PLANO.md).
+- Etapa 6 (exportador), a próxima do plano.
+
+### 2026-12-16 — Etapa 5: sessão 1 de pares (dinheiro e compêndio)
+
+**O que foi feito**
+
+- Você jogou a sessão 1 do protocolo: 6 saves (P1–P6), 2 compras de damasco enlatado a $0,75 e o estudo da antilocapra macho e fêmea. Houve um salvamento automático entre P4 e P5.
+- `copiar_amostras --listar` localizou os slots pelo horário do título. As datas dos arquivos eram quase iguais (o jogo regravou todos juntos), então a ordem por data do arquivo não é confiável. Os 7 slots (com `.bak`) foram copiados com `--slot` para `samples/pares/`.
+- **Dinheiro (calibração):** é um registro da lista do inventário na `CODE`, com a quantidade em **centavos** (`u64`): saldo − 75 − 75. O delta −75 aparece nas duas compras e não aparece no controle. O damasco entra como registro novo do inventário (1 → 2). Dois contadores de "total gasto" sobem +75. Há um segundo campo (lista de estatísticas) que também cai 75, mas fica sempre a uma distância constante. Qual dos dois é o dinheiro da tela ainda está **pendente**.
+- **Compêndio de animais:** é uma lista de 178 registros na `CODE` (id do animal por hash e 2 `bool`). Estudar a antilocapra macho ligou os 2 `bool` do registro [108]; a fêmea, os do [109]. O controle não muda nenhum registro da lista. **CONFIRMADO.**
+- **Método:** cada repetição liga um registro diferente, então o cruzamento por caminho exato não acha o compêndio. Entrou `--familia` no `diff.py`, que casa as repetições pelo caminho sem os índices de array (teste novo `test_familia_casa_registros_diferentes_da_mesma_lista`).
+- **Ruído novo:** a viagem entre P4 e P5 muda coordenadas e listas de histórico, que o controle parado não cobre. O par do compêndio ficou com 235 campos de sinal, quase todos desse ruído. O protocolo da sessão 2 pede um controle com viagem parecida.
+- Os caminhos com hash dos campos ficaram em `relatorios/campos.local.json` (ignorado pelo git), porque a decisão sobre publicá-los está pendente. O `docs/campos.md` descreve os campos sem hashes.
+
+**Arquivos criados ou alterados**
+
+`rdr2save/diff.py` (`--familia`), `tests/test_diff.py`, `docs/campos.md`, `docs/PROTOCOLO_DIFF.md`, `docs/FORMATO.md`, `samples/LEIAME.md`, `PLANO.md` e `PROGRESSO.md`. Fora do git: `samples/pares/` (14 arquivos), `relatorios/diff5_*` e `relatorios/campos.local.json`.
+
+**Como foi validado**
+
+| Critério | Resultado |
+|---|---|
+| Campo de dinheiro com o delta esperado nas 2 repetições e fora do controle | `diff P2 P3 --repeticao P3 P4 --controle P1 P2`: o registro do dinheiro tem Δ = −75 nos dois pares. O preço que você informou ($0,75) bate. |
+| Campo de compêndio nas 2 repetições e fora do controle | com `--familia`, os registros [108] e [109] da lista de 178 aparecem no sinal. Nos 7 saves da sessão, só eles mudam na lista, cada um no passo certo. |
+| Critério da etapa ("pegar 1 carta de cigarro") | **Pendente**: é a sessão 2 (colecionáveis). |
+| Suíte | `pytest`: **124 passed, 1 skipped**; nenhum hash do esquema em arquivo versionado; as guardas da pasta de saves e do executável não acusaram nada. |
+
+**Problemas e decisões**
+
+- O compêndio e o dinheiro ficam na `CODE`, e não nas seções `S`. A hipótese "progresso nas `S`" caiu (`FORMATO.md`, hipótese 2).
+- Qual dos 2 `bool` do compêndio é "visto" e qual é "estudado" é hipótese. Os dois ligaram juntos porque os animais eram novos.
+
+**O que ficou para depois**
+
+- **Você:** dizer quanto dinheiro o jogo mostra ao carregar o P6 (SRDR30009): qual dos dois valores candidatos.
+- **Você:** jogar a sessão 2 (colecionáveis) do protocolo, com o controle depois de uma viagem parecida.
+- Decisão pendente sobre publicar os caminhos dos campos (PLANO.md).
+
+### 2026-12-16 — Etapa 5: mapeamento por diferença (parte sem jogo)
+
+**O que foi feito**
+
+- **Esquema PSO decodificado** (`rdr2save/pso.py`, versionado). A hipótese 1 da etapa 4 está confirmada: cada seção agora é lida como campos tipados, e não como bytes soltos.
+  - `PMAP`: raiz, lista de blocos e tipo de cada bloco.
+  - `PSCH`: estruturas, membros (hash, tipo, subtipo, offset, `ref`) e enums.
+  - `PSIN`: lido a partir da raiz, seguindo ponteiros, arrays (4 subtipos) e mapas.
+  - Cada campo folha sai com caminho (hashes da raiz até o campo), tipo, offset absoluto, tamanho e valor.
+  - Nas 6 amostras distintas, as 10 seções são lidas **sem nenhum aviso**: todo bloco é alcançado a partir da raiz, nenhum campo se sobrepõe a outro e nenhum caminho se repete. São cerca de 130 mil campos na `CODE` e de 768 a 11.518 por seção `S`.
+- **Achados do formato** (detalhes e evidências em `docs/FORMATO.md`, seção "Esquema PSO"):
+  - Os ponteiros têm 8 bytes, e o offset fica dividido entre as duas palavras. Só somando a 2ª palavra os offsets acima de 4 KiB caem dentro dos blocos.
+  - Os 2 bits altos do byte de subtipo estendem o offset para estruturas acima de 64 KiB. Só a estrutura de dados da `S000` usa isso. Sem essa leitura, 11 campos se sobrepunham; com ela, os 50 membros ocupam exatamente o trecho livre da estrutura.
+  - Valores em big-endian em todas as seções. Nas seções `S`, cada `s32`/`f32` ocupa 8 bytes, e os arrays aparecem expandidos.
+  - Correção de uma hipótese da etapa 4: o hash da tabela `RSAV` é o da estrutura intermediária entre a raiz e os dados, e não o da raiz (conferido nas 54 seções `S`).
+- **`rdr2save/diff.py`** (versionado), `python -m rdr2save.diff A B [--repeticao C D] [--controle E F] [--delta N] [--soltos] [--cifrado]`:
+  - **modo descriptografado:** compara campo a campo pelo caminho, mostra tipo, antes, depois e delta, e dá uma dica (contador ±1, flag liga/desliga, bits que mudaram);
+  - **modo cifrado** (sem chave): lista os blocos de 16 bytes que mudaram;
+  - **sinal** = muda no par principal e em todas as repetições, e não muda em nenhum controle. Bytes fora de campo (preenchimento com lixo de memória) ficam fora do sinal, salvo com `--soltos`;
+  - o resumo vai para a tela, e a lista completa vai para `relatorios/diff5_*.md` e `.json`. A escrita passa por `validar_destino`, que recusa a pasta de saves, `Profiles` e a pasta do jogo. Os saves são abertos só em `"rb"`.
+- **Ruído medido com as amostras atuais:** entre saves seguidos sem ação, só a `CODE` muda. São 295 campos em `30000` × `30001` e 14 em `30003` × `30004`, mais 1.911 e 1.603 bytes fora de campo. Já em `30000` × `30015` (38,6% → 39,1%), 8 das 9 seções `S` mudam. Conclusão: o progresso deve estar nas seções `S`, onde o ruído é zero.
+- **`copiar_amostras`:** grupo novo `pares` (`samples/pares/`).
+  - `--listar` mostra os slots da pasta de saves (data, hora, tamanho e título), lendo só o cabeçalho em `"rb"`.
+  - `--slot S1 S2…` copia slots avulsos para `pares/`, sem editar o config.
+- **Documentos:** `docs/PROTOCOLO_DIFF.md` (roteiro de jogo), `docs/campos.md` (tabela ainda sem campos, mais o ruído de base), `README.md`, `samples/LEIAME.md` e `config.example.toml`.
+- **Proteção nova:** `test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados` procura os mais de 10 mil hashes do esquema das amostras em todos os arquivos versionados (e nos novos não ignorados). A busca já achou e removeu 2 hashes reais que estavam como exemplo numa docstring.
+
+**Arquivos criados ou alterados**
+
+Novos: `rdr2save/pso.py`, `rdr2save/diff.py`, `tests/pso_sintetico.py`, `tests/test_pso.py`, `tests/test_diff.py`, `docs/PROTOCOLO_DIFF.md` e `docs/campos.md`. Alterados: `rdr2save/copiar_amostras.py`, `tests/test_somente_leitura.py`, `docs/FORMATO.md`, `README.md`, `samples/LEIAME.md`, `config.example.toml`, `PLANO.md` e `PROGRESSO.md`. Fora do git: relatórios de diff (gerados numa pasta temporária durante a análise).
+
+**Como foi validado** (critério "pronto quando" da etapa 5)
+
+| Critério | Resultado |
+|---|---|
+| `pytest tests/test_diff.py` passa com pares sintéticos | **16 passed**. Os pares sintéticos imitam o protocolo: o contador muda no par e na repetição, a flag só no par e o float de ruído também no controle. O sinal sobra só com o contador. Os testes também cobrem a ida e volta com arquivos cifrados por chave aleatória, a chave errada, o modo cifrado, o CLI gravando só na pasta de relatórios e recusando `Profiles`, e a abertura dos saves só em `"rb"`. Com as amostras: saves seguidos só mudam a `CODE`; `30000` × `30015` muda seções `S`; o modo cifrado dá os mesmos 1.974 blocos da etapa 3. |
+| Par real "pegar 1 carta de cigarro": o script aponta um campo nas 2 repetições e fora do controle, e ele entra em `campos.md` como CONFIRMADO | **Pendente: depende de você jogar.** O roteiro está em `docs/PROTOCOLO_DIFF.md`. A sessão 1 começa por dinheiro (calibração) e compêndio, e os colecionáveis vêm na sessão 2. |
+| Leitura do esquema | `pytest tests/test_pso.py`: **13 passed** (8 sintéticos, inclusive ponteiro com offset acima de 4 KiB e membro além de 64 KiB; 5 com amostras: sem avisos, sem sobreposição, todo bloco alcançado, bits altos só na `S000` e nenhum hash do esquema em arquivo versionado). |
+| `copiar_amostras --listar` e `--slot` | 3 testes novos em `test_somente_leitura.py`: listar só abre em `"rb"` e não cria nada; `--slot` copia só para `pares/`; destino em `Profiles` é recusado (código 3) sem criar a pasta. A pasta de saves real continuou idêntica. |
+| Hook de privacidade | `verificar_arquivo` do hook nos 13 arquivos novos ou alterados: 0 problemas. |
+| Suíte completa | `pytest`: **123 passed, 1 skipped** (o teste do executável real, que só roda com `RDR2_TESTAR_EXE=1`). As guardas do `conftest.py` não acusaram mudança na pasta de saves nem no executável. |
+
+Exemplo de saída (`30000` × `30001`, com `30003` × `30004` de controle):
+
+```
+par principal, por seção (campos mudados / campos em A / B):
+  CODE: 2206 / 130091 / 130091
+  S000: 0 / 11518 / 11518
+  ... (S001 a S008: 0)
+mudanças no par principal: 2206
+  das quais 1911 são bytes fora de campo, deixados fora do sinal (use --soltos)
+descartadas pelo controle: 6
+SINAL: 289
+```
+
+**Problemas e decisões**
+
+- **Hashes do esquema fora do repositório:** a etapa 4 decidiu não publicar esses hashes. Mas os campos só têm hash como nome, e o exportador público da etapa 6 precisaria deles. Ficou registrado como pergunta pendente no PLANO.md. Até a decisão, os caminhos ficam só em `relatorios/`, e um teste garante isso.
+- **Bytes fora de campo:** na `CODE`, cerca de 35 mil bytes não zero ficam fora de qualquer campo. Quase todos estão em 4 estruturas, em posições de preenchimento ou no início das estruturas (parecem endereços de memória). Eles mudam a cada save, por isso ficam fora do sinal por padrão. Nas seções `S` sobram de 2 a 692 bytes por seção.
+- **Tipos sem significado conhecido:** os tipos 19 e 36 (16 bytes) são lidos como 4 `f32`, e o 31 como `u64`. Os tamanhos estão confirmados; os significados, não.
+- **Arrays de elementos reordenados** aparecem como muitas mudanças (o elemento 0 vira o 2 e vice-versa) em listas da `CODE`. O controle desconta isso quando a lista também muda sem ação.
+- **Unidade do dinheiro:** que o valor esteja em centavos é hipótese. O par de calibração vai confirmar.
+- Nenhum commit foi feito nesta sessão.
+
+**O que ficou para depois**
+
+- **Você:** jogar a sessão 1 do `docs/PROTOCOLO_DIFF.md` (6 saves em espaços vazios, uns 15 minutos) e me mandar as anotações.
+- **Eu, depois disso:** copiar os slots com `--slot`, rodar os diffs, confirmar o campo do dinheiro (calibração) e o do compêndio e registrá-los em `campos.md`. Depois vêm as sessões 2 a 4 (colecionáveis, desafios, lendários).
+- **Decisão sua:** publicar ou não os caminhos (hashes) dos campos (PLANO.md, "Perguntas pendentes").
 
 ### 2026-12-16 — Etapa 4: spike de descriptografia
 

@@ -180,3 +180,57 @@ def test_escrita_so_em_funcoes_protegidas_por_validar_destino():
             assert dona, f"{arquivo.name}:{linha} escreve fora de função"
             corpo = ast.unparse(dona[-1])
             assert "validar_destino(" in corpo, f"{arquivo.name}:{linha} escreve sem validar_destino"
+
+
+# --- etapa 5: --listar e --slot (pares do protocolo de diferenças) -------------
+
+def _config_falsa(tmp_path: Path, saves: Path) -> Path:
+    cfg = tmp_path / "config.local.toml"
+    cfg.write_text(f"[caminhos]\nsaves = '{saves}'\n\n[amostras]\natual = []\noutras = []\n", encoding="utf-8")
+    return cfg
+
+
+def test_listar_so_le_e_nao_copia(tmp_path, monkeypatch, capsys):
+    saves = _saves_falsos(tmp_path)
+    antes = foto_da_pasta(saves)
+    modos = []
+    open_original = builtins.open
+
+    def espiao(arquivo, mode="r", *a, **k):
+        if saves.resolve() in Path(arquivo).resolve().parents:
+            modos.append(mode)
+        return open_original(arquivo, mode, *a, **k)
+
+    monkeypatch.setattr(builtins, "open", espiao)
+    destino = tmp_path / "samples"
+    assert ca.main(["--config", str(_config_falsa(tmp_path, saves)), "--destino", str(destino), "--listar"]) == 0
+    monkeypatch.undo()
+    saida = capsys.readouterr().out
+    assert "SRDR30000" in saida and "SRDR30003" in saida and ".bak" not in saida
+    assert "Missão Teste (10.0%)" in saida
+    assert set(modos) == {"rb"}
+    assert not destino.exists()
+    assert foto_da_pasta(saves) == antes
+
+
+def test_slot_avulso_vai_para_pares(tmp_path, capsys):
+    saves = _saves_falsos(tmp_path)
+    antes = foto_da_pasta(saves)
+    destino = tmp_path / "samples"
+    rc = ca.main(["--config", str(_config_falsa(tmp_path, saves)), "--destino", str(destino),
+                  "--slot", "SRDR30000", "SRDR30003"])
+    assert rc == 0
+    copias = sorted(p.name.split("_", 1)[1] for p in (destino / "pares").iterdir())
+    assert copias == ["SRDR30000", "SRDR30000.bak", "SRDR30003"]
+    assert not any(any((destino / g).iterdir()) for g in ("atual", "outras"))
+    manifest = json.loads((destino / "manifest.json").read_text(encoding="utf-8"))
+    assert {i["grupo"] for i in manifest["arquivos"].values()} == {"pares"}
+    assert foto_da_pasta(saves) == antes
+
+
+def test_slot_avulso_com_destino_em_profiles_e_recusado(tmp_path):
+    saves = _saves_falsos(tmp_path)
+    rc = ca.main(["--config", str(_config_falsa(tmp_path, saves)), "--destino", str(saves / "samples"),
+                  "--slot", "SRDR30000"])
+    assert rc == 3
+    assert not (saves / "samples").exists()

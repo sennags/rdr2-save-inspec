@@ -116,12 +116,12 @@ Offsets absolutos no arquivo. O corpo em claro começa em `0x110`. Os campos do 
 |---|---|---|
 | `0x110`: marca `RSAV`; `0x114`: `u32` versão = 3; `0x118`: offset da seção `CODE` (relativo a `0x110`); `0x11C`: tamanho do bloco PSO da `CODE`; `0x120`: `u32` número de seções `S` (9) | **CONFIRMADO** nas 11 amostras | `test_amostras_estrutura_rsav_completa` |
 | `0x124`: tabela com uma entrada de 16 bytes por seção `S`: hash de 32 bits, zero, offset (relativo a `0x110`) e tamanho do bloco PSO. Depois da tabela, zeros até a seção `CODE` (em `0x1C0` em todas as amostras) | **CONFIRMADO** nas 11 amostras | idem; `crypto.ler_rsav` |
-| O hash de cada entrada é o de uma estrutura do esquema (`PSCH`) da própria seção (provavelmente a estrutura raiz) | **CONFIRMADO** que o hash aparece no índice do `PSCH` da seção em 45 de 45 seções `S` (5 saves distintos × 9). Ser a raiz é **HIPÓTESE** | verificação pontual feita na etapa 4 (comando no PROGRESSO.md) |
+| O hash de cada entrada é o de uma estrutura do esquema (`PSCH`) da própria seção | **CONFIRMADO** que o hash aparece no índice do `PSCH` da seção em 45 de 45 seções `S` (5 saves distintos × 9). Na etapa 5: é a estrutura intermediária entre a raiz e os dados, e não a raiz (seção "Esquema PSO") | verificação pontual feita na etapa 4 (comando no PROGRESSO.md) |
 | Cada seção é: marca de 16 bytes (`CODE` ou `S000`…`S008`, seguida de 12 zeros), bloco PSO do tamanho da tabela e marca de fim de 16 bytes (`ENDC` na `CODE`, `ENDS` nas outras). As seções são contíguas, e a última marca termina exatamente no fim do arquivo | **CONFIRMADO** nas 11 amostras | `crypto.verificar_estrutura` |
 | Cada bloco PSO é a cadeia `PSIN`, `PMAP`, `PSCH`, `PSIG`, `CHKS`, cada um com tag de 4 bytes e tamanho `u32` BE que inclui o cabeçalho; depois do `CHKS`, preenchimento com `0x70` até múltiplo de 16 | **CONFIRMADO** nas 11 amostras | idem |
 | O `PSIN` começa com 8 bytes `0x70` depois da tag e do tamanho | **CONFIRMADO** nas 11 amostras | `crypto.verificar_estrutura` (`test_amostras_estrutura_rsav_completa`) |
 | O rodapé `CHKS` tem 0x14 bytes: tag, tamanho (0x14), tamanho coberto (do início do `PSIN` até o fim do `CHKS`) e um hash de 32 bits, mais 4 bytes de uso desconhecido | **CONFIRMADO** (tamanho coberto); o hash ser um joaat com semente fixa é **HIPÓTESE** (fonte HTOS; não verificado, não é necessário) | `crypto.verificar_estrutura` |
-| O formato é o PSO da RAGE (o mesmo dos arquivos `.ymt` do GTA V): `PSIN` são os dados, `PMAP` o mapa de instâncias, `PSCH` o esquema (estruturas e membros por hash) e `PSIG` uma assinatura | **HIPÓTESE** forte: os nomes e a ordem dos blocos coincidem, e o `PSCH` tem um índice de 112 a 214 entradas (hash, offset). O layout interno de `PMAP` e `PSCH` **ainda não foi decodificado** e difere em pelo menos um campo do que se conhece do GTA V | inspeção da etapa 4 |
+| O formato é o PSO da RAGE (o mesmo dos arquivos `.ymt` do GTA V): `PSIN` são os dados, `PMAP` o mapa de blocos, `PSCH` o esquema (estruturas e membros por hash) e `PSIG` uma assinatura | **CONFIRMADO** na etapa 5 para `PSIN`, `PMAP` e `PSCH`: o layout foi decodificado e lê todas as seções das 6 amostras distintas sem nenhum aviso (seção "Esquema PSO"). O `PSIG` ser uma assinatura continua **HIPÓTESE** (não é lido) | `tests/test_pso.py` |
 | Tamanhos no `30015`: `CODE` 379.456 bytes (`PSIN` 353.016); `S000` 144.240; `S001` 52.832; `S002` 36.848; `S003` 35.536; `S004` 17.936; `S005` 27.072; `S006` 7.824; `S007` 42.464; `S008` 45.856 | **CONFIRMADO** | `python -m rdr2save.crypto samples/atual/<data>_SRDR30015` |
 | O esquema (`PSCH`) de cada seção `S` é idêntico nas 5 amostras distintas com arquivo principal, inclusive de jogadas diferentes; o da `CODE` varia (3 versões diferentes) | **CONFIRMADO** | comparação feita na etapa 4 (PROGRESSO.md) |
 | Entre saves seguidos, **só a seção `CODE` muda**: `30000` × `30001` (3 s), 5.614 bytes diferentes no `PSIN` da `CODE` e nenhum nas seções `S`; `30003` × `30004` (5 s), 3.161 bytes, também só na `CODE` | **CONFIRMADO** | `test_par_30000_30001_texto_plano_muda_pouco`; comparação da etapa 4 |
@@ -129,6 +129,51 @@ Offsets absolutos no arquivo. O corpo em claro começa em `0x110`. Os campos do 
 
 ## Hipóteses levadas para a etapa 5
 
-1. Decodificar o `PSCH` (estruturas, membros, tipos e offsets por hash) e o `PMAP` permite ler o `PSIN` como campos tipados, em vez de bytes soltos.
-2. O progresso (colecionáveis, desafios, compêndio, lendários) está na `CODE` ou em uma das seções `S`. Os pares de saves com uma única ação dizem em qual seção e em qual campo.
-3. O buffer de 64 KiB de `FF` da `CODE`, presente só na jogada atual (capítulo 2), muda conforme o jogo avança.
+1. ~~Decodificar o `PSCH` e o `PMAP` permite ler o `PSIN` como campos tipados.~~ **CONFIRMADO** (seção "Esquema PSO").
+2. O progresso (colecionáveis, desafios, compêndio, lendários) está na `CODE` ou em uma das seções `S`. Os pares de saves com uma única ação dizem em qual seção e em qual campo. **Em parte respondida** pela sessão 1 (2026-12-16): o compêndio de animais, o dinheiro e o inventário (e, na sessão 2, as cartas de cigarro, que são itens do inventário) estão na **`CODE`**, em listas com um registro por item, identificado por hash (detalhes em [campos.md](campos.md)). Logo, "progresso só nas seções `S`" é falso. Desafios, lendários e os outros colecionáveis (ossos, apanhadores de sonhos, esculturas) continuam em aberto.
+3. O buffer de 64 KiB de `FF` da `CODE`, presente só na jogada atual (capítulo 2), muda conforme o jogo avança. **Em aberto.** Na leitura tipada, ele é lido como dois arrays de 32.768 `u8`.
+
+## Esquema PSO (etapa 5)
+
+Layout interno dos blocos `PMAP`, `PSCH` e `PSIN` de cada seção. Todos os campos são **big-endian**. Os offsets de `PMAP` e `PSCH` são relativos ao início do próprio bloco (a tag). Nenhum hash do esquema aparece aqui (regra 5). Os únicos valores citados são as constantes do próprio formato.
+
+| Item | Status | Evidência |
+|---|---|---|
+| `PMAP`: tag, tamanho, `u32` índice do bloco raiz (começa em 1), `u32` zero, `u16` número de blocos, 6 bytes `0x70`; depois, uma entrada de 16 bytes por bloco: hash do tipo, offset no `PSIN` (a partir da tag), `u32` zero e tamanho | **CONFIRMADO** nas 6 amostras distintas (10 seções cada) | `pso.ler_pso`; `test_amostras_todas_as_secoes_sem_avisos` |
+| O hash de um bloco é o de uma estrutura do esquema; valores abaixo de `0x100` são arrays de um tipo escalar (o número do tipo, tabela abaixo); `0x100` é o bloco de pares de um mapa | **CONFIRMADO** | todo bloco é alcançado a partir da raiz e lido com o tipo do `PMAP` (`test_amostras_todo_bloco_e_alcancado_a_partir_da_raiz`) |
+| Cada seção `S` tem 3 blocos. A raiz é sempre o bloco 3, uma estrutura de 8 bytes com um único ponteiro para uma estrutura intermediária, também de 8 bytes. Essa estrutura aponta para o bloco de dados. A intermediária e os dados ocupam os blocos 1 e 2, em ordem variável. O hash da tabela `RSAV` é o da estrutura intermediária | **CONFIRMADO** nas 54 seções `S` das 6 amostras distintas | percurso a partir da raiz (verificação pontual com `pso.ler_pso`). Corrige a hipótese "estrutura raiz" da seção "Texto plano": é a intermediária |
+| `PSCH`: `u32` número de elementos; índice de 8 bytes por elemento (hash, offset); em cada offset, uma estrutura ou um enum, conforme os 8 bits altos da 1ª palavra (0 = estrutura, 1 = enum) | **CONFIRMADO** | `pso.ler_esquema` |
+| Estrutura: `u32` (contagem de membros nos 16 bits baixos), `u32` tamanho, `u32` zero; depois, 12 bytes por membro: hash, tipo (`u8`), subtipo (`u8`), offset (`u16`) e `ref` (`u32`) | **CONFIRMADO** | nenhum campo lido se sobrepõe a outro nas 6 amostras (`test_amostras_campos_sem_sobreposicao_e_caminhos_unicos`) |
+| Os 2 bits altos do subtipo estendem o offset (`offset + (subtipo >> 6) · 0x10000`); o subtipo real são os 6 bits baixos | **CONFIRMADO**. Só a estrutura de dados da `S000` (96.528 bytes, a única acima de 64 KiB) usa isso: 50 dos membros. Com essa leitura, eles ocupam exatamente o trecho livre `0x114F8`–`0x17910` (25.624 bytes) da estrutura. Sem ela, 11 campos se sobrepõem | `test_bits_altos_do_subtipo_estendem_o_offset` (sintético); `test_amostras_bits_altos_do_subtipo_so_na_s000` |
+| Enum: `u32` (contagem nos 24 bits baixos), 8 bytes de uso desconhecido, pares de 8 bytes (hash do nome, valor `s32`) | **CONFIRMADO** (layout); os 8 bytes são **HIPÓTESE** | 8 enums na `CODE`, nenhum nas `S` |
+| Membros de hash `0x100` não são campos: descrevem o elemento de um array ou mapa, e o `ref` do array aponta para eles pelo índice | **CONFIRMADO** | percurso sem avisos |
+| Ponteiro (8 bytes, duas palavras): 1ª palavra = índice do bloco nos 12 bits baixos e os 12 bits baixos do offset nos bits 20–31; 2ª palavra = o resto do offset deslocado 12 bits à esquerda. Índice 0 ou `0xFFF` = nulo | **CONFIRMADO** | todo ponteiro das 6 amostras cai dentro de um bloco existente; os offsets acima de 4 KiB só batem somando a 2ª palavra (`test_ponteiro_usa_as_duas_palavras`) |
+| Arrays (tipo 13): subtipo 0 = ponteiro + `u16` contagem em +8 (16 bytes); subtipo 5 = ponteiro + `u32` contagem em +8; subtipos 1 e 4 = array fixo dentro da estrutura, com a contagem em `ref >> 16`. O elemento é o membro de índice `ref & 0xFFFF` | **CONFIRMADO** (leitura sem sobreposição e sem avisos); a diferença entre os subtipos 1 e 4 é **HIPÓTESE** | idem |
+| Mapas (tipo 16): 24 bytes, ponteiro em +8 e `u16` contagem em +16; os pares ficam num bloco de hash `0x100` | **HIPÓTESE** forte: só há 1 mapa não vazio nas amostras (2 pares) | `test_campos_sinteticos_com_tipos_e_valores` (sintético) |
+| Tipos escalares e tamanhos: 0 `bool` (1), 1 `s8`, 2 `u8`, 3 `s16`, 4 `u16`, 5 `s32`, 6 `u32`, 7 `f32`, 8 vetor de 2 `f32` (8), 9 e 10 vetores de 3 e 4 `f32` (16), 20 e 21 vetores alinhados (16), 14 enum (4 bytes no subtipo 1), 15 flags, 31 e 32 inteiros de 64 bits | **CONFIRMADO** (tamanhos, pelo espaço entre membros e pela ausência de sobreposição). Os significados seguem o PSO do GTA V e são **HIPÓTESE** para 31 (`u64`?) e 32 (`s64`?) | `pso.NOMES_TIPO` |
+| Tipos 19 e 36 ocupam 16 bytes | **CONFIRMADO** (tamanho); significado **HIPÓTESE** (lidos como 4 `f32`) | 6 e 97 ocorrências na `CODE` |
+| Strings (tipo 11): subtipo 0 = `char[N]` com N em `ref >> 16`; subtipos 7, 8 e 11 = hash de 32 bits | **CONFIRMADO** (tamanhos); não há ponteiros de string nas amostras | idem |
+| Os ids de **itens e modelos** guardados como valor (inventário, listas de animais) são o joaat do nome interno do jogo, sem distinguir maiúsculas | **CONFIRMADO** (2026-12-16): os 3 itens identificados por pares batem com o joaat do nome interno (o dinheiro, o reanimador equino e o damasco enlatado), e 10 nomes de modelo de animal aparecem numa lista de animais da `CODE`. Com uma lista de nomes internos, qualquer item vira um hash calculável, sem par de saves. Nenhum hash é publicado aqui (regra 5) | verificação pontual com a função joaat de `analise.py` |
+| Não há tabela de nomes (`STRF`/`STRS`): estruturas e membros só têm hash. Ser o joaat do nome é **HIPÓTESE** | **CONFIRMADO** (ausência) | `ORDEM_PSO` das 11 amostras |
+| Nas seções `S`, cada valor `s32` ou `f32` ocupa 8 bytes (valor nos 4 primeiros), e os arrays aparecem expandidos como membros de estrutura. Só há `s32`, `f32`, `char[N]` e estruturas | **CONFIRMADO** | contagem por tipo (tabela abaixo). Serem variáveis de script salvas é **HIPÓTESE** |
+| Os 8 primeiros bytes de muitas estruturas da `CODE` ficam fora de qualquer campo e variam entre saves. Parecem endereços de memória do processo | **HIPÓTESE** | o diff mostra esses bytes como "fora de campo"; ficam fora do sinal por padrão |
+
+Leitura tipada do `30015` (as outras amostras têm números parecidos):
+
+| Seção | Blocos | Estruturas | Enums | Campos | Tipos mais comuns |
+|---|---|---|---|---|---|
+| `CODE` | 94 | 104 | 8 | 130.339 | `u8` 80.599 (inclui os 64 KiB de `FF`), hash 17.647, `u32` 12.381, `s32` 3.649, `bool` 3.452 |
+| `S000` | 3 | 214 | 0 | 11.518 | `s32` 10.508, `f32` 946, `char[N]` 64 |
+| `S001`–`S008` | 3 cada | 5–19 | 0 | 768–5.397 | quase só `s32` (`f32` em `S002` e `S008`) |
+
+**Ruído e progresso** (`python -m rdr2save.diff`; campos mudados, sem os bytes fora de campo):
+
+| Par | O que separa os saves | `CODE` | Seções `S` |
+|---|---|---|---|
+| `30000` × `30001` | nada (3 s) | 295 campos (+1.911 bytes fora de campo) | 0 |
+| `30003` × `30004` | nada (5 s) | 14 campos (+1.603 bytes fora de campo) | 0 |
+| `30000` × `30015` | 2 dias de jogo, 38,6% → 39,1% | 11.610 | `S000` 501, `S001` 3, `S002` 88, `S003` 1, `S004` 5, `S005` 2, `S006` 0, `S007` 633, `S008` 159 |
+
+Conclusão (**CONFIRMADO** nos dois pares sem ação): sem progresso, nenhum campo das seções `S` muda. Uma ação que mexe numa seção `S` aparece sem ruído de fundo. A `CODE` muda sempre, por isso um par de controle é obrigatório (`test_amostras_saves_seguidos_so_mudam_a_code`).
+
+Implementação: `rdr2save/pso.py` (leitura) e `rdr2save/diff.py` (comparação). Reproduzir: `pytest tests/test_pso.py tests/test_diff.py` e `python -m rdr2save.diff samples/atual/<data>_SRDR30000 samples/atual/<data>_SRDR30001`.

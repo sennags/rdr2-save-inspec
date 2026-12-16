@@ -2,6 +2,8 @@
 
 Uso:
     python -m rdr2save.copiar_amostras [--config config.local.toml] [--destino samples]
+    python -m rdr2save.copiar_amostras --listar
+    python -m rdr2save.copiar_amostras --slot SRDR30005 SRDR30006 --grupo pares
 
 - Lê a pasta de saves em config.local.toml ([caminhos] saves) e os slots em [amostras].
 - Cada slot é copiado com o .bak, quando existir, para samples/atual/ ou samples/outras/.
@@ -9,6 +11,9 @@ Uso:
 - Preserva a data do arquivo, confere o SHA-1 da cópia com o do original e registra
   tamanho e SHA-1 em samples/manifest.json.
 - Recusa qualquer destino dentro de uma pasta Profiles ou da pasta de saves (regra 1).
+- --listar só mostra os slots da pasta de saves (data, hora, tamanho e título), sem copiar.
+  Serve para saber qual arquivo cada save do protocolo da etapa 5 criou.
+- --slot copia os slots dados para o grupo de --grupo (padrão: pares), sem mexer no config.
 """
 
 from __future__ import annotations
@@ -25,7 +30,7 @@ from pathlib import Path
 from typing import Iterable
 
 RAIZ_PROJETO = Path(__file__).resolve().parent.parent
-GRUPOS = ("atual", "outras")
+GRUPOS = ("atual", "outras", "pares")   # pares: saves do protocolo de diferenças (etapa 5)
 TAM_TITULO = 0x100  # região em texto plano usada só para registrar o título bruto
 
 
@@ -169,7 +174,7 @@ def copiar(config: Config, destino: Path) -> dict:
     for grupo in GRUPOS:
         pasta = validar_destino(destino / grupo, config.saves)
         pasta.mkdir(exist_ok=True)
-        for slot in config.slots[grupo]:
+        for slot in config.slots.get(grupo, []):
             arquivos = _arquivos_do_slot(config.saves, slot)
             if not arquivos:
                 print(f"AVISO: slot {slot} não existe na pasta de saves", file=sys.stderr)
@@ -190,17 +195,44 @@ def copiar(config: Config, destino: Path) -> dict:
     return manifest
 
 
+def listar_slots(saves: Path) -> list[dict]:
+    """Slots SRDR3* da pasta de saves (sem os .bak), do mais antigo ao mais novo. Só leitura."""
+    slots = []
+    for p in saves.iterdir():
+        if not (p.is_file() and p.name.startswith("SRDR3") and p.suffix != ".bak"):
+            continue
+        with open(p, "rb") as f:  # regra 1: só leitura, e só o cabeçalho
+            cabecalho = f.read(TAM_TITULO)
+        st = p.stat()
+        slots.append({"slot": p.name, "mtime": st.st_mtime, "tamanho": st.st_size,
+                      "titulo": titulo_bruto(cabecalho)})
+    return sorted(slots, key=lambda s: s["mtime"])
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Copia os saves configurados para samples/ (somente leitura).")
     p.add_argument("--config", type=Path, default=RAIZ_PROJETO / "config.local.toml")
     p.add_argument("--destino", type=Path, default=RAIZ_PROJETO / "samples")
+    p.add_argument("--listar", action="store_true", help="só lista os slots da pasta de saves")
+    p.add_argument("--slot", nargs="+", metavar="SRDR3....", help="copia só estes slots")
+    p.add_argument("--grupo", choices=GRUPOS, default="pares", help="grupo dos slots de --slot (padrão: pares)")
     args = p.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
 
     if not args.config.exists():
         print(f"config não encontrada: {args.config} (copie config.example.toml)", file=sys.stderr)
         return 2
+    config = carregar_config(args.config)
+    if args.listar:
+        for s in listar_slots(config.saves):
+            quando = dt.datetime.fromtimestamp(s["mtime"]).strftime("%Y-%m-%d %H:%M:%S")
+            print(f"{s['slot']:12} {quando}  {s['tamanho']:>9}  {s['titulo']}")
+        return 0
+    if args.slot:
+        config = Config(saves=config.saves, slots={args.grupo: list(args.slot)}, executavel=config.executavel)
     try:
-        manifest = copiar(carregar_config(args.config), args.destino)
+        manifest = copiar(config, args.destino)
     except DestinoProibido as e:
         print(f"RECUSADO: {e}", file=sys.stderr)
         return 3

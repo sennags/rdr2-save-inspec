@@ -12,6 +12,9 @@ executavel = 'C:\Caminho\Para\Red Dead Redemption 2\RDR2.exe'
 # Cada slot é copiado junto com o .bak, quando existir.
 atual = ["SRDR30000"]
 outras = []
+# Saves dos pares da etapa 5 (samples/pares/). Também dá para copiar avulso:
+#   python -m rdr2save.copiar_amostras --slot SRDR30005 SRDR30006
+pares = []
 
 [privacidade]
 # O hook de commit já deriva o nome do usuário do Windows e o ID do perfil de "saves".

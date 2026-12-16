@@ -28,6 +28,30 @@ Só para testes técnicos (formato, cifra). Não aparecem no site.
 
 Os `.bak` podem ter data diferente do principal; nesse caso a cópia recebe a data do próprio `.bak`.
 
-## Pares para o método de diferenças (etapa 5)
+## pares/ — pares para o método de diferenças (etapa 5)
 
-Nenhum ainda. Cada par novo entra aqui com a ação que separa A de B.
+Saves gerados pelo roteiro de [docs/PROTOCOLO_DIFF.md](../docs/PROTOCOLO_DIFF.md), copiados com `python -m rdr2save.copiar_amostras --slot <slots>`. Cada save entra aqui com o passo do roteiro e a ação que o separa do anterior (data sem horário, regra 5).
+
+### Sessão 1 (2026-12-16, jogada atual, 39.1%)
+
+| Passo | Slot | Ação desde o passo anterior |
+|---|---|---|
+| P1 | SRDR30002 | — (início, na frente do armazém) |
+| P2 | SRDR30005 | controle: andar e esperar, sem ação |
+| P3 | SRDR30006 | comprar 1 damasco enlatado ($0,75) |
+| P4 | SRDR30007 | comprar mais 1 damasco enlatado ($0,75) |
+| (autosave) | SRDR30015 | salvamento automático entre P4 e P5 |
+| P5 | SRDR30008 | estudar antilocapra macho (com viagem antes) |
+| P6 | SRDR30009 | estudar antilocapra fêmea |
+
+Todos os arquivos estão em `pares/` com o prefixo `2026-12-16_`.
+
+### Sessão 2 (2026-12-16, colecionáveis: cartas de cigarro)
+
+3 saves, e não os 4 do roteiro. Ações relatadas pelo jogador e conferidas nos dados.
+
+| Passo | Slot | Ação desde o passo anterior |
+|---|---|---|
+| S1 | SRDR30010 | — |
+| S2 | SRDR30012 | comprar 1 maço de cigarros de primeira ($5,00), que deu 1 carta de cigarro |
+| S3 | SRDR30011 | comprar outro maço ($5,00, mais 1 carta) e 1 reanimador equino ($9,50) |

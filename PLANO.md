@@ -119,6 +119,7 @@ rdr2 save inspec/
 │  ├─ header.py                # etapa 2
 │  ├─ analise.py               # etapa 3 (entropia, blocos repetidos, mapa)
 │  ├─ crypto.py                # etapa 4 (só se der certo)
+│  ├─ pso.py                   # etapa 5 (esquema PSO: campos tipados)
 │  ├─ diff.py                  # etapa 5
 │  ├─ exportar.py              # etapa 6
 │  └─ copiar_amostras.py       # etapa 1 (lê Profiles, escreve só em samples/)
@@ -233,7 +234,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
 
 ### Etapa 5 — Mapeamento de campos por diferença
 - **Objetivo:** associar ações do jogo a offsets ou campos, usando pares de saves que diferem em **uma única** ação.
-- **Arquivos:** `docs/PROTOCOLO_DIFF.md`, `rdr2save/diff.py`, `tests/test_diff.py`, `docs/campos.md` (tabela de campo, offset, tipo, evidência e status).
+- **Arquivos:** `docs/PROTOCOLO_DIFF.md`, `rdr2save/diff.py`, `tests/test_diff.py`, `docs/campos.md` (tabela de campo, offset, tipo, evidência e status). Acrescentados na execução: `rdr2save/pso.py` e `tests/test_pso.py` (leitura tipada do esquema), `tests/pso_sintetico.py` (saves sintéticos) e as opções `--listar` e `--slot` do `copiar_amostras`.
 - **Protocolo para você seguir** (detalhado em `PROTOCOLO_DIFF.md`):
   1. Carregar um save, ficar parado num lugar seguro e salvar manualmente no slot A.
   2. Fazer **uma** ação. Pela ordem de prioridade (decisão 7):
@@ -251,7 +252,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
 - **Pronto quando:** `pytest tests/test_diff.py` passa com pares sintéticos. Com um par real de "pegar 1 carta de cigarro", o script aponta um campo (contador +1 ou bit/flag que liga) que aparece nas 2 repetições e não aparece no controle. Esse campo entra em `campos.md` como CONFIRMADO.
 - **Depois da etapa 4:** o diff roda no modo descriptografado e pode comparar por seção (`CODE`, `S000`…`S008`). Entre saves seguidos sem ação, só a `CODE` muda. Decodificar o esquema `PSCH` dá nome (hash) e tipo a cada campo, e isso entra no começo desta etapa.
 - **Observação:** gastar $1 é o par de calibração mais fácil (valor conhecido, delta exato), mesmo sem dinheiro no site. Ele pode servir só para validar o método no primeiro par.
-- **Esforço:** G (cada campo novo ≈ P, mas depende de você jogar) · **Status:** pendente
+- **Esforço:** G (cada campo novo ≈ P, mas depende de você jogar) · **Status:** concluída. A parte que não depende do jogo foi concluída em 2026-12-16: leitura tipada do esquema PSO, `diff.py` nos dois modos, protocolo, `campos.md` ainda sem campos e 32 testes novos (123 na suíte). `pytest tests/test_diff.py` passa com pares sintéticos. Sessão 1 jogada e analisada em 2026-12-16: **compêndio de animais CONFIRMADO** (primeiro campo de prioridade da decisão 7) e dinheiro/inventário confirmados como calibração (`docs/campos.md`). Sessão 2: **cartas de cigarro CONFIRMADAS** (cada carta é um item do inventário). Com isso o critério foi atingido, e a etapa foi **concluída em 2026-12-16**. Desafios, lendários e os outros colecionáveis seguem pelo mesmo protocolo, um par por vez (detalhes em [PROGRESSO.md](PROGRESSO.md)).
 
 ### Etapa 6 — Exportador `progresso.json`
 - **Objetivo:** gerar um JSON estável com tudo o que foi lido, sem inventar nada.
@@ -298,7 +299,11 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
 
 Itens combinados para o futuro. Nenhum deles entra antes do MVP, mas o desenho atual (catálogo por `id`, i18n, campos mapeados por diferença) já foi pensado para recebê-los.
 
-- **R1 — Caçador e roupas de pele:** quais roupas o caçador de Saint Denis (Trapper) faz com as peles dos animais, o que cada uma exige e quais você já tem. Depende de mapear o inventário e as roupas compradas (etapa 5, novos pares de saves).
+- **R1 — Caçador e roupas de pele (pedido reforçado em 2026-12-16):** quais roupas o caçador (Trapper) faz com as peles, o que cada uma exige, quais você já comprou e **quais peles faltam** para cada roupa.
+  - **Já temos:** o inventário (quantidade por item) e os nomes das peles comuns (lista pública de ícones: 17 presentes no save). Os lendários caçados também já são lidos.
+  - **Falta:** (a) como o save marca uma roupa do caçador comprada, que exige um par de saves (comprar 1 peça); (b) nomes das peles lendárias e perfeitas no inventário (par de saves ou outra fonte); (c) a receita de cada roupa (peles necessárias), escrita à mão no catálogo, em PT-BR e com a nossa redação (regra 5).
+- **R5 — Melhorias do acampamento:** quais melhorias do livro-caixa já foram compradas e quais faltam, com o custo. Nenhuma fonte de nomes cobre isso. Precisa de um par de saves (comprar 1 melhoria) e de um catálogo escrito à mão.
+- **Cobertura do trainer (verificada em 2026-12-16):** ele dá nomes para os ícones do mapa (esculturas, lendários, ossos, pontos de interesse), os conjuntos de cartas de cigarro, as plantas exóticas e os modelos de animais. **Não** dá nomes para desafios, estado de missões, apanhadores de sonhos, relíquias de família, peles ou melhorias do acampamento. Esses saem por pares de saves (protocolo da etapa 5) ou por outras listas.
 - **R2 — Inspetor de missões:**
   - quais missões faltam no capítulo atual;
   - onde encontrar cada uma no mapa;
@@ -316,4 +321,6 @@ Itens combinados para o futuro. Nenhum deles entra antes do MVP, mas o desenho a
 - ~~**Etapa 4, hipótese 1:** testar a chave da fonte HTOS?~~ Ficou desnecessária: a chave foi achada no `RDR2.exe` local (decisão 3), e a chave da fonte pública nunca foi baixada nem usada.
 - ~~**Distribuição da chave (regra 5):** publicar a rotina que acha a chave no executável?~~ **Decidido em 2026-12-16: fica só local.** `rdr2save/localizar_chave.py` e `tests/test_localizar_chave.py` continuam fora do git via `.git/info/exclude`. O repositório público tem só o `crypto.py`, que lê a chave de `keys/` e não sabe encontrá-la. A decisão pode ser revista depois; publicar não tem volta.
 
-A próxima sessão começa pela etapa 5, que precisa de pares de saves gerados no jogo, ou pela etapa 6, que já pode começar só com o cabeçalho.
+- **Caminhos dos campos no repositório público (etapa 5):** cada campo do save só é identificado pelos hashes do esquema PSO (ex.: seção `S000`, estrutura X, membro Y). Esses hashes são iguais em todo save do jogo e não trazem dado pessoal, mas são bytes do save, e a etapa 4 decidiu deixá-los fora do repositório por cautela. Sem eles, o exportador publicado (etapa 6) não sabe onde ler cada item. Opções: (a) publicar os caminhos em `docs/campos.md` e no catálogo; (b) manter os caminhos num arquivo local ignorado, e o repositório só descreve os campos. Até a decisão, vale (b), e `test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados` garante isso. A decisão só é necessária quando o primeiro campo for confirmado.
+
+A próxima sessão começa a etapa 6 (exportador), que já pode usar o cabeçalho, o compêndio, as cartas de cigarro e o dinheiro. Para mostrar os nomes das cartas e dos animais, ela vai precisar de uma tabela id → nome. Em paralelo, novos pares (desafios, lendários) seguem o [PROTOCOLO_DIFF.md](docs/PROTOCOLO_DIFF.md).
