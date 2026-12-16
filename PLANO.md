@@ -201,7 +201,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
 - **Como:** ler `00 00 00 04` e depois UTF-16LE até `00 00`. Uma regex com grupos nomeados separa o prefixo `(Salvamento Automático)`, a missão, `(NN.N%)` e a data. Um título fora do padrão (outro idioma, por exemplo) devolve os campos como `null` e guarda o título bruto, sem levantar erro.
 - **Depende de:** 1.
 - **Pronto quando:** `pytest tests/test_header.py` passa com as amostras da jogada atual (valores esperados em `samples/esperado.json`, ignorado pelo git) e com 2 casos sintéticos: um título sem prefixo de autosave e um título que não segue o padrão. Além disso, `python -m rdr2save.header samples/…SRDR30015` imprime `{"autosave": true, "missao": "Arcádia para Amadores", "percentual": 39.1, "data": "2026-12-10T…"}`, com o horário do save.
-- **Esforço:** P · **Status:** pendente
+- **Esforço:** P · **Status:** concluída em 2026-12-16 (10 testes novos, 48 na suíte; detalhes em [PROGRESSO.md](PROGRESSO.md)).
 
 ### Etapa 3 — Análise estrutural do binário
 - **Objetivo:** mapear o arquivo sem descriptografar: regiões, campos em texto plano depois do título (`0x104…`), alinhamento, blocos repetidos e regiões que mudam entre saves. Pesquisar documentação pública sobre saves de jogos da engine RAGE (GTA V PC e RDR2) e sobre ferramentas abertas de save do RDR2, só para entender o formato.
@@ -311,4 +311,4 @@ Itens combinados para o futuro. Nenhum deles entra antes do MVP, mas o desenho a
 
 ## Perguntas pendentes
 
-Nenhuma. A próxima sessão começa pela etapa 2 (e pode tocar a etapa 3 em paralelo).
+Nenhuma. A próxima sessão começa pela etapa 3 (a etapa 6 já pode começar só com o cabeçalho).

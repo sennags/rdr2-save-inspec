@@ -5,7 +5,7 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 | Etapa | Status | Última atualização |
 |---|---|---|
 | 1 — Estrutura, `.gitignore` e cópia das amostras | concluída | 2026-12-16 |
-| 2 — Parser do cabeçalho | pendente | — |
+| 2 — Parser do cabeçalho | concluída | 2026-12-16 |
 | 3 — Análise estrutural | pendente | — |
 | 4 — Spike de descriptografia | pendente | — |
 | 5 — Mapeamento por diferença | pendente | — |
@@ -13,6 +13,37 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 | 7 — Site local | pendente | — |
 
 ## Registro
+
+### 2026-12-16 — Etapa 2: parser do cabeçalho
+
+**O que foi feito**
+
+- `rdr2save/header.py`: lê só os primeiros `0x104` bytes (em `"rb"`), confere o marcador `00 00 00 04`, decodifica o título UTF-16LE até `00 00` e separa, por regex com grupos nomeados, o prefixo `(Salvamento Automático)`, a missão, o `%` e a data/hora (MM/DD/AA HH:MM:SS → ISO 8601). Título fora do padrão devolve os campos `null` com o título bruto; data impossível vira `null`; arquivo sem marcador levanta `CabecalhoInvalido`.
+- CLI `python -m rdr2save.header <save>` imprime `autosave`, `missao`, `percentual` e `data` (`--titulo` inclui o título bruto).
+- `docs/FORMATO.md` criado com a seção **Cabeçalho** (CONFIRMADO x HIPÓTESE).
+
+**Arquivos criados ou alterados**
+
+`rdr2save/header.py`, `tests/test_header.py`, `docs/FORMATO.md`, `PLANO.md` (status) e `PROGRESSO.md`.
+
+**Como foi validado**
+
+| Critério | Resultado |
+|---|---|
+| `pytest tests/test_header.py` | **10 passed**: 5 sintéticos (sem autosave, com autosave e parênteses no nome da missão, fora do padrão, data inválida, sem marcador), conferência das 11 amostras contra `samples/esperado.json` (título bruto e título remontado a partir dos campos), 3 amostras da jogada atual (autosave, missão, %, dia) e o CLI. |
+| `python -m rdr2save.header samples/atual/2026-12-10_SRDR30015` | `{"autosave": true, "missao": "Arcádia para Amadores", "percentual": 39.1, "data": "2026-12-10T…"}` (horário omitido aqui pela regra 5). |
+| Suíte completa | `pytest`: **48 passed**; a guarda do `conftest.py` não acusou mudança na pasta de saves. |
+
+**Problemas e decisões**
+
+- Os testes versionados só fixam missão, `%`, autosave e **dia**; o horário é comparado apenas com o `esperado.json` (ignorado), pela regra 5.
+- A missão é capturada de forma não gulosa até o último ` (NN.N%) - `, então nomes com parênteses funcionam.
+- Sem fuso horário na data: o título não traz fuso (hipótese: horário local do PC).
+- Ainda não confirmado em jogo: se a missão do título é a última concluída e se o `%` é o do menu (registrado como HIPÓTESE no `FORMATO.md`).
+
+**O que ficou para depois**
+
+- Etapa 3 (análise estrutural; completa o `FORMATO.md`). A etapa 6 já pode usar este parser.
 
 ### 2026-12-16 — Etapa 1: estrutura, `.gitignore` e cópia das amostras
 
