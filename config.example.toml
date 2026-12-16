@@ -1,0 +1,19 @@
+# Copie para config.local.toml (ignorado pelo git) e ajuste os caminhos.
+# Nunca coloque caminhos reais neste arquivo: ele é público.
+
+[caminhos]
+# Pasta de saves do modo história (lida só para leitura).
+saves = 'C:\Users\SEU_USUARIO\Documents\Rockstar Games\Red Dead Redemption 2\Profiles\ID_DO_PERFIL'
+# Executável do jogo (só leitura, só na etapa 4).
+executavel = 'C:\Caminho\Para\Red Dead Redemption 2\RDR2.exe'
+
+[amostras]
+# Slots copiados para samples/atual/ (jogada atual) e samples/outras/ (testes técnicos).
+# Cada slot é copiado junto com o .bak, quando existir.
+atual = ["SRDR30000"]
+outras = []
+
+[privacidade]
+# O hook de commit já deriva o nome do usuário do Windows e o ID do perfil de "saves".
+# Termos adicionais a recusar em arquivos versionados e mensagens de commit:
+termos_extras = []

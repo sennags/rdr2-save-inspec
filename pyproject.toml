@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rdr2save"
+version = "0.1.0"
+description = "Leitor local de progresso do RDR2 (modo história, PC), somente leitura."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["rdr2save"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
