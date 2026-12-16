@@ -4,7 +4,7 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 
 | Etapa | Status | Última atualização |
 |---|---|---|
-| 1 — Estrutura, `.gitignore` e cópia das amostras | concluída (falta só o remoto público, que aguarda autorização) | 2026-12-16 |
+| 1 — Estrutura, `.gitignore` e cópia das amostras | concluída | 2026-12-16 |
 | 2 — Parser do cabeçalho | pendente | — |
 | 3 — Análise estrutural | pendente | — |
 | 4 — Spike de descriptografia | pendente | — |
@@ -50,7 +50,7 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 
 **Problemas e decisões**
 
-- **Remoto público no GitHub não foi criado.** Criar o repositório público e enviar o código é uma publicação, e fica para quando você confirmar. Por enquanto o repositório existe só localmente.
+- **Remoto público:** criado e enviado em 2026-12-16, depois da sua autorização: https://github.com/sennags/rdr2-save-inspec. Antes do envio, uma auditoria do histórico não encontrou dados pessoais nem dados de save.
 - O hook foi versionado em `.githooks/` com `core.hooksPath`, em vez de um arquivo solto em `.git/hooks/`. Assim ele entra no repositório e qualquer clone pode ativá-lo. Também foi acrescentado um hook `commit-msg`, porque a regra 5 proíbe os termos pessoais nas mensagens de commit.
 - Além dos termos do plano (usuário do Windows e ID do perfil), o hook também recusa a pasta do jogo, que vem do caminho do executável.
 - Entraram no `.gitignore` itens que o plano não listava: `*.egg-info/`, gerado pelo `pip install -e`.
@@ -62,5 +62,4 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 
 **O que ficou para depois**
 
-- Criar o remoto público e fazer o `push` (aguarda sua confirmação).
 - Etapa 2 (parser do cabeçalho); a etapa 3 pode correr em paralelo.

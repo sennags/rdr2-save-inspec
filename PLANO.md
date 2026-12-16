@@ -193,7 +193,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
   - `python -m rdr2save.copiar_amostras` cria `samples/manifest.json`, e o SHA-1 de cada cópia bate com o do original;
   - `git check-ignore samples/SRDR30015` devolve o caminho (o arquivo está ignorado);
   - `pytest tests/test_somente_leitura.py` passa: chamar a cópia com destino dentro de `Profiles` gera erro, e nenhum arquivo de `Profiles` muda de data ou hash durante a suíte.
-- **Esforço:** P/M · **Status:** concluída em 2026-12-16 (38 testes passando; detalhes em [PROGRESSO.md](PROGRESSO.md)). Falta só o remoto no GitHub, que aguarda sua autorização para publicar.
+- **Esforço:** P/M · **Status:** concluída em 2026-12-16 (38 testes passando; remoto público em https://github.com/sennags/rdr2-save-inspec; detalhes em [PROGRESSO.md](PROGRESSO.md)).
 
 ### Etapa 2 — Parser do cabeçalho
 - **Objetivo:** extrair do bloco em texto plano: título bruto, se é salvamento automático, nome da última missão, % de conclusão e data e hora (formato MM/DD/AA).
@@ -311,6 +311,4 @@ Itens combinados para o futuro. Nenhum deles entra antes do MVP, mas o desenho a
 
 ## Perguntas pendentes
 
-- Criar o remoto **público** no GitHub e enviar o repositório (decisão 6). Publicar exige sua confirmação explícita; o repositório só existe localmente até lá.
-
-A próxima sessão começa pela etapa 2 (e pode tocar a etapa 3 em paralelo).
+Nenhuma. A próxima sessão começa pela etapa 2 (e pode tocar a etapa 3 em paralelo).
