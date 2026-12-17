@@ -1,5 +1,5 @@
 {
-  "_nota": "Caminhos no esquema PSO dos campos CONFIRMADOS em docs/campos.md que o exportador usa. Publicados por decisão de 2026-12-16 (PLANO.md). São iguais em todo save do build 13773296 e não trazem dado pessoal. Formato do caminho em rdr2save/pso.py; '[]' marca a lista.",
+  "_nota": "Caminhos no esquema PSO dos campos CONFIRMADOS em docs/campos.md que o exportador usa. Publicados por decisão de 2026-12-16 (PROGRESSO.md, Decisões). São iguais em todo save do build 13773296 e não trazem dado pessoal. Formato do caminho em rdr2save/pso.py; '[]' marca a lista.",
   "build": "13773296",
   "campos": {
     "inventario_quantidade": {

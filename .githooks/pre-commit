@@ -1,5 +1,5 @@
 #!/bin/sh
-# Hook de privacidade (PLANO.md, regra 5). Ativado com: git config core.hooksPath .githooks
+# Hook de privacidade (CLAUDE.md, regra 5). Ativado com: git config core.hooksPath .githooks
 raiz="$(git rev-parse --show-toplevel)"
 if [ -x "$raiz/.venv/Scripts/python.exe" ]; then py="$raiz/.venv/Scripts/python.exe"
 elif [ -x "$raiz/.venv/bin/python" ]; then py="$raiz/.venv/bin/python"

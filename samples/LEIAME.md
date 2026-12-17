@@ -1,6 +1,6 @@
 # samples/
 
-Cópias dos saves usadas no projeto. **Só este arquivo é versionado**: as cópias, o `manifest.json` (tamanho e SHA-1) e o `esperado.json` (títulos completos e SHA-1 usados nos testes) ficam fora do git (regras 2 e 5 do [PLANO.md](../PLANO.md)).
+Cópias dos saves usadas no projeto. **Só este arquivo é versionado**: as cópias, o `manifest.json` (tamanho e SHA-1) e o `esperado.json` (títulos completos e SHA-1 usados nos testes) ficam fora do git (regras 2 e 5 do [CLAUDE.md](../CLAUDE.md)).
 
 As cópias são geradas por `python -m rdr2save.copiar_amostras`, que lê a pasta de saves só para leitura. O nome de cada cópia é `AAAA-MM-DD_<nome original>`, com a data de modificação do original.
 

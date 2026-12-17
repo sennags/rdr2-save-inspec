@@ -1,4 +1,4 @@
-"""Verificação de privacidade dos commits (regra 5 do PLANO.md).
+"""Verificação de privacidade dos commits (regra 5 do CLAUDE.md).
 
 Modos:
   --pre-commit        verifica os arquivos no índice (staged) e o e-mail do autor
@@ -206,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
         erros = verificar_todos(raiz, termos, segredos)
 
     if erros:
-        print("Commit recusado pela verificação de privacidade (PLANO.md, regra 5):", file=sys.stderr)
+        print("Commit recusado pela verificação de privacidade (CLAUDE.md, regra 5):", file=sys.stderr)
         for e in erros:
             print(f"  - {e}", file=sys.stderr)
         return 1

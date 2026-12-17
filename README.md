@@ -2,7 +2,7 @@
 
 Leitor local de progresso do Red Dead Redemption 2 (modo história, PC). Lê **cópias** dos arquivos de save, extrai o que for possível e mostra num site local em estilo checklist de 100%.
 
-Plano e regras: [PLANO.md](PLANO.md). Andamento: [PROGRESSO.md](PROGRESSO.md).
+Regras e convenções: [CLAUDE.md](CLAUDE.md). Estado, limitações e roadmap: [PROGRESSO.md](PROGRESSO.md).
 
 ## Princípios
 
@@ -35,7 +35,7 @@ Copia os slots configurados (com os `.bak`) para `samples/atual/` e `samples/out
 .venv\Scripts\python -m rdr2save.crypto samples\atual\<data>_SRDR30015 --dump dumps\
 ```
 
-Precisa da chave em `keys/rdr2_pc.key` (fora do git). A chave nunca é publicada: ela vem do `RDR2.exe` de quem usa (veja a etapa 4 no [PLANO.md](PLANO.md)). O comando confere a chave pelo bloco de zeros do próprio save, imprime a estrutura (seções e blocos, sem bytes do save) e grava o texto plano em `dumps/`, também fora do git.
+Precisa da chave em `keys/rdr2_pc.key` (fora do git). A chave nunca é publicada: ela vem do `RDR2.exe` de quem usa (regra 5 do [CLAUDE.md](CLAUDE.md)). O comando confere a chave pelo bloco de zeros do próprio save, imprime a estrutura (seções e blocos, sem bytes do save) e grava o texto plano em `dumps/`, também fora do git.
 
 ## Comparar pares de saves (etapa 5)
 

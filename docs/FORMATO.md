@@ -1,6 +1,6 @@
 # FORMATO — saves do RDR2 (modo história, PC/Steam)
 
-Fatos e hipóteses sobre o formato dos arquivos `SRDR3*`. Cada item é marcado como **CONFIRMADO** (com a evidência) ou **HIPÓTESE** (com o que falta). Sem bytes do save, chaves ou trechos do executável (regra 5 do [PLANO.md](../PLANO.md)).
+Fatos e hipóteses sobre o formato dos arquivos `SRDR3*`. Cada item é marcado como **CONFIRMADO** (com a evidência) ou **HIPÓTESE** (com o que falta). Sem bytes do save, chaves ou trechos do executável (regra 5 do [CLAUDE.md](../CLAUDE.md)).
 
 Build do jogo das amostras: `13773296` (Steam).
 
@@ -104,7 +104,7 @@ Resultado: **sucesso**, em uma sessão e bem abaixo do limite de 8 h. O corpo fo
 | 4. Depois de descriptografar: tags e compressão | **CONFIRMADO**: marca `RSAV`, tabela de seções e, em cada seção, um contêiner PSO (`PSIN`, `PMAP`, `PSCH`, `PSIG`, `CHKS`). **Sem compressão**: entropia de 4,1–4,5 bits/byte no corpo e de no máximo 5,61 em cada `PSIN`; centenas de strings ASCII legíveis (1.038 com 6 ou mais caracteres no `30015`) | `test_amostras_texto_plano_com_entropia_de_dados`; `python -m rdr2save.crypto <save>` |
 | 5. Checksum dos blocos `CHKS` | Só documentado (não recalculamos, porque nunca escrevemos saves). O campo de tamanho coberto foi conferido; o hash de 32 bits não foi verificado | `crypto.verificar_estrutura` |
 
-**Método da chave** (sem publicar a chave nem trechos do executável, regra 5): o bloco Z é o bloco mais frequente do corpo de qualquer save. Cada janela de 32 bytes das seções `.data`, `.rdata` e `_RDATA` do PE é testada como chave AES-256. A chave certa cifra 16 bytes zero exatamente no bloco Z, e uma coincidência ao acaso tem chance de 2⁻¹²⁸. Antes de gravar, a candidata ainda precisa produzir `RSAV` em `0x110`. A chave fica em `keys/rdr2_pc.key`, ignorado pelo git, e o hook de commit recusa qualquer arquivo ou mensagem que contenha a chave (bruta, em hex ou em base64). A rotina de busca existe só localmente: publicá-la ou não é uma decisão pendente (PLANO.md, regra 5, "Distribuição da chave").
+**Método da chave** (sem publicar a chave nem trechos do executável, regra 5): o bloco Z é o bloco mais frequente do corpo de qualquer save. Cada janela de 32 bytes das seções `.data`, `.rdata` e `_RDATA` do PE é testada como chave AES-256. A chave certa cifra 16 bytes zero exatamente no bloco Z, e uma coincidência ao acaso tem chance de 2⁻¹²⁸. Antes de gravar, a candidata ainda precisa produzir `RSAV` em `0x110`. A chave fica em `keys/rdr2_pc.key`, ignorado pelo git, e o hook de commit recusa qualquer arquivo ou mensagem que contenha a chave (bruta, em hex ou em base64). A rotina de busca existe só localmente, fora do repositório público (decidido em 2026-12-16; regra 5 do [CLAUDE.md](../CLAUDE.md)).
 
 Implementação publicada: `rdr2save/crypto.py` (carrega a chave de `keys/`, valida pelo bloco Z, descriptografa, confere o contêiner e grava o dump em `dumps/`). Reproduzir: `python -m rdr2save.crypto samples/atual/<data>_SRDR30015 --dump dumps/` e `pytest tests/test_crypto.py`.
 

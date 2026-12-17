@@ -194,7 +194,7 @@ def test_hook_aceita_commit_limpo(repo):
 # --- o próprio repositório --------------------------------------------------
 
 def test_repositorio_atual_passa_na_verificacao():
-    """Todos os arquivos versionados (inclusive PLANO.md e PROGRESSO.md) passam no filtro."""
+    """Todos os arquivos versionados (inclusive CLAUDE.md e PROGRESSO.md) passam no filtro."""
     if not (RAIZ / "config.local.toml").exists():
         pytest.skip("config.local.toml ausente")
     r = subprocess.run([sys.executable, str(SCRIPT), "--todos"], cwd=RAIZ, capture_output=True, text=True)

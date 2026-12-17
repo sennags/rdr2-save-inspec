@@ -182,7 +182,7 @@ def test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados(amostras):
     """Regra 5: hashes do esquema só entram no repositório em data/campos_pso.json.
 
     Em 2026-12-16 ficou decidido publicar os caminhos dos campos que o exportador usa
-    (PLANO.md, "Perguntas pendentes"). Eles ficam todos nesse arquivo; qualquer outro
+    (PROGRESSO.md, "Decisões"). Eles ficam todos nesse arquivo; qualquer outro
     arquivo versionado (ou novo e não ignorado) com um hash do esquema falha aqui."""
     import re
     import subprocess

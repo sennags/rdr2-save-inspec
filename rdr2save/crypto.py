@@ -64,7 +64,7 @@ class FormatoInesperado(ValueError):
 
 def carregar_chave(caminho: Path = CHAVE_PADRAO) -> bytes:
     if not caminho.is_file():
-        raise ChaveAusente(f"chave não encontrada em {caminho} (veja a etapa 4 no PLANO.md)")
+        raise ChaveAusente(f"chave não encontrada em {caminho} (regra 5 do CLAUDE.md: a chave vem do RDR2.exe de quem usa)")
     with open(caminho, "rb") as f:
         chave = f.read()
     if len(chave) != TAM_CHAVE:
