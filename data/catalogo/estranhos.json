@@ -1,0 +1,13 @@
+{
+  "categoria": "estranhos",
+  "ordem": 6,
+  "grupos": [
+    {
+      "id": "estranhos",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": []
+    }
+  ]
+}

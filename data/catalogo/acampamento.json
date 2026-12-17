@@ -1,0 +1,13 @@
+{
+  "categoria": "acampamento",
+  "ordem": 10,
+  "grupos": [
+    {
+      "id": "melhorias_acampamento",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 0,
+      "itens": []
+    }
+  ]
+}

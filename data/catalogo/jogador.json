@@ -1,0 +1,30 @@
+{
+  "categoria": "jogador",
+  "ordem": 8,
+  "grupos": [
+    {
+      "id": "atributos_maximos",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 3,
+      "itens": [
+        {
+          "id": "atributo_vida"
+        },
+        {
+          "id": "atributo_vigor"
+        },
+        {
+          "id": "atributo_olho_morto"
+        }
+      ]
+    },
+    {
+      "id": "vinculo_cavalo",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 1,
+      "itens": []
+    }
+  ]
+}

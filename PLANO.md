@@ -123,7 +123,7 @@ rdr2 save inspec/
 │  ├─ diff.py                  # etapa 5
 │  ├─ exportar.py              # etapa 6
 │  └─ copiar_amostras.py       # etapa 1 (lê Profiles, escreve só em samples/)
-├─ server/app.py               # etapa 7 (FastAPI)
+├─ server/app.py               # etapa 7 (FastAPI, só 127.0.0.1)
 ├─ web/index.html, app.js, style.css
 └─ tests/
 ```
@@ -266,7 +266,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
   - **Preparado para tradução (decisão 8):** o JSON guarda só o `id` de cada item. Os nomes ficam em `data/i18n/pt-BR.json`, com a grafia do jogo. Outro idioma vira só mais um arquivo.
 - **Depende de:** 2 (mínimo); 5 para qualquer campo além do cabeçalho.
 - **Pronto quando:** `python -m rdr2save.exportar samples/…SRDR30015 -o progresso.json` gera um JSON válido contra o schema, e `pytest tests/test_exportar.py` passa. O teste mais importante: com só o cabeçalho disponível, todo campo não lido é `null`, e um campo com valor exige uma entrada CONFIRMADA em `campos.md`.
-- **Esforço:** M · **Status:** pendente
+- **Esforço:** M · **Status:** concluída em 2026-12-16. O JSON valida contra o schema, e `pytest tests/test_exportar.py` passa (21 testes; 145 na suíte). Lidos do save atual: cartas de cigarro, esculturas, ossos, compêndio de animais (só "registrado"), lendários e dinheiro. Desafios têm catálogo, mas ficam `null`; missões, estranhos e acampamento ainda não têm catálogo. Os caminhos dos campos usados pelo exportador foram publicados em `data/campos_pso.json` (decisão de 2026-12-16), então um clone com a chave lê o corpo sem nenhum arquivo local além dela. Detalhes em [PROGRESSO.md](PROGRESSO.md) e `docs/SCHEMA.md`.
 
 ### Etapa 7 — Site local
 - **Objetivo:** mostrar o checklist de 100% a partir do `progresso.json`.
@@ -280,7 +280,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
   - Servidor só em `127.0.0.1`.
 - **Depende de:** 6.
 - **Pronto quando:** `uvicorn server.app:app --host 127.0.0.1` sobe sem erro. `pytest tests/test_server.py` confirma que `GET /api/progresso` devolve 200 com o JSON e que `POST /api/recarregar` atualiza a data de geração. Aberta no navegador e usando só o cabeçalho, a página mostra "39,1%", "Arcádia para Amadores" e as categorias como "não lido do save".
-- **Esforço:** M · **Status:** pendente
+- **Esforço:** M · **Status:** concluída em 2026-12-16. `uvicorn server.app:app --host 127.0.0.1` sobe sem erro; `pytest tests/test_server.py` passa (23 testes; 170 na suíte). No navegador, só com o cabeçalho (`python -m server.app --so-cabecalho`), a página mostra 39,1%, "Arcádia para Amadores" e as categorias como "não lido do save"; com a chave, mostra o que o corpo já lê. Detalhes em [PROGRESSO.md](PROGRESSO.md).
 
 ### Ordem e paralelismo
 `1 → 2 → 6 → 7` entrega cedo um site funcional só com o cabeçalho. `3 → 4 → 5` corre em paralelo e vai preenchendo campos no exportador sem mudar o site.
@@ -322,6 +322,6 @@ Itens combinados para o futuro. Nenhum deles entra antes do MVP, mas o desenho a
 - ~~**Etapa 4, hipótese 1:** testar a chave da fonte HTOS?~~ Ficou desnecessária: a chave foi achada no `RDR2.exe` local (decisão 3), e a chave da fonte pública nunca foi baixada nem usada.
 - ~~**Distribuição da chave (regra 5):** publicar a rotina que acha a chave no executável?~~ **Decidido em 2026-12-16: fica só local.** `rdr2save/localizar_chave.py` e `tests/test_localizar_chave.py` continuam fora do git via `.git/info/exclude`. O repositório público tem só o `crypto.py`, que lê a chave de `keys/` e não sabe encontrá-la. A decisão pode ser revista depois; publicar não tem volta.
 
-- **Caminhos dos campos no repositório público (etapa 5):** cada campo do save só é identificado pelos hashes do esquema PSO (ex.: seção `S000`, estrutura X, membro Y). Esses hashes são iguais em todo save do jogo e não trazem dado pessoal, mas são bytes do save, e a etapa 4 decidiu deixá-los fora do repositório por cautela. Sem eles, o exportador publicado (etapa 6) não sabe onde ler cada item. Opções: (a) publicar os caminhos em `docs/campos.md` e no catálogo; (b) manter os caminhos num arquivo local ignorado, e o repositório só descreve os campos. Até a decisão, vale (b), e `test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados` garante isso. A decisão só é necessária quando o primeiro campo for confirmado.
+- ~~**Caminhos dos campos no repositório público (etapa 5):** publicar os hashes do esquema PSO que localizam cada campo?~~ **Decidido em 2026-12-16: publicar (opção a).** Os caminhos dos campos que o exportador usa ficam em `data/campos_pso.json`, versionado. Eles são iguais em todo save do build e não trazem dado pessoal. `test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados` agora aceita hashes do esquema só nesse arquivo. Os outros caminhos (hipóteses, ruído) continuam em `relatorios/campos.local.json`, fora do git. Publicar não tem volta.
 
-A próxima sessão começa a etapa 6 (exportador), que já pode usar o cabeçalho, o compêndio, as cartas de cigarro e o dinheiro. Para mostrar os nomes das cartas e dos animais, ela vai precisar de uma tabela id → nome. Em paralelo, novos pares (desafios, lendários) seguem o [PROTOCOLO_DIFF.md](docs/PROTOCOLO_DIFF.md).
+As etapas 1–7 (MVP) estão concluídas. Daqui em diante, o trabalho é o roadmap e novos campos: cada par de saves novo (desafios, apanhadores de sonhos, peixes) segue o [PROTOCOLO_DIFF.md](docs/PROTOCOLO_DIFF.md) e aparece no site sem mudar a interface, só o catálogo e o exportador.

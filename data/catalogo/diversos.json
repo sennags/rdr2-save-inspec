@@ -1,0 +1,107 @@
+{
+  "categoria": "diversos",
+  "ordem": 9,
+  "grupos": [
+    {
+      "id": "cabanas",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 5,
+      "itens": []
+    },
+    {
+      "id": "jogos_de_mesa",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 4,
+      "itens": [
+        {
+          "id": "jogo_poquer"
+        },
+        {
+          "id": "jogo_blackjack"
+        },
+        {
+          "id": "jogo_domino"
+        },
+        {
+          "id": "jogo_faca"
+        }
+      ]
+    },
+    {
+      "id": "pregadores_e_agitadores",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 5,
+      "itens": []
+    },
+    {
+      "id": "banho_de_hotel",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 1,
+      "itens": []
+    },
+    {
+      "id": "show_em_valentine",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 1,
+      "itens": []
+    },
+    {
+      "id": "teatro_em_saint_denis",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 1,
+      "itens": []
+    },
+    {
+      "id": "receitas",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 6,
+      "itens": [
+        {
+          "id": "receita_comida"
+        },
+        {
+          "id": "receita_tonico"
+        },
+        {
+          "id": "receita_municao"
+        },
+        {
+          "id": "receita_item_de_caca"
+        },
+        {
+          "id": "receita_cuidado_cavalo"
+        },
+        {
+          "id": "receita_arma"
+        }
+      ]
+    },
+    {
+      "id": "roubos",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 4,
+      "itens": [
+        {
+          "id": "roubo_diligencia"
+        },
+        {
+          "id": "roubo_casa"
+        },
+        {
+          "id": "roubo_loja"
+        },
+        {
+          "id": "roubo_trem"
+        }
+      ]
+    }
+  ]
+}

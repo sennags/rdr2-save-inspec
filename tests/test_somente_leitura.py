@@ -170,9 +170,9 @@ def _chamadas_de_escrita(arquivo: Path):
 
 
 def test_escrita_so_em_funcoes_protegidas_por_validar_destino():
-    """Todo ponto de escrita do pacote fica numa função que chama validar_destino."""
+    """Todo ponto de escrita do pacote e do servidor fica numa função que chama validar_destino."""
     pacote = Path(ca.__file__).parent
-    for arquivo in pacote.glob("*.py"):
+    for arquivo in [*pacote.glob("*.py"), *(pacote.parent / "server").glob("*.py")]:
         arvore = ast.parse(arquivo.read_text(encoding="utf-8"))
         funcoes = [n for n in ast.walk(arvore) if isinstance(n, ast.FunctionDef)]
         for linha in _chamadas_de_escrita(arquivo):

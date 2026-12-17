@@ -1,0 +1,348 @@
+{
+  "categoria": "desafios",
+  "ordem": 2,
+  "grupos": [
+    {
+      "id": "desafios_bandido",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_bandido_01"
+        },
+        {
+          "id": "desafio_bandido_02"
+        },
+        {
+          "id": "desafio_bandido_03"
+        },
+        {
+          "id": "desafio_bandido_04"
+        },
+        {
+          "id": "desafio_bandido_05"
+        },
+        {
+          "id": "desafio_bandido_06"
+        },
+        {
+          "id": "desafio_bandido_07"
+        },
+        {
+          "id": "desafio_bandido_08"
+        },
+        {
+          "id": "desafio_bandido_09"
+        },
+        {
+          "id": "desafio_bandido_10"
+        }
+      ]
+    },
+    {
+      "id": "desafios_explorador",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_explorador_01"
+        },
+        {
+          "id": "desafio_explorador_02"
+        },
+        {
+          "id": "desafio_explorador_03"
+        },
+        {
+          "id": "desafio_explorador_04"
+        },
+        {
+          "id": "desafio_explorador_05"
+        },
+        {
+          "id": "desafio_explorador_06"
+        },
+        {
+          "id": "desafio_explorador_07"
+        },
+        {
+          "id": "desafio_explorador_08"
+        },
+        {
+          "id": "desafio_explorador_09"
+        },
+        {
+          "id": "desafio_explorador_10"
+        }
+      ]
+    },
+    {
+      "id": "desafios_apostador",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_apostador_01"
+        },
+        {
+          "id": "desafio_apostador_02"
+        },
+        {
+          "id": "desafio_apostador_03"
+        },
+        {
+          "id": "desafio_apostador_04"
+        },
+        {
+          "id": "desafio_apostador_05"
+        },
+        {
+          "id": "desafio_apostador_06"
+        },
+        {
+          "id": "desafio_apostador_07"
+        },
+        {
+          "id": "desafio_apostador_08"
+        },
+        {
+          "id": "desafio_apostador_09"
+        },
+        {
+          "id": "desafio_apostador_10"
+        }
+      ]
+    },
+    {
+      "id": "desafios_herbalista",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_herbalista_01"
+        },
+        {
+          "id": "desafio_herbalista_02"
+        },
+        {
+          "id": "desafio_herbalista_03"
+        },
+        {
+          "id": "desafio_herbalista_04"
+        },
+        {
+          "id": "desafio_herbalista_05"
+        },
+        {
+          "id": "desafio_herbalista_06"
+        },
+        {
+          "id": "desafio_herbalista_07"
+        },
+        {
+          "id": "desafio_herbalista_08"
+        },
+        {
+          "id": "desafio_herbalista_09"
+        },
+        {
+          "id": "desafio_herbalista_10"
+        }
+      ]
+    },
+    {
+      "id": "desafios_cavaleiro",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_cavaleiro_01"
+        },
+        {
+          "id": "desafio_cavaleiro_02"
+        },
+        {
+          "id": "desafio_cavaleiro_03"
+        },
+        {
+          "id": "desafio_cavaleiro_04"
+        },
+        {
+          "id": "desafio_cavaleiro_05"
+        },
+        {
+          "id": "desafio_cavaleiro_06"
+        },
+        {
+          "id": "desafio_cavaleiro_07"
+        },
+        {
+          "id": "desafio_cavaleiro_08"
+        },
+        {
+          "id": "desafio_cavaleiro_09"
+        },
+        {
+          "id": "desafio_cavaleiro_10"
+        }
+      ]
+    },
+    {
+      "id": "desafios_mestre_cacador",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_mestre_cacador_01"
+        },
+        {
+          "id": "desafio_mestre_cacador_02"
+        },
+        {
+          "id": "desafio_mestre_cacador_03"
+        },
+        {
+          "id": "desafio_mestre_cacador_04"
+        },
+        {
+          "id": "desafio_mestre_cacador_05"
+        },
+        {
+          "id": "desafio_mestre_cacador_06"
+        },
+        {
+          "id": "desafio_mestre_cacador_07"
+        },
+        {
+          "id": "desafio_mestre_cacador_08"
+        },
+        {
+          "id": "desafio_mestre_cacador_09"
+        },
+        {
+          "id": "desafio_mestre_cacador_10"
+        }
+      ]
+    },
+    {
+      "id": "desafios_atirador_de_elite",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_atirador_de_elite_01"
+        },
+        {
+          "id": "desafio_atirador_de_elite_02"
+        },
+        {
+          "id": "desafio_atirador_de_elite_03"
+        },
+        {
+          "id": "desafio_atirador_de_elite_04"
+        },
+        {
+          "id": "desafio_atirador_de_elite_05"
+        },
+        {
+          "id": "desafio_atirador_de_elite_06"
+        },
+        {
+          "id": "desafio_atirador_de_elite_07"
+        },
+        {
+          "id": "desafio_atirador_de_elite_08"
+        },
+        {
+          "id": "desafio_atirador_de_elite_09"
+        },
+        {
+          "id": "desafio_atirador_de_elite_10"
+        }
+      ]
+    },
+    {
+      "id": "desafios_sobrevivencialista",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_sobrevivencialista_01"
+        },
+        {
+          "id": "desafio_sobrevivencialista_02"
+        },
+        {
+          "id": "desafio_sobrevivencialista_03"
+        },
+        {
+          "id": "desafio_sobrevivencialista_04"
+        },
+        {
+          "id": "desafio_sobrevivencialista_05"
+        },
+        {
+          "id": "desafio_sobrevivencialista_06"
+        },
+        {
+          "id": "desafio_sobrevivencialista_07"
+        },
+        {
+          "id": "desafio_sobrevivencialista_08"
+        },
+        {
+          "id": "desafio_sobrevivencialista_09"
+        },
+        {
+          "id": "desafio_sobrevivencialista_10"
+        }
+      ]
+    },
+    {
+      "id": "desafios_especialista_em_armas",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "desafio_especialista_em_armas_01"
+        },
+        {
+          "id": "desafio_especialista_em_armas_02"
+        },
+        {
+          "id": "desafio_especialista_em_armas_03"
+        },
+        {
+          "id": "desafio_especialista_em_armas_04"
+        },
+        {
+          "id": "desafio_especialista_em_armas_05"
+        },
+        {
+          "id": "desafio_especialista_em_armas_06"
+        },
+        {
+          "id": "desafio_especialista_em_armas_07"
+        },
+        {
+          "id": "desafio_especialista_em_armas_08"
+        },
+        {
+          "id": "desafio_especialista_em_armas_09"
+        },
+        {
+          "id": "desafio_especialista_em_armas_10"
+        }
+      ]
+    }
+  ]
+}

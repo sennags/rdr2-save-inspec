@@ -1,0 +1,13 @@
+{
+  "categoria": "missoes",
+  "ordem": 5,
+  "grupos": [
+    {
+      "id": "missoes_historia",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": null,
+      "itens": []
+    }
+  ]
+}

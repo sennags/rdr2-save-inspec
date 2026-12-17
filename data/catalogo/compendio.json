@@ -1,0 +1,448 @@
+{
+  "categoria": "compendio",
+  "ordem": 3,
+  "grupos": [
+    {
+      "id": "compendio_animais",
+      "campo": "compendio_animais",
+      "fonte": "compendio",
+      "minimo_100": 50,
+      "itens": [
+        {
+          "id": "animal_armadillo",
+          "chave": "cmpndm_armadillo"
+        },
+        {
+          "id": "animal_badger",
+          "chave": "cmpndm_badger"
+        },
+        {
+          "id": "animal_bat",
+          "chave": "cmpndm_bat"
+        },
+        {
+          "id": "animal_bear",
+          "chave": "cmpndm_bear"
+        },
+        {
+          "id": "animal_beaver",
+          "chave": "cmpndm_beaver"
+        },
+        {
+          "id": "animal_bluejay",
+          "chave": "cmpndm_bluejay"
+        },
+        {
+          "id": "animal_boar",
+          "chave": "cmpndm_boar"
+        },
+        {
+          "id": "animal_buck",
+          "chave": "cmpndm_buck"
+        },
+        {
+          "id": "animal_deer",
+          "chave": "cmpndm_deer"
+        },
+        {
+          "id": "animal_bison",
+          "chave": "cmpndm_bison"
+        },
+        {
+          "id": "animal_angusbull",
+          "chave": "cmpndm_angusbull"
+        },
+        {
+          "id": "animal_devonbull",
+          "chave": "cmpndm_devonbull"
+        },
+        {
+          "id": "animal_cardinal",
+          "chave": "cmpndm_cardinal"
+        },
+        {
+          "id": "animal_cat",
+          "chave": "cmpndm_cat"
+        },
+        {
+          "id": "animal_waxwing",
+          "chave": "cmpndm_waxwing"
+        },
+        {
+          "id": "animal_javachicken",
+          "chave": "cmpndm_javachicken"
+        },
+        {
+          "id": "animal_javarooster",
+          "chave": "cmpndm_javarooster"
+        },
+        {
+          "id": "animal_prairiechicken",
+          "chave": "cmpndm_prairiechicken"
+        },
+        {
+          "id": "animal_chipmunk",
+          "chave": "cmpndm_chipmunk"
+        },
+        {
+          "id": "animal_condor",
+          "chave": "cmpndm_condor"
+        },
+        {
+          "id": "animal_cougar",
+          "chave": "cmpndm_cougar"
+        },
+        {
+          "id": "animal_cormorant",
+          "chave": "cmpndm_cormorant"
+        },
+        {
+          "id": "animal_coyote",
+          "chave": "cmpndm_coyote"
+        },
+        {
+          "id": "animal_crawfish",
+          "chave": "cmpndm_crawfish"
+        },
+        {
+          "id": "animal_crow",
+          "chave": "cmpndm_crow"
+        },
+        {
+          "id": "animal_foxhound",
+          "chave": "cmpndm_foxhound"
+        },
+        {
+          "id": "animal_bloodhound",
+          "chave": "cmpndm_bloodhound"
+        },
+        {
+          "id": "animal_coonhound",
+          "chave": "cmpndm_coonhound"
+        },
+        {
+          "id": "animal_catahoulacur",
+          "chave": "cmpndm_catahoulacur"
+        },
+        {
+          "id": "animal_husky",
+          "chave": "cmpndm_husky"
+        },
+        {
+          "id": "animal_labrador",
+          "chave": "cmpndm_labrador"
+        },
+        {
+          "id": "animal_poodle",
+          "chave": "cmpndm_poodle"
+        },
+        {
+          "id": "animal_rufus",
+          "chave": "cmpndm_rufus"
+        },
+        {
+          "id": "animal_donkey",
+          "chave": "cmpndm_donkey"
+        },
+        {
+          "id": "animal_mallardduck",
+          "chave": "cmpndm_mallardduck"
+        },
+        {
+          "id": "animal_pekinduck",
+          "chave": "cmpndm_pekinduck"
+        },
+        {
+          "id": "animal_baldeagle",
+          "chave": "cmpndm_baldeagle"
+        },
+        {
+          "id": "animal_goldeneagle",
+          "chave": "cmpndm_goldeneagle"
+        },
+        {
+          "id": "animal_littleegret",
+          "chave": "cmpndm_littleegret"
+        },
+        {
+          "id": "animal_snowyegret",
+          "chave": "cmpndm_snowyegret"
+        },
+        {
+          "id": "animal_silverfox",
+          "chave": "cmpndm_silverfox"
+        },
+        {
+          "id": "animal_gilamonster",
+          "chave": "cmpndm_gilamonster"
+        },
+        {
+          "id": "animal_goat",
+          "chave": "cmpndm_goat"
+        },
+        {
+          "id": "animal_goose",
+          "chave": "cmpndm_goose"
+        },
+        {
+          "id": "animal_desertiguana",
+          "chave": "cmpndm_desertiguana"
+        },
+        {
+          "id": "animal_greeniguana",
+          "chave": "cmpndm_greeniguana"
+        },
+        {
+          "id": "animal_javelina",
+          "chave": "cmpndm_javelina"
+        },
+        {
+          "id": "animal_commonloon",
+          "chave": "cmpndm_commonloon"
+        },
+        {
+          "id": "animal_pacificloon",
+          "chave": "cmpndm_pacificloon"
+        },
+        {
+          "id": "animal_westernmoose",
+          "chave": "cmpndm_westernmoose"
+        },
+        {
+          "id": "animal_mule",
+          "chave": "cmpndm_mule"
+        },
+        {
+          "id": "animal_muskrat",
+          "chave": "cmpndm_muskrat"
+        },
+        {
+          "id": "animal_hoodedoriole",
+          "chave": "cmpndm_hoodedoriole"
+        },
+        {
+          "id": "animal_angusox",
+          "chave": "cmpndm_angusox"
+        },
+        {
+          "id": "animal_devonox",
+          "chave": "cmpndm_devonox"
+        },
+        {
+          "id": "animal_panther",
+          "chave": "cmpndm_panther"
+        },
+        {
+          "id": "animal_parakeet",
+          "chave": "cmpndm_parakeet"
+        },
+        {
+          "id": "animal_scarletmacaw",
+          "chave": "cmpndm_scarletmacaw"
+        },
+        {
+          "id": "animal_brownpelican",
+          "chave": "cmpndm_brownpelican"
+        },
+        {
+          "id": "animal_rockpigeon",
+          "chave": "cmpndm_rockpigeon"
+        },
+        {
+          "id": "animal_opossum",
+          "chave": "cmpndm_opossum"
+        },
+        {
+          "id": "animal_sonoranpronghornf",
+          "chave": "cmpndm_sonoranpronghornf"
+        },
+        {
+          "id": "animal_bajapronghorn",
+          "chave": "cmpndm_bajapronghorn"
+        },
+        {
+          "id": "animal_quail",
+          "chave": "cmpndm_quail"
+        },
+        {
+          "id": "animal_bighornram",
+          "chave": "cmpndm_bighornram"
+        },
+        {
+          "id": "animal_rabbit",
+          "chave": "cmpndm_rabbit"
+        },
+        {
+          "id": "animal_raccoon",
+          "chave": "cmpndm_raccoon"
+        },
+        {
+          "id": "animal_blackrat",
+          "chave": "cmpndm_blackrat"
+        },
+        {
+          "id": "animal_brownrat",
+          "chave": "cmpndm_brownrat"
+        },
+        {
+          "id": "animal_raven",
+          "chave": "cmpndm_raven"
+        },
+        {
+          "id": "animal_redfootedbooby",
+          "chave": "cmpndm_redfootedbooby"
+        },
+        {
+          "id": "animal_robin",
+          "chave": "cmpndm_robin"
+        },
+        {
+          "id": "animal_spoonbill",
+          "chave": "cmpndm_spoonbill"
+        },
+        {
+          "id": "animal_herringgull",
+          "chave": "cmpndm_herringgull"
+        },
+        {
+          "id": "animal_laughinggull",
+          "chave": "cmpndm_laughinggull"
+        },
+        {
+          "id": "animal_merinosheep",
+          "chave": "cmpndm_merinosheep"
+        },
+        {
+          "id": "animal_skunk",
+          "chave": "cmpndm_skunk"
+        },
+        {
+          "id": "animal_redboasnake",
+          "chave": "cmpndm_redboasnake"
+        },
+        {
+          "id": "animal_snakecopperhead_southern",
+          "chave": "cmpndm_snakecopperhead_southern"
+        },
+        {
+          "id": "animal_blacksquirrel",
+          "chave": "cmpndm_blacksquirrel"
+        },
+        {
+          "id": "animal_toad",
+          "chave": "cmpndm_toad"
+        },
+        {
+          "id": "animal_graywolf",
+          "chave": "cmpndm_graywolf"
+        },
+        {
+          "id": "animal_timberwolf",
+          "chave": "cmpndm_timberwolf"
+        },
+        {
+          "id": "animal_lendario_jacare",
+          "chave": "cmpndm_legendary_alligator"
+        },
+        {
+          "id": "animal_lendario_urso",
+          "chave": "cmpndm_legendary_bear"
+        },
+        {
+          "id": "animal_lendario_castor",
+          "chave": "cmpndm_legendary_beaver"
+        },
+        {
+          "id": "animal_lendario_bisao_branco",
+          "chave": "cmpndm_legendary_whitebuffalo"
+        },
+        {
+          "id": "animal_lendario_javali",
+          "chave": "cmpndm_legendary_boar"
+        },
+        {
+          "id": "animal_lendario_veado",
+          "chave": "cmpndm_legendary_buck"
+        },
+        {
+          "id": "animal_lendario_puma",
+          "chave": "cmpndm_legendary_cougar"
+        },
+        {
+          "id": "animal_lendario_coiote",
+          "chave": "cmpndm_legendary_coyote"
+        },
+        {
+          "id": "animal_lendario_raposa",
+          "chave": "cmpndm_legendary_fox"
+        },
+        {
+          "id": "animal_lendario_uapiti",
+          "chave": "cmpndm_legendary_elk"
+        },
+        {
+          "id": "animal_lendario_alce",
+          "chave": "cmpndm_legendary_moose"
+        },
+        {
+          "id": "animal_lendario_pantera",
+          "chave": "cmpndm_legendary_panther"
+        },
+        {
+          "id": "animal_lendario_antilocapra",
+          "chave": "cmpndm_legendary_pronghorn"
+        },
+        {
+          "id": "animal_lendario_carneiro",
+          "chave": "cmpndm_legendary_ram"
+        },
+        {
+          "id": "animal_lendario_lobo",
+          "chave": "cmpndm_legendary_wolf"
+        }
+      ]
+    },
+    {
+      "id": "compendio_peixes",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": []
+    },
+    {
+      "id": "compendio_plantas",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 20,
+      "itens": []
+    },
+    {
+      "id": "compendio_cavalos",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": []
+    },
+    {
+      "id": "compendio_equipamentos",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 10,
+      "itens": []
+    },
+    {
+      "id": "compendio_gangues",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 6,
+      "itens": []
+    },
+    {
+      "id": "compendio_armas",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 48,
+      "itens": []
+    }
+  ]
+}

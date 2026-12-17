@@ -9,10 +9,148 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 | 3 — Análise estrutural | concluída | 2026-12-16 |
 | 4 — Spike de descriptografia | concluída (sucesso) | 2026-12-16 |
 | 5 — Mapeamento por diferença | concluída (dinheiro, inventário, compêndio, cartas de cigarro, lendários, esculturas e ossos; roupas e acampamento adiados) | 2026-12-16 |
-| 6 — Exportador | pendente | — |
-| 7 — Site local | pendente | — |
+| 6 — Exportador | concluída | 2026-12-16 |
+| 7 — Site local | concluída | 2026-12-16 |
 
 ## Registro
+
+### 2026-12-16 — Etapa 7: site local
+
+**O que foi feito**
+
+- **`server/app.py`** (FastAPI): `python -m server.app [--porta 8000] [--so-cabecalho]` ou `uvicorn server.app:app --host 127.0.0.1`.
+  - Escuta só em `127.0.0.1`. Um `TrustedHostMiddleware` recusa (400) qualquer Host que não seja `127.0.0.1` ou `localhost`, o que também protege contra DNS rebinding. As páginas de documentação automática do FastAPI estão desligadas.
+  - Rotas: `GET /api/saves` (cópias de `samples/atual/`, sem `.bak`, da mais recente à mais antiga, pelo cabeçalho), `GET /api/progresso?save=<nome>` (padrão: a mais recente), `POST /api/recarregar` e `GET /api/i18n`. Os arquivos de `web/` são servidos em `/`.
+  - `?save=` só aceita um nome da lista: caminhos, `.bak` e saves de `samples/outras/` dão 404 (decisão 1: outras jogadas não aparecem no site).
+  - O progresso de cada save fica em cache na memória até o próximo **Recarregar**. Cada exportação também grava o `progresso.json` por `exportar.gravar` (`validar_destino`).
+  - **Recarregar:** chama o `copiar_amostras` com o `config.local.toml` (a pasta de saves é só lida), limpa o cache, roda o exportador e devolve o JSON com um campo `recarga` (quantas cópias novas surgiram). Sem config, não copia e avisa.
+- **`web/`** (`index.html`, `app.js`, `style.css`), sem framework e sem build:
+  - topo com % total e barra, última missão, data do save, autosave, dinheiro e o estado da leitura do corpo;
+  - seletor de save (data, missão, %, autosave e slot) e botão Recarregar;
+  - categorias na ordem do catálogo (colecionáveis, desafios, compêndio e lendários primeiro). Cada grupo é um bloco recolhível com contagem, barra e o mínimo do 100%; cartas de cigarro agrupadas por conjunto; no compêndio, também os registros do save;
+  - item lido = caixa marcada (verde) ou pendente (laranja); item `null` = cinza, tracejado, "não lido do save". A contagem de uma categoria soma **só os grupos lidos**, para não misturar "não lido" com pendente;
+  - filtro "Mostrar só pendentes";
+  - nenhum texto fixo no HTML: tudo vem de `data/i18n/pt-BR.json` (21 textos novos de interface). Nenhuma imagem, fonte ou ícone de terceiros (regra 5).
+- **Regra 1:** a guarda estática `test_escrita_so_em_funcoes_protegidas_por_validar_destino` agora também varre `server/`.
+- Dependência nova só de desenvolvimento: `httpx` (PyPI), exigido pelo `TestClient` do FastAPI. `pytest` ganhou `pythonpath = ["."]` para importar `server`.
+- `.claude/launch.json`: duas configurações de preview (`site` na porta 8000 e `site-so-cabecalho` na 8001), usadas para a conferência no navegador.
+
+**Arquivos criados ou alterados**
+
+Novos: `server/__init__.py`, `server/app.py`, `web/index.html`, `web/app.js`, `web/style.css`, `tests/test_server.py` e `.claude/launch.json`. Alterados: `data/i18n/pt-BR.json`, `tests/test_somente_leitura.py`, `pyproject.toml`, `README.md`, `PLANO.md` e `PROGRESSO.md`. Fora do git: `progresso.json` (regravado pelo site) e as cópias novas em `samples/atual/`.
+
+**Como foi validado** (critério "pronto quando" da etapa 7)
+
+| Critério | Resultado |
+|---|---|
+| `uvicorn server.app:app --host 127.0.0.1` sobe sem erro | subiu na porta 8000 (configuração `site`, que roda exatamente esse comando) e serviu a página. |
+| `pytest tests/test_server.py`: `GET /api/progresso` devolve 200 com o JSON | `test_get_progresso_devolve_200_com_json_valido`: 200, JSON válido contra o schema, o save mais recente por padrão, e o mesmo JSON gravado no `progresso.json`. |
+| `POST /api/recarregar` atualiza a data de geração | `test_recarregar_atualiza_a_data_de_geracao`: antes do Recarregar o cache devolve o mesmo `gerado_em`; depois, `gerado_em` é maior, o copiador foi chamado uma vez com o config e a pasta de amostras, e o `GET` seguinte devolve o JSON novo. `test_recarregar_pega_save_novo_copiado`: um save novo copiado vira o padrão, e um save escolhido continua escolhido. |
+| No navegador, só com o cabeçalho: "39,1%", "Arcádia para Amadores" e as categorias como "não lido do save" | `python -m server.app --porta 8001 --so-cabecalho`: a página mostrou **39,1%**, **Arcádia para Amadores**, autosave "sim", dinheiro "não lido do save", leitura do corpo "desligada (só o cabeçalho)", e cada categoria e item como "não lido do save" (ex.: "Colecionáveis: não lido do save · 184"). `test_amostra_so_cabecalho` repete isso com o SRDR30015. |
+| No navegador, com a chave | Colecionáveis 46/184 (cartas 14/144, esculturas 10/10, ossos 22/30), Desafios "não lido do save · 90", Compêndio 59/98, Lendários 12/16; missões, estranhos, eventos e acampamento "sem catálogo de itens ainda". Os números batem com a saída do exportador da etapa 6. |
+| Seletor e Recarregar no navegador | trocar para o SRDR30000 mostrou 38,6%. O Recarregar copiou da pasta de saves um salvamento automático novo, de hoje, que passou a ser o padrão (39,1%, mesma missão); clicando de novo, "0 cópias novas de saves". Uma foto da pasta de saves (tamanho, data e SHA-1 dos 68 arquivos) tirada antes e depois dos cliques ficou **idêntica**. |
+| Regras 1 e 5 | `test_saves_so_abertos_em_rb` (espião em `open`: tudo o que é aberto na pasta de amostras é `"rb"`), `test_saida_em_profiles_e_recusada`, `test_host_externo_e_recusado`, `test_main_escuta_so_em_127_0_0_1`, `test_html_sem_texto_fixo_e_chaves_de_i18n_existem`; guarda estática estendida ao `server/`; `verificar_arquivo` do hook nos 10 arquivos novos ou alterados: **0 problemas**. |
+| Suíte completa | `pytest`: **170 passed, 1 skipped** (o teste do executável real, que só roda com `RDR2_TESTAR_EXE=1`). As guardas do `conftest.py` não acusaram mudança na pasta de saves nem no executável. |
+
+```
+tests/test_server.py .......................                             [100%]
+23 passed
+...
+170 passed, 1 skipped in 65.60s
+```
+
+**Problemas e decisões**
+
+- **Contagem de "novas cópias":** o `copiar_amostras` devolve todos os slots processados, inclusive os que já estavam copiados. A primeira versão do Recarregar dizia "12 arquivos novos" sem nenhum save novo. Agora o servidor compara a pasta antes e depois e só conta as cópias que surgiram (`test_copiar_do_config_lista_so_copias_novas`).
+- **Rótulos iguais no seletor:** os slots 30000 e 30001 têm o mesmo título; o rótulo agora termina com o slot.
+- **Contagem por categoria:** o total do catálogo inclui grupos ainda sem leitura (ex.: apanhadores de sonhos). Para não parecerem pendentes, a contagem da categoria soma só os grupos lidos e uma linha diz quantos grupos ainda não são lidos.
+- **Save novo copiado:** o Recarregar trouxe o salvamento automático de hoje para `samples/atual/`. Ele é o padrão do site agora. Os testes da etapa 6 continuam passando com ele presente.
+- **Aviso do Starlette:** o `TestClient` emite um aviso de depreciação que sugere o pacote `httpx2`. Mantive o `httpx` (é o que a versão instalada do FastAPI usa); só aparece nos testes.
+- `.claude/launch.json` não tem nada pessoal (comandos e portas). Ele entra no próximo commit, a menos que você prefira deixá-lo fora.
+- Nenhum commit foi feito nesta sessão (as etapas 6 e 7 continuam sem commit).
+
+**O que ficou para depois**
+
+- **Você:** decidir o commit das etapas 6 e 7 (o hook de privacidade já passou nos arquivos novos).
+- **Você:** conferir a grafia dos nomes em PT-BR com o jogo, agora visível no site; corrigir é só editar `data/i18n/pt-BR.json`.
+- Desafios, apanhadores de sonhos, relíquias, plantas, peixes e missões: catálogo e/ou par de saves pelo [PROTOCOLO_DIFF.md](docs/PROTOCOLO_DIFF.md). Cada campo novo aparece no site sem mudança na interface.
+- Roadmap (PLANO.md): R2 (inspetor de missões), R3 (tradução), R4 (honra e dinheiro), R1 e R5 adiados.
+
+### 2026-12-16 — Etapa 6: exportador `progresso.json`
+
+**O que foi feito**
+
+- **`rdr2save/exportar.py`** (versionado): `python -m rdr2save.exportar <save> [-o progresso.json] [--chave] [--campos] [--so-cabecalho]`.
+  - Lê o cabeçalho (etapa 2) sempre. Lê o corpo só com a chave de `keys/` e o mapa local `relatorios/campos.local.json`. Sem um dos dois, ou com `--so-cabecalho`, todo valor do corpo fica `null`, e `leitura.corpo` diz o motivo (`desligado`, `sem_chave`, `sem_mapa_local`, `chave_nao_confere`, `formato_inesperado`).
+  - Só descriptografa e percorre a seção `CODE`, onde estão todos os campos confirmados (cerca de 1 s por save).
+  - Acha cada item do catálogo pelo **joaat do nome interno** (campo `chave`), calculado na hora. Por isso não foi preciso uma tabela id → nome, e o catálogo não tem hashes.
+  - Valida a saída contra o schema e grava por `validar_destino` (recusa `Profiles`, a pasta de saves e a do jogo). O save é aberto só em `"rb"`.
+  - Também expõe `exportar()`, que a etapa 7 vai chamar no botão "recarregar".
+- **Schema:** `schema/progresso.schema.json` (JSON Schema 2020-12) e `docs/SCHEMA.md`: `fonte`, `cabecalho`, `leitura`, `geral` e `categorias` → `grupos` → `itens` (`id`, `concluido`, `medalha`). Cada grupo aponta o campo de `campos.md` que o sustenta.
+- **Catálogo** (`data/catalogo/`, escrito por nós, em ordem de prioridade da decisão 7):
+  - colecionáveis: 144 cartas de cigarro (12 conjuntos × 12, nome interno `DOCUMENT_CIG_CARD_<CONJUNTO>_<N>`), 10 esculturas rupestres e 30 ossos de dinossauro (ícones do mapa); apanhadores de sonhos, relíquias e plantas exóticas ainda sem itens;
+  - desafios: 9 categorias × 10 etapas, ainda sem leitura (estado `null`);
+  - compêndio: 98 animais com nome interno `cmpndm_*` (os 178 registros do save são contados mesmo sem nome);
+  - lendários: os 16 animais, pelo ícone riscado do mapa (inclui o Tatanka, que o compêndio ainda não nomeia);
+  - missões, estranhos e acampamento: só a categoria, sem itens (roadmap R2 e R5).
+- **i18n:** `data/i18n/pt-BR.json` com 424 nomes (itens, grupos, categorias e textos da interface). O JSON do progresso só guarda `id`.
+- **Achados novos** (registrados em `docs/campos.md`):
+  - **cartas de cigarro por nome:** as 2 cartas dos pares da sessão 2 resolvem para o padrão `DOCUMENT_CIG_CARD_<CONJUNTO>_<N>`. Com ele, as cartas do save são contadas e nomeadas: 14 → 15 → 16 nos saves S1 → S2 → S3, como no seu relato;
+  - **ossos de dinossauro:** pelo padrão de nome são 30 ícones (00 a 29). No `SRDR30015` são 22 ativos e 8 inativos. A contagem anterior (21 + 8) usava só os 29 nomes que o trainer tinha.
+- Os nomes internos foram conferidos com as strings do trainer, lidas de novo só em memória (`"rb"`), sem gravar nada delas no projeto. Os 98 nomes do compêndio resolvem no save atual.
+- Dependência nova só de desenvolvimento: `jsonschema` (PyPI), no `pyproject.toml` e no `.venv`.
+
+**Arquivos criados ou alterados**
+
+Novos: `data/campos_pso.json` (caminhos publicados), `rdr2save/exportar.py`, `tests/test_exportar.py`, `schema/progresso.schema.json`, `docs/SCHEMA.md`, `data/catalogo/{colecionaveis,desafios,compendio,lendarios,missoes,estranhos,acampamento}.json` e `data/i18n/pt-BR.json`. Alterados: `pyproject.toml`, `tests/test_pso.py`, `docs/campos.md`, `README.md`, `PLANO.md` e `PROGRESSO.md`. Fora do git: `progresso.json` e `relatorios/progresso_so_cabecalho.json`.
+
+**Como foi validado** (critério "pronto quando" da etapa 6)
+
+| Critério | Resultado |
+|---|---|
+| `python -m rdr2save.exportar samples/…SRDR30015 -o progresso.json` gera um JSON válido contra o schema | gerou `progresso.json`; `jsonschema.validate` contra `schema/progresso.schema.json`: **válido**. Saída abaixo. |
+| `pytest tests/test_exportar.py` passa | **21 passed** (18 sintéticos e 3 com amostras). |
+| Com só o cabeçalho, todo campo não lido é `null` | `test_so_cabecalho_todo_campo_nao_lido_e_null` (sintético) e `test_amostra_so_cabecalho_tudo_null` (SRDR30015 com `--so-cabecalho`): todo `concluido`, `concluidos` e o dinheiro são `null`, e `campos_lidos` é `[]`. `test_exportar_estados_do_corpo` faz o mesmo sem chave, sem mapa local e com chave errada. |
+| Um campo com valor exige uma entrada CONFIRMADA em `campos.md` | `test_valor_preenchido_exige_campo_confirmado_em_campos_md` lê a tabela de `campos.md` e exige **CONFIRMADO** para cada campo de `campos_lidos` e para o grupo de cada item preenchido. `test_todo_grupo_com_fonte_aponta_campo_confirmado` confere o catálogo inteiro. `test_amostra_atual_com_corpo` repete a conferência no save real. |
+| Ponta a ponta sem dado real | `test_exportar_ponta_a_ponta_sintetico`: save sintético cifrado com chave aleatória e mapa local inventado → só as 2 esculturas do save sintético saem `true`. |
+| Regra 1 | `test_exportar_so_abre_o_save_em_rb`; `test_cli_grava_json_valido_e_recusa_profiles` (destino em `Profiles` gera `DestinoProibido`, sem criar a pasta). As guardas do `conftest.py` não acusaram mudança na pasta de saves nem no executável. |
+| Regra 5 | `test_catalogo_sem_hashes`; `test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados` (também nos arquivos novos); `verificar_arquivo` do hook nos 19 arquivos novos ou alterados: **0 problemas**. `git check-ignore progresso.json` devolve o caminho. |
+| Suíte completa | `pytest`: **144 passed, 1 skipped**; depois da publicação dos caminhos, **145 passed, 1 skipped**. |
+
+Saída do comando (as categorias sem catálogo foram omitidas aqui):
+
+```
+cabeçalho: Arcádia para Amadores (39.1%), autosave=True
+corpo: lido; campos lidos: cartas_de_cigarro, compendio_animais, dinheiro_inventario, esculturas_rupestres, icones_mapa, inventario_quantidade, lendarios_mapa, ossos_dinossauro
+  colecionaveis/cartas_de_cigarro: 14/144
+  colecionaveis/esculturas_rupestres: 10/10
+  colecionaveis/ossos_dinossauro: 22/30
+  desafios/desafios_bandido: não lido (10 no catálogo)
+  ... (as outras 8 categorias de desafios: idem)
+  compendio/compendio_animais: 59/98 (save: 105/178 registrados)
+  lendarios/animais_lendarios: 12/16
+gravado: progresso.json
+```
+
+Na outra jogada (`30003`), o exportador dá 2/16 lendários (urso e castor), 0/10 esculturas e 7 cartas, o que bate com `campos.md`.
+
+**Problemas e decisões**
+
+- **Só "registrado" no compêndio:** o significado do 1º marcador ("estudado") ainda é HIPÓTESE em `campos.md`, então ele não é exportado. `concluido` de um animal = registrado.
+- **Lendários pelo mapa, e não pelo compêndio:** os dois são CONFIRMADOS, mas só o ícone do mapa cobre os 16 (o registro 166 do compêndio continua sem nome).
+- **Item fora das listas = `null`:** um ícone que não está nem na lista de ativos nem na de inativos sai `null`, e não `false`. No save atual, todos os itens do catálogo estão em uma das listas.
+- **Cartas vendidas (HIPÓTESE):** o campo confirmado é "possuir a carta". Se vender um conjunto completo tirar as cartas do inventário, o checklist vai mostrá-las como não possuídas. Vale conferir quando você vender um conjunto.
+- **Nomes em PT-BR escritos por nós:** a grafia dos animais, dos conjuntos de cartas e das categorias de desafios ainda **não foi conferida com o jogo** (decisão 8). Os ids não dependem disso, então corrigir um nome é só editar `data/i18n/pt-BR.json`.
+- **Nomes internos no repositório:** o catálogo publica nomes internos de itens e ícones (`cmpndm_*`, `MAP_*`, `DOCUMENT_CIG_CARD_*`). São nomes de itens do jogo (a regra 5 permite usar nomes de itens), mas foram conferidos com as strings do trainer. Nenhum hash e nenhum caminho do esquema entram no repositório.
+- **Caminhos dos campos — decidido (complemento no mesmo dia):** você decidiu publicar (opção a). Os caminhos que o exportador usa (inventário, id do dinheiro, compêndio com os 2 marcadores e as 2 listas de ícones) foram para `data/campos_pso.json`, versionado, e passaram a ser o padrão do `--campos`. Os caminhos de hipóteses e ruído continuam só em `relatorios/campos.local.json`. A guarda `test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados` agora aceita hashes do esquema só nesse arquivo, e `test_catalogo_sem_hashes` o deixa de fora. Teste novo: `test_mapa_publicado_tem_as_listas_do_exportador`. Com o `campos.local.json` renomeado temporariamente, a suíte passou (**145 passed, 1 skipped**) e o exportador leu o corpo igual, o que mostra que um clone com a chave não precisa de nenhum arquivo local além dela.
+- A guarda estática da regra 1 (`test_escrita_so_em_funcoes_protegidas_por_validar_destino`) trata qualquer chamada `.replace(...)` como escrita de arquivo. O `datetime.replace` foi trocado por `isoformat(timespec="seconds")`.
+- Nenhum commit foi feito nesta sessão.
+
+**O que ficou para depois**
+
+- **Etapa 7** (site local), a próxima do plano. Ela usa `exportar.exportar()` no botão "recarregar" e os nomes de `data/i18n/pt-BR.json`.
+- **Você:** conferir a grafia dos nomes em PT-BR com o jogo (compêndio, conjuntos de cartas, categorias de desafios), quando for conveniente.
+- Desafios, apanhadores de sonhos, relíquias, plantas, peixes e missões: catálogo e/ou par de saves pelo [PROTOCOLO_DIFF.md](docs/PROTOCOLO_DIFF.md).
 
 ### 2026-12-16 — Etapa 5 encerrada
 

@@ -1,0 +1,34 @@
+{
+  "categoria": "eventos",
+  "ordem": 7,
+  "grupos": [
+    {
+      "id": "recompensas",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 5,
+      "itens": []
+    },
+    {
+      "id": "encontros_aleatorios",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 25,
+      "itens": []
+    },
+    {
+      "id": "emboscadas_de_gangue",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 1,
+      "itens": []
+    },
+    {
+      "id": "esconderijos_de_gangue",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 6,
+      "itens": []
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rdr2 save inspec</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Estrutura só: todos os textos vêm de data/i18n/ (app.js). -->
+  <header class="topo">
+    <div class="topo-linha">
+      <div>
+        <h1 data-t="titulo"></h1>
+        <p class="sub" data-t="subtitulo"></p>
+      </div>
+      <div class="controles">
+        <label><span data-t="save"></span>
+          <select id="seletor"></select>
+        </label>
+        <button id="recarregar" type="button" data-t="recarregar"></button>
+      </div>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <section id="resumo" class="resumo" hidden>
+      <div class="cartao destaque">
+        <span class="rotulo" data-t="percentual"></span>
+        <span class="valor" id="percentual"></span>
+        <div class="barra grande"><div id="barra-total"></div></div>
+      </div>
+      <div class="cartao"><span class="rotulo" data-t="ultima_missao"></span><span class="valor" id="missao"></span></div>
+      <div class="cartao"><span class="rotulo" data-t="data_save"></span><span class="valor" id="data"></span></div>
+      <div class="cartao"><span class="rotulo" data-t="autosave"></span><span class="valor" id="autosave"></span></div>
+      <div class="cartao"><span class="rotulo" data-t="dinheiro"></span><span class="valor" id="dinheiro"></span></div>
+      <div class="cartao"><span class="rotulo" data-t="corpo"></span><span class="valor pequeno" id="corpo"></span></div>
+    </section>
+  </header>
+
+  <main>
+    <div class="filtros" id="filtros" hidden>
+      <label><input type="checkbox" id="so-pendentes"> <span data-t="so_pendentes"></span></label>
+      <span class="legenda"><span class="marca nulo"></span> <span data-t="legenda_nao_lido"></span></span>
+    </div>
+    <div id="categorias"></div>
+  </main>
+
+  <footer><span data-t="rodape"></span> <span id="arquivo" class="arquivo"></span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

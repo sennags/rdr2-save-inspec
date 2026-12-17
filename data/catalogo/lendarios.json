@@ -1,0 +1,85 @@
+{
+  "categoria": "lendarios",
+  "ordem": 4,
+  "grupos": [
+    {
+      "id": "animais_lendarios",
+      "campo": "lendarios_mapa",
+      "fonte": "icone_mapa",
+      "minimo_100": 5,
+      "itens": [
+        {
+          "id": "lendario_jacare",
+          "chave": "MAP_ANIMAL_LEGENDARY_BULLGATOR_CROSS"
+        },
+        {
+          "id": "lendario_urso",
+          "chave": "MAP_ANIMAL_LEGENDARY_BEAR_CROSS"
+        },
+        {
+          "id": "lendario_castor",
+          "chave": "MAP_ANIMAL_LEGENDARY_BEAVER_CROSS"
+        },
+        {
+          "id": "lendario_bisao_branco",
+          "chave": "MAP_ANIMAL_LEGENDARY_WHITE_BUFFALO_CROSS"
+        },
+        {
+          "id": "lendario_bisao_tatanka",
+          "chave": "MAP_ANIMAL_LEGENDARY_BUFFALO_CROSS"
+        },
+        {
+          "id": "lendario_javali",
+          "chave": "MAP_ANIMAL_LEGENDARY_BOAR_CROSS"
+        },
+        {
+          "id": "lendario_veado",
+          "chave": "MAP_ANIMAL_LEGENDARY_BUCK_CROSS"
+        },
+        {
+          "id": "lendario_puma",
+          "chave": "MAP_ANIMAL_LEGENDARY_COUGAR_CROSS"
+        },
+        {
+          "id": "lendario_coiote",
+          "chave": "MAP_ANIMAL_LEGENDARY_COYOTE_CROSS"
+        },
+        {
+          "id": "lendario_raposa",
+          "chave": "MAP_ANIMAL_LEGENDARY_FOX_CROSS"
+        },
+        {
+          "id": "lendario_uapiti",
+          "chave": "MAP_ANIMAL_LEGENDARY_ELK_CROSS"
+        },
+        {
+          "id": "lendario_alce",
+          "chave": "MAP_ANIMAL_LEGENDARY_MOOSE_CROSS"
+        },
+        {
+          "id": "lendario_pantera",
+          "chave": "MAP_ANIMAL_LEGENDARY_PANTHER_CROSS"
+        },
+        {
+          "id": "lendario_antilocapra",
+          "chave": "MAP_ANIMAL_LEGENDARY_PRONGHORN_CROSS"
+        },
+        {
+          "id": "lendario_carneiro",
+          "chave": "MAP_ANIMAL_LEGENDARY_BIG_HORN_CROSS"
+        },
+        {
+          "id": "lendario_lobo",
+          "chave": "MAP_ANIMAL_LEGENDARY_WOLF_CROSS"
+        }
+      ]
+    },
+    {
+      "id": "peixes_lendarios",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 13,
+      "itens": []
+    }
+  ]
+}

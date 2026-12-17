@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "progresso.schema.json",
+  "title": "progresso.json (etapa 6)",
+  "description": "Progresso lido de um save do RDR2. Todo valor que não foi lido do save é null. Descrição em docs/SCHEMA.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["versao_schema", "fonte", "cabecalho", "leitura", "geral", "categorias"],
+  "properties": {
+    "versao_schema": {"const": 1},
+    "fonte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arquivo", "sha1", "tamanho", "data_arquivo", "versao_parser", "gerado_em"],
+      "properties": {
+        "arquivo": {"type": "string", "minLength": 1},
+        "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "tamanho": {"type": "integer", "minimum": 0},
+        "data_arquivo": {"type": "string"},
+        "versao_parser": {"type": "string"},
+        "gerado_em": {"type": "string"}
+      }
+    },
+    "cabecalho": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titulo", "autosave", "missao", "percentual", "data"],
+      "properties": {
+        "titulo": {"type": "string"},
+        "autosave": {"type": ["boolean", "null"]},
+        "missao": {"type": ["string", "null"]},
+        "percentual": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "data": {"type": ["string", "null"]}
+      }
+    },
+    "leitura": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["corpo", "campos_lidos"],
+      "properties": {
+        "corpo": {"enum": ["lido", "desligado", "sem_chave", "chave_nao_confere", "sem_mapa_local", "formato_inesperado"]},
+        "campos_lidos": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "geral": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["percentual", "tempo_de_jogo", "dinheiro_centavos", "honra"],
+      "properties": {
+        "percentual": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "tempo_de_jogo": {"type": "null"},
+        "dinheiro_centavos": {"type": ["integer", "null"], "minimum": 0},
+        "honra": {"type": "null"}
+      }
+    },
+    "categorias": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/categoria"}
+    }
+  },
+  "$defs": {
+    "contagem": {"type": ["integer", "null"], "minimum": 0},
+    "categoria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "ordem", "total", "concluidos", "grupos"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "ordem": {"type": "integer"},
+        "total": {"$ref": "#/$defs/contagem"},
+        "concluidos": {"$ref": "#/$defs/contagem"},
+        "grupos": {"type": "array", "items": {"$ref": "#/$defs/grupo"}}
+      }
+    },
+    "grupo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "campo", "lido", "total", "concluidos", "minimo_100", "itens"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "campo": {"type": ["string", "null"]},
+        "lido": {"type": "boolean"},
+        "total": {"$ref": "#/$defs/contagem"},
+        "concluidos": {"$ref": "#/$defs/contagem"},
+        "minimo_100": {"$ref": "#/$defs/contagem"},
+        "registros_no_save": {"$ref": "#/$defs/contagem"},
+        "registrados_no_save": {"$ref": "#/$defs/contagem"},
+        "itens": {"type": "array", "items": {"$ref": "#/$defs/item"}}
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "concluido", "medalha"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "concluido": {"type": ["boolean", "null"]},
+        "medalha": {"enum": ["ouro", "prata", "bronze", null]},
+        "conjunto": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,959 @@
+{
+  "categoria": "colecionaveis",
+  "ordem": 1,
+  "grupos": [
+    {
+      "id": "cartas_de_cigarro",
+      "campo": "cartas_de_cigarro",
+      "fonte": "inventario",
+      "minimo_100": 12,
+      "itens": [
+        {
+          "id": "carta_act_01",
+          "chave": "DOCUMENT_CIG_CARD_ACT_1",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_02",
+          "chave": "DOCUMENT_CIG_CARD_ACT_2",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_03",
+          "chave": "DOCUMENT_CIG_CARD_ACT_3",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_04",
+          "chave": "DOCUMENT_CIG_CARD_ACT_4",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_05",
+          "chave": "DOCUMENT_CIG_CARD_ACT_5",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_06",
+          "chave": "DOCUMENT_CIG_CARD_ACT_6",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_07",
+          "chave": "DOCUMENT_CIG_CARD_ACT_7",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_08",
+          "chave": "DOCUMENT_CIG_CARD_ACT_8",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_09",
+          "chave": "DOCUMENT_CIG_CARD_ACT_9",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_10",
+          "chave": "DOCUMENT_CIG_CARD_ACT_10",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_11",
+          "chave": "DOCUMENT_CIG_CARD_ACT_11",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_act_12",
+          "chave": "DOCUMENT_CIG_CARD_ACT_12",
+          "conjunto": "conjunto_cartas_act"
+        },
+        {
+          "id": "carta_aml_01",
+          "chave": "DOCUMENT_CIG_CARD_AML_1",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_02",
+          "chave": "DOCUMENT_CIG_CARD_AML_2",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_03",
+          "chave": "DOCUMENT_CIG_CARD_AML_3",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_04",
+          "chave": "DOCUMENT_CIG_CARD_AML_4",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_05",
+          "chave": "DOCUMENT_CIG_CARD_AML_5",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_06",
+          "chave": "DOCUMENT_CIG_CARD_AML_6",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_07",
+          "chave": "DOCUMENT_CIG_CARD_AML_7",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_08",
+          "chave": "DOCUMENT_CIG_CARD_AML_8",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_09",
+          "chave": "DOCUMENT_CIG_CARD_AML_9",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_10",
+          "chave": "DOCUMENT_CIG_CARD_AML_10",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_11",
+          "chave": "DOCUMENT_CIG_CARD_AML_11",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_aml_12",
+          "chave": "DOCUMENT_CIG_CARD_AML_12",
+          "conjunto": "conjunto_cartas_aml"
+        },
+        {
+          "id": "carta_art_01",
+          "chave": "DOCUMENT_CIG_CARD_ART_1",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_02",
+          "chave": "DOCUMENT_CIG_CARD_ART_2",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_03",
+          "chave": "DOCUMENT_CIG_CARD_ART_3",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_04",
+          "chave": "DOCUMENT_CIG_CARD_ART_4",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_05",
+          "chave": "DOCUMENT_CIG_CARD_ART_5",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_06",
+          "chave": "DOCUMENT_CIG_CARD_ART_6",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_07",
+          "chave": "DOCUMENT_CIG_CARD_ART_7",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_08",
+          "chave": "DOCUMENT_CIG_CARD_ART_8",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_09",
+          "chave": "DOCUMENT_CIG_CARD_ART_9",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_10",
+          "chave": "DOCUMENT_CIG_CARD_ART_10",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_11",
+          "chave": "DOCUMENT_CIG_CARD_ART_11",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_art_12",
+          "chave": "DOCUMENT_CIG_CARD_ART_12",
+          "conjunto": "conjunto_cartas_art"
+        },
+        {
+          "id": "carta_grl_01",
+          "chave": "DOCUMENT_CIG_CARD_GRL_1",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_02",
+          "chave": "DOCUMENT_CIG_CARD_GRL_2",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_03",
+          "chave": "DOCUMENT_CIG_CARD_GRL_3",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_04",
+          "chave": "DOCUMENT_CIG_CARD_GRL_4",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_05",
+          "chave": "DOCUMENT_CIG_CARD_GRL_5",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_06",
+          "chave": "DOCUMENT_CIG_CARD_GRL_6",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_07",
+          "chave": "DOCUMENT_CIG_CARD_GRL_7",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_08",
+          "chave": "DOCUMENT_CIG_CARD_GRL_8",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_09",
+          "chave": "DOCUMENT_CIG_CARD_GRL_9",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_10",
+          "chave": "DOCUMENT_CIG_CARD_GRL_10",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_11",
+          "chave": "DOCUMENT_CIG_CARD_GRL_11",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_grl_12",
+          "chave": "DOCUMENT_CIG_CARD_GRL_12",
+          "conjunto": "conjunto_cartas_grl"
+        },
+        {
+          "id": "carta_gun_01",
+          "chave": "DOCUMENT_CIG_CARD_GUN_1",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_02",
+          "chave": "DOCUMENT_CIG_CARD_GUN_2",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_03",
+          "chave": "DOCUMENT_CIG_CARD_GUN_3",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_04",
+          "chave": "DOCUMENT_CIG_CARD_GUN_4",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_05",
+          "chave": "DOCUMENT_CIG_CARD_GUN_5",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_06",
+          "chave": "DOCUMENT_CIG_CARD_GUN_6",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_07",
+          "chave": "DOCUMENT_CIG_CARD_GUN_7",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_08",
+          "chave": "DOCUMENT_CIG_CARD_GUN_8",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_09",
+          "chave": "DOCUMENT_CIG_CARD_GUN_9",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_10",
+          "chave": "DOCUMENT_CIG_CARD_GUN_10",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_11",
+          "chave": "DOCUMENT_CIG_CARD_GUN_11",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_gun_12",
+          "chave": "DOCUMENT_CIG_CARD_GUN_12",
+          "conjunto": "conjunto_cartas_gun"
+        },
+        {
+          "id": "carta_hor_01",
+          "chave": "DOCUMENT_CIG_CARD_HOR_1",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_02",
+          "chave": "DOCUMENT_CIG_CARD_HOR_2",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_03",
+          "chave": "DOCUMENT_CIG_CARD_HOR_3",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_04",
+          "chave": "DOCUMENT_CIG_CARD_HOR_4",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_05",
+          "chave": "DOCUMENT_CIG_CARD_HOR_5",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_06",
+          "chave": "DOCUMENT_CIG_CARD_HOR_6",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_07",
+          "chave": "DOCUMENT_CIG_CARD_HOR_7",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_08",
+          "chave": "DOCUMENT_CIG_CARD_HOR_8",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_09",
+          "chave": "DOCUMENT_CIG_CARD_HOR_9",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_10",
+          "chave": "DOCUMENT_CIG_CARD_HOR_10",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_11",
+          "chave": "DOCUMENT_CIG_CARD_HOR_11",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_hor_12",
+          "chave": "DOCUMENT_CIG_CARD_HOR_12",
+          "conjunto": "conjunto_cartas_hor"
+        },
+        {
+          "id": "carta_inv_01",
+          "chave": "DOCUMENT_CIG_CARD_INV_1",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_02",
+          "chave": "DOCUMENT_CIG_CARD_INV_2",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_03",
+          "chave": "DOCUMENT_CIG_CARD_INV_3",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_04",
+          "chave": "DOCUMENT_CIG_CARD_INV_4",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_05",
+          "chave": "DOCUMENT_CIG_CARD_INV_5",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_06",
+          "chave": "DOCUMENT_CIG_CARD_INV_6",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_07",
+          "chave": "DOCUMENT_CIG_CARD_INV_7",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_08",
+          "chave": "DOCUMENT_CIG_CARD_INV_8",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_09",
+          "chave": "DOCUMENT_CIG_CARD_INV_9",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_10",
+          "chave": "DOCUMENT_CIG_CARD_INV_10",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_11",
+          "chave": "DOCUMENT_CIG_CARD_INV_11",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_inv_12",
+          "chave": "DOCUMENT_CIG_CARD_INV_12",
+          "conjunto": "conjunto_cartas_inv"
+        },
+        {
+          "id": "carta_lnd_01",
+          "chave": "DOCUMENT_CIG_CARD_LND_1",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_02",
+          "chave": "DOCUMENT_CIG_CARD_LND_2",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_03",
+          "chave": "DOCUMENT_CIG_CARD_LND_3",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_04",
+          "chave": "DOCUMENT_CIG_CARD_LND_4",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_05",
+          "chave": "DOCUMENT_CIG_CARD_LND_5",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_06",
+          "chave": "DOCUMENT_CIG_CARD_LND_6",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_07",
+          "chave": "DOCUMENT_CIG_CARD_LND_7",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_08",
+          "chave": "DOCUMENT_CIG_CARD_LND_8",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_09",
+          "chave": "DOCUMENT_CIG_CARD_LND_9",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_10",
+          "chave": "DOCUMENT_CIG_CARD_LND_10",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_11",
+          "chave": "DOCUMENT_CIG_CARD_LND_11",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_lnd_12",
+          "chave": "DOCUMENT_CIG_CARD_LND_12",
+          "conjunto": "conjunto_cartas_lnd"
+        },
+        {
+          "id": "carta_pam_01",
+          "chave": "DOCUMENT_CIG_CARD_PAM_1",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_02",
+          "chave": "DOCUMENT_CIG_CARD_PAM_2",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_03",
+          "chave": "DOCUMENT_CIG_CARD_PAM_3",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_04",
+          "chave": "DOCUMENT_CIG_CARD_PAM_4",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_05",
+          "chave": "DOCUMENT_CIG_CARD_PAM_5",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_06",
+          "chave": "DOCUMENT_CIG_CARD_PAM_6",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_07",
+          "chave": "DOCUMENT_CIG_CARD_PAM_7",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_08",
+          "chave": "DOCUMENT_CIG_CARD_PAM_8",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_09",
+          "chave": "DOCUMENT_CIG_CARD_PAM_9",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_10",
+          "chave": "DOCUMENT_CIG_CARD_PAM_10",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_11",
+          "chave": "DOCUMENT_CIG_CARD_PAM_11",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_pam_12",
+          "chave": "DOCUMENT_CIG_CARD_PAM_12",
+          "conjunto": "conjunto_cartas_pam"
+        },
+        {
+          "id": "carta_plt_01",
+          "chave": "DOCUMENT_CIG_CARD_PLT_1",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_02",
+          "chave": "DOCUMENT_CIG_CARD_PLT_2",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_03",
+          "chave": "DOCUMENT_CIG_CARD_PLT_3",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_04",
+          "chave": "DOCUMENT_CIG_CARD_PLT_4",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_05",
+          "chave": "DOCUMENT_CIG_CARD_PLT_5",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_06",
+          "chave": "DOCUMENT_CIG_CARD_PLT_6",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_07",
+          "chave": "DOCUMENT_CIG_CARD_PLT_7",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_08",
+          "chave": "DOCUMENT_CIG_CARD_PLT_8",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_09",
+          "chave": "DOCUMENT_CIG_CARD_PLT_9",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_10",
+          "chave": "DOCUMENT_CIG_CARD_PLT_10",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_11",
+          "chave": "DOCUMENT_CIG_CARD_PLT_11",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_plt_12",
+          "chave": "DOCUMENT_CIG_CARD_PLT_12",
+          "conjunto": "conjunto_cartas_plt"
+        },
+        {
+          "id": "carta_spt_01",
+          "chave": "DOCUMENT_CIG_CARD_SPT_1",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_02",
+          "chave": "DOCUMENT_CIG_CARD_SPT_2",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_03",
+          "chave": "DOCUMENT_CIG_CARD_SPT_3",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_04",
+          "chave": "DOCUMENT_CIG_CARD_SPT_4",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_05",
+          "chave": "DOCUMENT_CIG_CARD_SPT_5",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_06",
+          "chave": "DOCUMENT_CIG_CARD_SPT_6",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_07",
+          "chave": "DOCUMENT_CIG_CARD_SPT_7",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_08",
+          "chave": "DOCUMENT_CIG_CARD_SPT_8",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_09",
+          "chave": "DOCUMENT_CIG_CARD_SPT_9",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_10",
+          "chave": "DOCUMENT_CIG_CARD_SPT_10",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_11",
+          "chave": "DOCUMENT_CIG_CARD_SPT_11",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_spt_12",
+          "chave": "DOCUMENT_CIG_CARD_SPT_12",
+          "conjunto": "conjunto_cartas_spt"
+        },
+        {
+          "id": "carta_veh_01",
+          "chave": "DOCUMENT_CIG_CARD_VEH_1",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_02",
+          "chave": "DOCUMENT_CIG_CARD_VEH_2",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_03",
+          "chave": "DOCUMENT_CIG_CARD_VEH_3",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_04",
+          "chave": "DOCUMENT_CIG_CARD_VEH_4",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_05",
+          "chave": "DOCUMENT_CIG_CARD_VEH_5",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_06",
+          "chave": "DOCUMENT_CIG_CARD_VEH_6",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_07",
+          "chave": "DOCUMENT_CIG_CARD_VEH_7",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_08",
+          "chave": "DOCUMENT_CIG_CARD_VEH_8",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_09",
+          "chave": "DOCUMENT_CIG_CARD_VEH_9",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_10",
+          "chave": "DOCUMENT_CIG_CARD_VEH_10",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_11",
+          "chave": "DOCUMENT_CIG_CARD_VEH_11",
+          "conjunto": "conjunto_cartas_veh"
+        },
+        {
+          "id": "carta_veh_12",
+          "chave": "DOCUMENT_CIG_CARD_VEH_12",
+          "conjunto": "conjunto_cartas_veh"
+        }
+      ]
+    },
+    {
+      "id": "esculturas_rupestres",
+      "campo": "esculturas_rupestres",
+      "fonte": "icone_mapa",
+      "minimo_100": 10,
+      "itens": [
+        {
+          "id": "escultura_rupestre_01",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_00"
+        },
+        {
+          "id": "escultura_rupestre_02",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_01"
+        },
+        {
+          "id": "escultura_rupestre_03",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_02"
+        },
+        {
+          "id": "escultura_rupestre_04",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_03"
+        },
+        {
+          "id": "escultura_rupestre_05",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_04"
+        },
+        {
+          "id": "escultura_rupestre_06",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_05"
+        },
+        {
+          "id": "escultura_rupestre_07",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_06"
+        },
+        {
+          "id": "escultura_rupestre_08",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_07"
+        },
+        {
+          "id": "escultura_rupestre_09",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_08"
+        },
+        {
+          "id": "escultura_rupestre_10",
+          "chave": "MAP_COLLECTABLE_ROCK_CARVING_09"
+        }
+      ]
+    },
+    {
+      "id": "ossos_dinossauro",
+      "campo": "ossos_dinossauro",
+      "fonte": "icone_mapa",
+      "minimo_100": 30,
+      "itens": [
+        {
+          "id": "osso_dinossauro_01",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_00"
+        },
+        {
+          "id": "osso_dinossauro_02",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_01"
+        },
+        {
+          "id": "osso_dinossauro_03",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_02"
+        },
+        {
+          "id": "osso_dinossauro_04",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_03"
+        },
+        {
+          "id": "osso_dinossauro_05",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_04"
+        },
+        {
+          "id": "osso_dinossauro_06",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_05"
+        },
+        {
+          "id": "osso_dinossauro_07",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_06"
+        },
+        {
+          "id": "osso_dinossauro_08",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_07"
+        },
+        {
+          "id": "osso_dinossauro_09",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_08"
+        },
+        {
+          "id": "osso_dinossauro_10",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_09"
+        },
+        {
+          "id": "osso_dinossauro_11",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_10"
+        },
+        {
+          "id": "osso_dinossauro_12",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_11"
+        },
+        {
+          "id": "osso_dinossauro_13",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_12"
+        },
+        {
+          "id": "osso_dinossauro_14",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_13"
+        },
+        {
+          "id": "osso_dinossauro_15",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_14"
+        },
+        {
+          "id": "osso_dinossauro_16",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_15"
+        },
+        {
+          "id": "osso_dinossauro_17",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_16"
+        },
+        {
+          "id": "osso_dinossauro_18",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_17"
+        },
+        {
+          "id": "osso_dinossauro_19",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_18"
+        },
+        {
+          "id": "osso_dinossauro_20",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_19"
+        },
+        {
+          "id": "osso_dinossauro_21",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_20"
+        },
+        {
+          "id": "osso_dinossauro_22",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_21"
+        },
+        {
+          "id": "osso_dinossauro_23",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_22"
+        },
+        {
+          "id": "osso_dinossauro_24",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_23"
+        },
+        {
+          "id": "osso_dinossauro_25",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_24"
+        },
+        {
+          "id": "osso_dinossauro_26",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_25"
+        },
+        {
+          "id": "osso_dinossauro_27",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_26"
+        },
+        {
+          "id": "osso_dinossauro_28",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_27"
+        },
+        {
+          "id": "osso_dinossauro_29",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_28"
+        },
+        {
+          "id": "osso_dinossauro_30",
+          "chave": "MAP_COLLECTABLE_DINO_BONES_29"
+        }
+      ]
+    },
+    {
+      "id": "apanhadores_de_sonhos",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 20,
+      "itens": []
+    },
+    {
+      "id": "reliquias_de_familia",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 0,
+      "itens": []
+    },
+    {
+      "id": "plantas_exoticas",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": null,
+      "itens": []
+    },
+    {
+      "id": "tumulos",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 9,
+      "itens": []
+    },
+    {
+      "id": "pontos_de_interesse",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 1,
+      "itens": []
+    },
+    {
+      "id": "pedidos_de_caca",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": null,
+      "itens": []
+    },
+    {
+      "id": "caca_ao_tesouro",
+      "campo": null,
+      "fonte": null,
+      "minimo_100": 1,
+      "itens": []
+    }
+  ]
+}

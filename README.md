@@ -45,6 +45,22 @@ Precisa da chave em `keys/rdr2_pc.key` (fora do git). A chave nunca é publicada
 
 Lê as seções do save como campos tipados (esquema PSO, `rdr2save/pso.py`) e lista os campos que mudam de A para B, com tipo, valor antes e depois e delta. O sinal é o que muda também nas repetições e não muda no controle. Sem a chave, `--cifrado` lista só os blocos de 16 bytes que mudaram. O resumo vai para a tela, e a lista completa vai para `relatorios/` (fora do git). O roteiro para gerar os pares no jogo está em [docs/PROTOCOLO_DIFF.md](docs/PROTOCOLO_DIFF.md).
 
+## Exportar o progresso (etapa 6)
+
+```powershell
+.venv\Scripts\python -m rdr2save.exportar samples\atual\<data>_SRDR30015 -o progresso.json
+```
+
+Gera o `progresso.json` (fora do git), validado contra `schema/progresso.schema.json`. A lista de itens vem do catálogo em `data/catalogo/` e os nomes de `data/i18n/pt-BR.json`. O estado de cada item só é lido com a chave em `keys/` e o mapa dos campos em `data/campos_pso.json` (versionado); sem a chave, ou com `--so-cabecalho`, tudo além do cabeçalho fica `null`. Formato em [docs/SCHEMA.md](docs/SCHEMA.md).
+
+## Site local (etapa 7)
+
+```powershell
+.venv\Scripts\python -m server.app
+```
+
+Abre em http://127.0.0.1:8000 (o servidor só escuta em `127.0.0.1` e recusa outros hosts). Mostra o topo do save (% total, última missão, data, autosave, dinheiro) e o checklist por categoria, com as prioritárias primeiro. Itens que o save ainda não informa aparecem em cinza, como "não lido do save", e não contam como feitos nem como pendentes. O seletor lista as cópias de `samples/atual/`; o botão **Recarregar** copia de novo os slots do `config.local.toml` (a pasta de saves é só lida), roda o exportador e atualiza a página. `--so-cabecalho` sobe o site sem ler o corpo; `--porta` muda a porta. Também funciona com `uvicorn server.app:app --host 127.0.0.1`.
+
 ## Testes
 
 ```powershell

@@ -175,11 +175,15 @@ def test_amostras_bits_altos_do_subtipo_so_na_s000(amostras):
                    if any(m.offset > 0xFFFF for m in e.membros))
 
 
-def test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados(amostras):
-    """Regra 5 (decisão da etapa 4): hashes do esquema são bytes do save e ficam fora do repositório.
+PUBLICADOS = {"data/campos_pso.json"}
 
-    Vale para os arquivos versionados e para os novos ainda não ignorados. Se a decisão
-    pendente sobre publicar os caminhos dos campos mudar, este teste muda junto."""
+
+def test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados(amostras):
+    """Regra 5: hashes do esquema só entram no repositório em data/campos_pso.json.
+
+    Em 2026-12-16 ficou decidido publicar os caminhos dos campos que o exportador usa
+    (PLANO.md, "Perguntas pendentes"). Eles ficam todos nesse arquivo; qualquer outro
+    arquivo versionado (ou novo e não ignorado) com um hash do esquema falha aqui."""
     import re
     import subprocess
 
@@ -197,6 +201,8 @@ def test_hashes_do_esquema_nao_aparecem_em_arquivos_versionados(amostras):
                               capture_output=True, text=True, check=True).stdout.split()
     com_hash = set()
     for nome in arquivos:
+        if nome in PUBLICADOS:
+            continue
         caminho = RAIZ_PROJETO / nome
         if caminho.suffix not in (".py", ".md", ".toml", ".json", ".txt", ".html", ".js", ".css") or not caminho.is_file():
             continue
