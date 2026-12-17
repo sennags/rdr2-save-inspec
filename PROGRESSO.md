@@ -8,11 +8,18 @@ Registro do andamento das etapas do [PLANO.md](PLANO.md). Uma entrada por sessã
 | 2 — Parser do cabeçalho | concluída | 2026-12-16 |
 | 3 — Análise estrutural | concluída | 2026-12-16 |
 | 4 — Spike de descriptografia | concluída (sucesso) | 2026-12-16 |
-| 5 — Mapeamento por diferença | concluída (compêndio, cartas de cigarro, dinheiro e inventário; desafios e lendários seguem pelo protocolo) | 2026-12-16 |
+| 5 — Mapeamento por diferença | concluída (dinheiro, inventário, compêndio, cartas de cigarro, lendários, esculturas e ossos; roupas e acampamento adiados) | 2026-12-16 |
 | 6 — Exportador | pendente | — |
 | 7 — Site local | pendente | — |
 
 ## Registro
+
+### 2026-12-16 — Etapa 5 encerrada
+
+- Você declarou a etapa como feita. Campos mapeados: dinheiro, inventário, compêndio de animais (registrado/estudado), cartas de cigarro, lendários (compêndio e mapa), esculturas rupestres e ossos de dinossauro (`docs/campos.md`).
+- **Adiados (R1 e R5 do PLANO.md):** roupas do caçador e melhorias do acampamento. Voltam só se surgir uma fonte que dispense ação no jogo.
+- **Saves de teste:** não são mais necessários no jogo. As cópias ficam em `samples/pares/`. Pela regra 1, apagar os 9 slots de teste (SRDR30002, 30005–30012) fica com você.
+- **Próxima etapa:** 6 (exportador `progresso.json`).
 
 ### 2026-12-16 — Etapa 5 (complemento): trainer, esculturas e lendários pelo mapa
 

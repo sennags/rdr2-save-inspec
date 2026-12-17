@@ -299,6 +299,7 @@ Legenda de esforço: **P** ≈ até 2 h · **M** ≈ meio dia a 1 dia · **G** �
 
 Itens combinados para o futuro. Nenhum deles entra antes do MVP, mas o desenho atual (catálogo por `id`, i18n, campos mapeados por diferença) já foi pensado para recebê-los.
 
+- **R1 e R5 adiados (decisão de 2026-12-16):** ficam para depois e só voltam se surgir uma fonte que dispense ação no jogo (lista de nomes, dados do jogo ou do trainer), sem novos pares de saves.
 - **R1 — Caçador e roupas de pele (pedido reforçado em 2026-12-16):** quais roupas o caçador (Trapper) faz com as peles, o que cada uma exige, quais você já comprou e **quais peles faltam** para cada roupa.
   - **Já temos:** o inventário (quantidade por item) e os nomes das peles comuns (lista pública de ícones: 17 presentes no save). Os lendários caçados também já são lidos.
   - **Falta:** (a) como o save marca uma roupa do caçador comprada, que exige um par de saves (comprar 1 peça); (b) nomes das peles lendárias e perfeitas no inventário (par de saves ou outra fonte); (c) a receita de cada roupa (peles necessárias), escrita à mão no catálogo, em PT-BR e com a nossa redação (regra 5).
