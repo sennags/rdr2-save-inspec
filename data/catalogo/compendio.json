@@ -404,31 +404,363 @@
     },
     {
       "id": "compendio_peixes",
-      "campo": null,
-      "fonte": null,
+      "campo": "compendio_peixes",
+      "fonte": "compendio",
       "minimo_100": 10,
-      "itens": []
+      "itens": [
+        {
+          "id": "peixe_bluegill",
+          "chave": "cmpndm_bluegill"
+        },
+        {
+          "id": "peixe_chain",
+          "chave": "cmpndm_chain"
+        },
+        {
+          "id": "peixe_redfin",
+          "chave": "cmpndm_redfin"
+        },
+        {
+          "id": "peixe_rockbass",
+          "chave": "cmpndm_rockbass"
+        },
+        {
+          "id": "peixe_smmbass",
+          "chave": "cmpndm_smmbass"
+        },
+        {
+          "id": "peixe_bullhead",
+          "chave": "cmpndm_bullhead"
+        },
+        {
+          "id": "peixe_perch",
+          "chave": "cmpndm_perch"
+        },
+        {
+          "id": "peixe_sturgeon",
+          "chave": "cmpndm_sturgeon"
+        },
+        {
+          "id": "peixe_lgmbass",
+          "chave": "cmpndm_lgmbass"
+        },
+        {
+          "id": "peixe_trout",
+          "chave": "cmpndm_trout"
+        },
+        {
+          "id": "peixe_channelcat",
+          "chave": "cmpndm_channelcat"
+        },
+        {
+          "id": "peixe_gar",
+          "chave": "cmpndm_gar"
+        },
+        {
+          "id": "peixe_muskie",
+          "chave": "cmpndm_muskie"
+        },
+        {
+          "id": "peixe_pike",
+          "chave": "cmpndm_pike"
+        },
+        {
+          "id": "peixe_salmon",
+          "chave": "cmpndm_salmon"
+        }
+      ]
     },
     {
       "id": "compendio_plantas",
-      "campo": null,
-      "fonte": null,
+      "campo": "compendio_plantas",
+      "fonte": "compendio",
       "minimo_100": 20,
-      "itens": []
+      "itens": [
+        {
+          "id": "planta_alaskan_ginseng",
+          "chave": "herb_alaskan_ginseng"
+        },
+        {
+          "id": "planta_american_ginseng",
+          "chave": "herb_american_ginseng"
+        },
+        {
+          "id": "planta_bay_bolete",
+          "chave": "herb_bay_bolete"
+        },
+        {
+          "id": "planta_black_berry",
+          "chave": "herb_black_berry"
+        },
+        {
+          "id": "planta_black_currant",
+          "chave": "herb_black_currant"
+        },
+        {
+          "id": "planta_burdock_root",
+          "chave": "herb_burdock_root"
+        },
+        {
+          "id": "planta_chanterelles",
+          "chave": "herb_chanterelles"
+        },
+        {
+          "id": "planta_common_bulrush",
+          "chave": "herb_common_bulrush"
+        },
+        {
+          "id": "planta_creeping_thyme",
+          "chave": "herb_creeping_thyme"
+        },
+        {
+          "id": "planta_desert_sage",
+          "chave": "herb_desert_sage"
+        },
+        {
+          "id": "planta_english_mace",
+          "chave": "herb_english_mace"
+        },
+        {
+          "id": "planta_evergreen_huckleberry",
+          "chave": "herb_evergreen_huckleberry"
+        },
+        {
+          "id": "planta_golden_currant",
+          "chave": "herb_golden_currant"
+        },
+        {
+          "id": "planta_hummingbird_sage",
+          "chave": "herb_hummingbird_sage"
+        },
+        {
+          "id": "planta_indian_tobacco",
+          "chave": "herb_indian_tobacco"
+        },
+        {
+          "id": "planta_milkweed",
+          "chave": "herb_milkweed"
+        },
+        {
+          "id": "planta_oleander_sage",
+          "chave": "herb_oleander_sage"
+        },
+        {
+          "id": "planta_oregano",
+          "chave": "herb_oregano"
+        },
+        {
+          "id": "planta_parasol_mushroom",
+          "chave": "herb_parasol_mushroom"
+        },
+        {
+          "id": "planta_prairie_poppy",
+          "chave": "herb_prairie_poppy"
+        },
+        {
+          "id": "planta_rams_head",
+          "chave": "herb_rams_head"
+        },
+        {
+          "id": "planta_red_raspberry",
+          "chave": "herb_red_raspberry"
+        },
+        {
+          "id": "planta_red_sage",
+          "chave": "herb_red_sage"
+        },
+        {
+          "id": "planta_vanilla_flower",
+          "chave": "herb_vanilla_flower"
+        },
+        {
+          "id": "planta_violet_snowdrop",
+          "chave": "herb_violet_snowdrop"
+        },
+        {
+          "id": "planta_wild_carrots",
+          "chave": "herb_wild_carrots"
+        },
+        {
+          "id": "planta_wild_feverfew",
+          "chave": "herb_wild_feverfew"
+        },
+        {
+          "id": "planta_wild_mint",
+          "chave": "herb_wild_mint"
+        },
+        {
+          "id": "planta_wintergreen_berry",
+          "chave": "herb_wintergreen_berry"
+        },
+        {
+          "id": "planta_yarrow",
+          "chave": "herb_yarrow"
+        },
+        {
+          "id": "planta_acunas_star_orchid",
+          "chave": "herb_acunas_star_orchid"
+        },
+        {
+          "id": "planta_cigar_orchid",
+          "chave": "herb_cigar_orchid"
+        },
+        {
+          "id": "planta_clamshell_orchid",
+          "chave": "herb_clamshell_orchid"
+        },
+        {
+          "id": "planta_dragons_mouth_orchid",
+          "chave": "herb_dragons_mouth_orchid"
+        },
+        {
+          "id": "planta_ghost_orchid",
+          "chave": "herb_ghost_orchid"
+        },
+        {
+          "id": "planta_lady_of_night_orchid",
+          "chave": "herb_lady_of_night_orchid"
+        },
+        {
+          "id": "planta_lady_slipper_orchid",
+          "chave": "herb_lady_slipper_orchid"
+        },
+        {
+          "id": "planta_moccasin_flower_orchid",
+          "chave": "herb_moccasin_flower_orchid"
+        },
+        {
+          "id": "planta_night_scented_orchid",
+          "chave": "herb_night_scented_orchid"
+        },
+        {
+          "id": "planta_queens_orchid",
+          "chave": "herb_queens_orchid"
+        },
+        {
+          "id": "planta_rat_tail_orchid",
+          "chave": "herb_rat_tail_orchid"
+        },
+        {
+          "id": "planta_sparrows_egg_orchid",
+          "chave": "herb_sparrows_egg_orchid"
+        },
+        {
+          "id": "planta_spider_orchid",
+          "chave": "herb_spider_orchid"
+        }
+      ]
     },
     {
       "id": "compendio_cavalos",
-      "campo": null,
-      "fonte": null,
+      "campo": "compendio_cavalos",
+      "fonte": "compendio",
       "minimo_100": 10,
-      "itens": []
+      "itens": [
+        {
+          "id": "cavalo_ampaint",
+          "chave": "cmpndm_ampaint"
+        },
+        {
+          "id": "cavalo_amstdbred",
+          "chave": "cmpndm_amstdbred"
+        },
+        {
+          "id": "cavalo_andalusian",
+          "chave": "cmpndm_andalusian"
+        },
+        {
+          "id": "cavalo_appaloosa",
+          "chave": "cmpndm_appaloosa"
+        },
+        {
+          "id": "cavalo_arabian",
+          "chave": "cmpndm_arabian"
+        },
+        {
+          "id": "cavalo_ardennes",
+          "chave": "cmpndm_ardennes"
+        },
+        {
+          "id": "cavalo_beldraft",
+          "chave": "cmpndm_beldraft"
+        },
+        {
+          "id": "cavalo_dutchwm",
+          "chave": "cmpndm_dutchwm"
+        },
+        {
+          "id": "cavalo_hunghalf",
+          "chave": "cmpndm_hunghalf"
+        },
+        {
+          "id": "cavalo_kysaddler",
+          "chave": "cmpndm_kysaddler"
+        },
+        {
+          "id": "cavalo_mofoxtrot",
+          "chave": "cmpndm_mofoxtrot"
+        },
+        {
+          "id": "cavalo_morgan",
+          "chave": "cmpndm_morgan"
+        },
+        {
+          "id": "cavalo_mustang",
+          "chave": "cmpndm_mustang"
+        },
+        {
+          "id": "cavalo_nokota",
+          "chave": "cmpndm_nokota"
+        },
+        {
+          "id": "cavalo_shire",
+          "chave": "cmpndm_shire"
+        },
+        {
+          "id": "cavalo_sufpunch",
+          "chave": "cmpndm_sufpunch"
+        },
+        {
+          "id": "cavalo_tennesseewalker",
+          "chave": "cmpndm_tennesseewalker"
+        },
+        {
+          "id": "cavalo_thorobred",
+          "chave": "cmpndm_thorobred"
+        },
+        {
+          "id": "cavalo_turkoman",
+          "chave": "cmpndm_turkoman"
+        }
+      ]
     },
     {
       "id": "compendio_equipamentos",
-      "campo": null,
-      "fonte": null,
+      "campo": "compendio_equipamentos",
+      "fonte": "compendio",
       "minimo_100": 10,
-      "itens": []
+      "itens": [
+        {
+          "id": "equipamento_laco",
+          "chave": "weapon_lasso"
+        },
+        {
+          "id": "equipamento_binoculos",
+          "chave": "weapon_kit_binoculars"
+        },
+        {
+          "id": "equipamento_vara_de_pesca",
+          "chave": "weapon_fishingrod"
+        },
+        {
+          "id": "equipamento_lanterna_davy",
+          "chave": "weapon_melee_davy_lantern"
+        },
+        {
+          "id": "equipamento_camera",
+          "chave": "weapon_kit_camera"
+        }
+      ]
     },
     {
       "id": "compendio_gangues",
@@ -439,10 +771,139 @@
     },
     {
       "id": "compendio_armas",
-      "campo": null,
-      "fonte": null,
+      "campo": "compendio_armas",
+      "fonte": "compendio",
       "minimo_100": 48,
-      "itens": []
+      "itens": [
+        {
+          "id": "arma_revolver_cattleman",
+          "chave": "WEAPON_REVOLVER_CATTLEMAN"
+        },
+        {
+          "id": "arma_revolver_acao_dupla",
+          "chave": "WEAPON_REVOLVER_DOUBLEACTION"
+        },
+        {
+          "id": "arma_revolver_acao_dupla_apostador",
+          "chave": "WEAPON_REVOLVER_DOUBLEACTION_GAMBLER"
+        },
+        {
+          "id": "arma_revolver_schofield",
+          "chave": "WEAPON_REVOLVER_SCHOFIELD"
+        },
+        {
+          "id": "arma_revolver_lemat",
+          "chave": "WEAPON_REVOLVER_LEMAT"
+        },
+        {
+          "id": "arma_pistola_volcanic",
+          "chave": "WEAPON_PISTOL_VOLCANIC"
+        },
+        {
+          "id": "arma_pistola_semiautomatica",
+          "chave": "WEAPON_PISTOL_SEMIAUTO"
+        },
+        {
+          "id": "arma_pistola_mauser",
+          "chave": "WEAPON_PISTOL_MAUSER"
+        },
+        {
+          "id": "arma_pistola_m1899",
+          "chave": "WEAPON_PISTOL_M1899"
+        },
+        {
+          "id": "arma_repetidora_carabina",
+          "chave": "WEAPON_REPEATER_CARBINE"
+        },
+        {
+          "id": "arma_repetidora_lancaster",
+          "chave": "WEAPON_REPEATER_WINCHESTER"
+        },
+        {
+          "id": "arma_repetidora_litchfield",
+          "chave": "WEAPON_REPEATER_HENRY"
+        },
+        {
+          "id": "arma_repetidora_evans",
+          "chave": "weapon_repeater_evans"
+        },
+        {
+          "id": "arma_rifle_varmint",
+          "chave": "WEAPON_RIFLE_VARMINT"
+        },
+        {
+          "id": "arma_rifle_springfield",
+          "chave": "WEAPON_RIFLE_SPRINGFIELD"
+        },
+        {
+          "id": "arma_rifle_ferrolho",
+          "chave": "WEAPON_RIFLE_BOLTACTION"
+        },
+        {
+          "id": "arma_rifle_rolling_block",
+          "chave": "WEAPON_SNIPERRIFLE_ROLLINGBLOCK"
+        },
+        {
+          "id": "arma_rifle_carcano",
+          "chave": "WEAPON_SNIPERRIFLE_CARCANO"
+        },
+        {
+          "id": "arma_espingarda_cano_serrado",
+          "chave": "WEAPON_SHOTGUN_SAWEDOFF"
+        },
+        {
+          "id": "arma_espingarda_cano_duplo",
+          "chave": "WEAPON_SHOTGUN_DOUBLEBARREL"
+        },
+        {
+          "id": "arma_espingarda_pump",
+          "chave": "WEAPON_SHOTGUN_PUMP"
+        },
+        {
+          "id": "arma_espingarda_semiautomatica",
+          "chave": "WEAPON_SHOTGUN_SEMIAUTO"
+        },
+        {
+          "id": "arma_espingarda_repetidora",
+          "chave": "WEAPON_SHOTGUN_REPEATING"
+        },
+        {
+          "id": "arma_arco",
+          "chave": "weapon_bow"
+        },
+        {
+          "id": "arma_molotov",
+          "chave": "weapon_thrown_molotov"
+        },
+        {
+          "id": "arma_dinamite",
+          "chave": "weapon_thrown_dynamite"
+        },
+        {
+          "id": "arma_facas_de_arremesso",
+          "chave": "weapon_thrown_throwing_knives"
+        },
+        {
+          "id": "arma_machadinha_de_arremesso",
+          "chave": "weapon_thrown_tomahawk"
+        },
+        {
+          "id": "arma_cutelo",
+          "chave": "weapon_melee_cleaver"
+        },
+        {
+          "id": "arma_facao",
+          "chave": "weapon_melee_machete"
+        },
+        {
+          "id": "arma_faca",
+          "chave": "weapon_melee_knife"
+        },
+        {
+          "id": "arma_machadinha",
+          "chave": "weapon_melee_hatchet"
+        }
+      ]
     }
   ]
 }

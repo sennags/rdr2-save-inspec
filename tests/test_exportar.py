@@ -62,8 +62,10 @@ def leitura_cheia() -> exportar.Leitura:
         inventario={j("DOCUMENT_CIG_CARD_INV_8"): 1, j("DOCUMENT_CIG_CARD_HOR_11"): 2, j("item_qualquer"): 5,
                     0xABCDEF01: 12345},
         dinheiro=12345,
-        compendio={j("cmpndm_bear"): True, j("cmpndm_cat"): False},
-        icones_ativos={j("MAP_COLLECTABLE_ROCK_CARVING_00"), j("MAP_ANIMAL_LEGENDARY_BEAR_CROSS")},
+        compendios={"compendio_animais": {j("cmpndm_bear"): True, j("cmpndm_cat"): False},
+                    "compendio_plantas": {j("herb_oregano"): True, j("herb_ghost_orchid"): False, 0xABCDEF02: True}},
+        icones_ativos={j("MAP_COLLECTABLE_ROCK_CARVING_00"), j("MAP_ANIMAL_LEGENDARY_BEAR_CROSS"),
+                       j("MAP_COLLECTABLE_DREAMCATCHER_18")},
         icones_inativos={j("MAP_COLLECTABLE_ROCK_CARVING_01"), j("MAP_ANIMAL_LEGENDARY_WOLF_CROSS")},
     )
 
@@ -118,7 +120,9 @@ def test_todo_grupo_com_fonte_aponta_campo_confirmado():
                 continue
             assert g["fonte"] in exportar.FONTES
             for campo in (g["campo"], exportar.CAMPO_DA_FONTE[g["fonte"]]):
-                assert confirmado(status.get(campo, "")), f"{g['id']}: {campo} não CONFIRMADO"
+                if campo is not None:
+                    assert confirmado(status.get(campo, "")), f"{g['id']}: {campo} não CONFIRMADO"
+            assert g["campo"] is not None
             assert all(i.get("chave") for i in g["itens"])
     assert confirmado(status[exportar.CAMPO_DINHEIRO])
 
@@ -144,6 +148,19 @@ def test_estado_dos_itens_por_fonte():
     assert (esc["total"], esc["concluidos"]) == (10, 1)
     comp = _grupo(p, "compendio_animais")
     assert (comp["registros_no_save"], comp["registrados_no_save"], comp["concluidos"]) == (2, 1, 1)
+    # cada lista do compêndio é lida separada: as plantas não se misturam com os animais
+    assert itens["planta_oregano"] is True and itens["planta_ghost_orchid"] is False
+    assert itens["planta_yarrow"] is None
+    plantas = _grupo(p, "compendio_plantas")
+    assert (plantas["registros_no_save"], plantas["registrados_no_save"], plantas["concluidos"]) == (3, 2, 1)
+    cav = _grupo(p, "compendio_cavalos")
+    assert cav["lido"] is False and cav["registros_no_save"] is None and cav["concluidos"] is None
+    assert {"compendio_animais", "compendio_plantas"} <= set(p["leitura"]["campos_lidos"])
+    assert "compendio_cavalos" not in p["leitura"]["campos_lidos"]
+    sonhos = _grupo(p, "apanhadores_de_sonhos")
+    assert itens["apanhador_de_sonhos_19"] is True and (sonhos["total"], sonhos["concluidos"]) == (21, 1)
+    # peixes lendários: catálogo sem leitura (campo ainda HIPÓTESE)
+    assert _grupo(p, "peixes_lendarios")["concluidos"] is None and _grupo(p, "peixes_lendarios")["total"] == 13
     assert _grupo(p, "desafios_bandido")["concluidos"] is None
     assert _grupo(p, "missoes_historia")["total"] is None
 
@@ -189,7 +206,9 @@ def test_catalogo_declara_o_minimo_do_100_de_cada_grupo():
             assert "minimo_100" in g, g["id"]
             m = g["minimo_100"]
             assert m is None or (isinstance(m, int) and not isinstance(m, bool) and m >= 0), g["id"]
-            if m is not None and g["itens"]:
+            # no compêndio, a referência é a lista do save (registros_no_save): o catálogo pode
+            # nomear menos itens que o mínimo (ex.: armas e equipamentos ainda sem todos os nomes)
+            if m is not None and g["itens"] and g["fonte"] != "compendio":
                 assert m <= len(g["itens"]), f"{g['id']}: mínimo maior que o catálogo"
 
 
@@ -221,9 +240,16 @@ def test_chaves_do_catalogo_tem_hashes_distintos():
 
 def test_mapa_publicado_tem_as_listas_do_exportador():
     mapa = exportar.carregar_mapa_local(exportar.CAMPOS_PADRAO)
-    assert mapa.inventario and mapa.id_dinheiro is not None and mapa.compendio
+    assert mapa.inventario and mapa.id_dinheiro is not None
+    assert set(mapa.compendios) == {"compendio_animais", "compendio_plantas", "compendio_cavalos",
+                                    "compendio_peixes", "compendio_armas", "compendio_equipamentos"}
     assert mapa.icones_ativos and mapa.icones_inativos
-    assert {x.secao for x in (mapa.inventario, mapa.compendio, mapa.icones_ativos)} == {"CODE"}
+    assert {x.secao for x in mapa.listas()} == {"CODE"}
+    # todo grupo do compêndio com fonte tem a sua lista no mapa publicado
+    for cat in exportar.carregar_catalogo():
+        for g in cat["grupos"]:
+            if g["fonte"] == "compendio":
+                assert g["campo"] in mapa.compendios, g["id"]
 
 
 def test_joaat_valores_conhecidos():
@@ -259,14 +285,14 @@ def test_ler_corpo_com_registros_sinteticos():
     mapa = exportar.MapaLocal(
         inventario=exportar._lista(inv + "[]>dddd0001", {"id": "eeee0001", "valor": "eeee0002"}),
         id_dinheiro=0xFFFF0001,
-        compendio=exportar._lista(comp + "[]", {"id": "eeee0010", "registrado": "eeee0012"}),
+        compendios={"compendio_animais": exportar._lista(comp + "[]", {"id": "eeee0010", "registrado": "eeee0012"})},
         icones_ativos=exportar._lista(at + "[]", {"id": ""}),
         icones_inativos=exportar._lista(ina + "[]", {"id": ""}),
     )
     lt = exportar.ler_corpo({"CODE": campos}, mapa)
     assert lt.inventario == {j("DOCUMENT_CIG_CARD_INV_8"): 1, 0xFFFF0001: 4321}
     assert lt.dinheiro == 4321
-    assert lt.compendio == {j("cmpndm_bear"): True}
+    assert lt.compendios == {"compendio_animais": {j("cmpndm_bear"): True}}
     assert lt.icones_ativos == {j("MAP_COLLECTABLE_ROCK_CARVING_00")}
     assert lt.icones_inativos == {j("MAP_COLLECTABLE_ROCK_CARVING_01")}
 
@@ -288,7 +314,8 @@ def test_mapa_local_ausente_ou_incompleto(tmp_path):
     }}), encoding="utf-8")
     mapa = exportar.carregar_mapa_local(parcial)
     assert mapa.inventario is None and mapa.id_dinheiro is None
-    assert mapa.compendio.membros == {"id": "eeee0001", "registrado": "eeee0002"}
+    assert set(mapa.compendios) == {"compendio_animais"}
+    assert mapa.compendios["compendio_animais"].membros == {"id": "eeee0001", "registrado": "eeee0002"}
     assert mapa.icones_ativos.prefixo == "CODE:a.b" and mapa.icones_inativos.prefixo == "CODE:a.c"
 
 
@@ -427,3 +454,24 @@ def test_cartas_sobem_uma_por_maco_nos_pares_da_sessao_2():
     _corpo_disponivel()
     n = [_grupo(exportar.exportar(s), "cartas_de_cigarro")["concluidos"] for s in saves]
     assert n[1] - n[0] == 1 and n[2] - n[1] == 1
+
+
+def test_amostra_do_dia_16_bate_com_o_jogo():
+    """Contagens do save do dia 16 conferidas pelo jogador no jogo em 2026-12-21 (docs/campos.md).
+    Os números ficam em samples/esperado.json (regra 5), na chave "contagens"."""
+    save = _amostra("atual/2026-12-16_SRDR30015")
+    _corpo_disponivel()
+    esperado = json.loads((SAMPLES / "esperado.json").read_text(encoding="utf-8")).get("contagens", {})
+    if "atual/2026-12-16_SRDR30015" not in esperado:
+        pytest.skip("contagens do dia 16 ausentes em samples/esperado.json")
+    p = exportar.exportar(save)
+    exportar.validar(p)
+    for gid, (registrados, registros, concluidos) in esperado["atual/2026-12-16_SRDR30015"].items():
+        g = _grupo(p, gid)
+        if registros is not None:
+            assert (g["registrados_no_save"], g["registros_no_save"]) == (registrados, registros), gid
+        assert g["concluidos"] == concluidos, gid
+    # todo item nomeado das listas novas existe no save
+    for gid in ("compendio_plantas", "compendio_cavalos", "compendio_peixes", "compendio_armas",
+                "compendio_equipamentos", "apanhadores_de_sonhos"):
+        assert all(it["concluido"] is not None for it in _grupo(p, gid)["itens"]), gid

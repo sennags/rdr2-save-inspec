@@ -44,10 +44,10 @@ SAIDA_PADRAO = RAIZ_PROJETO / "progresso.json"
 # campo de docs/campos.md que sustenta cada valor do corpo
 CAMPO_DINHEIRO = "dinheiro_inventario"
 FONTES = ("inventario", "icone_mapa", "compendio")
-CAMPO_DA_FONTE = {   # campos de campos.md que a leitura de cada fonte usa
+CAMPO_DA_FONTE = {   # campo de campos.md que a leitura de cada fonte usa, além do campo do grupo
     "inventario": "inventario_quantidade",
     "icone_mapa": "icones_mapa",
-    "compendio": "compendio_animais",
+    "compendio": None,   # cada lista do compêndio é o próprio campo do grupo (compendio_animais, ...)
 }
 
 
@@ -77,13 +77,16 @@ class Lista:
 class MapaLocal:
     inventario: Lista | None = None
     id_dinheiro: int | None = None
-    compendio: Lista | None = None
+    compendios: dict[str, Lista] = field(default_factory=dict)   # campo (compendio_*) -> lista
     icones_ativos: Lista | None = None
     icones_inativos: Lista | None = None
 
     @property
     def vazio(self) -> bool:
-        return not any((self.inventario, self.compendio, self.icones_ativos))
+        return not (self.inventario or self.compendios or self.icones_ativos)
+
+    def listas(self) -> list[Lista]:
+        return [x for x in (self.inventario, *self.compendios.values(), self.icones_ativos, self.icones_inativos) if x]
 
 
 def _lista(caminho: str, membros: dict[str, str]) -> Lista:
@@ -104,10 +107,12 @@ def carregar_mapa_local(caminho: Path = CAMPOS_PADRAO) -> MapaLocal:
     din = campos.get(CAMPO_DINHEIRO) or {}
     if mapa.inventario and "id_valor" in din:
         mapa.id_dinheiro = int(din["id_valor"], 16)
-    comp = campos.get("compendio_animais") or {}
-    registrado = [h for h, s in (comp.get("flags_significado") or {}).items() if s.startswith("registrado")]
-    if {"lista", "id_membro"} <= comp.keys() and len(registrado) == 1:
-        mapa.compendio = _lista(comp["lista"], {"id": comp["id_membro"], "registrado": registrado[0]})
+    for nome, comp in campos.items():
+        if not nome.startswith("compendio_") or not isinstance(comp, dict):
+            continue
+        registrado = [h for h, s in (comp.get("flags_significado") or {}).items() if s.startswith("registrado")]
+        if {"lista", "id_membro"} <= comp.keys() and len(registrado) == 1:
+            mapa.compendios[nome] = _lista(comp["lista"], {"id": comp["id_membro"], "registrado": registrado[0]})
     ic = campos.get("icones_mapa") or {}
     if {"ativos", "inativos"} <= ic.keys():
         mapa.icones_ativos = _lista(ic["ativos"], {"id": ""})
@@ -122,7 +127,7 @@ class Leitura:
     """Estado lido do corpo do save. None = não lido."""
     inventario: dict[int, int] | None = None     # id do item -> quantidade
     dinheiro: int | None = None                  # centavos
-    compendio: dict[int, bool] | None = None     # id do animal -> registrado
+    compendios: dict[str, dict[int, bool]] = field(default_factory=dict)   # campo -> {id do item -> registrado}
     icones_ativos: set[int] | None = None
     icones_inativos: set[int] | None = None
 
@@ -166,13 +171,14 @@ def ler_corpo(campos_por_secao: dict[str, dict[str, pso.Campo]], mapa: MapaLocal
             lt.inventario = inv
             if mapa.id_dinheiro is not None and mapa.id_dinheiro in inv:
                 lt.dinheiro = inv[mapa.id_dinheiro]
-    if mapa.compendio:
+    for nome, lista in mapa.compendios.items():
         comp: dict[int, bool] = {}
-        for r in registros(campos_por_secao.get(mapa.compendio.secao, {}), mapa.compendio).values():
+        for r in registros(campos_por_secao.get(lista.secao, {}), lista).values():
             h, reg = _como_hash(r.get("id")), r.get("registrado")
             if h is not None and isinstance(reg, int):
                 comp[h] = bool(reg)
-        lt.compendio = comp or None
+        if comp:
+            lt.compendios[nome] = comp
     if mapa.icones_ativos and mapa.icones_inativos:
         conj = []
         for lista in (mapa.icones_ativos, mapa.icones_inativos):
@@ -201,7 +207,7 @@ def carregar_catalogo(pasta: Path = PASTA_CATALOGO) -> list[dict]:
     return sorted(cats, key=lambda c: (c["ordem"], c["categoria"]))
 
 
-def _estado_item(fonte: str | None, chave: str | None, lt: Leitura | None) -> bool | None:
+def _estado_item(fonte: str | None, campo: str | None, chave: str | None, lt: Leitura | None) -> bool | None:
     if lt is None or fonte is None or not chave:
         return None
     h = joaat(chave)
@@ -214,7 +220,8 @@ def _estado_item(fonte: str | None, chave: str | None, lt: Leitura | None) -> bo
             return True
         return False if h in lt.icones_inativos else None
     if fonte == "compendio":
-        return None if lt.compendio is None else lt.compendio.get(h)
+        comp = lt.compendios.get(campo or "")
+        return None if comp is None else comp.get(h)
     raise ValueError(f"fonte desconhecida no catálogo: {fonte}")
 
 
@@ -235,7 +242,7 @@ def montar(cab: header.Cabecalho, fonte: dict, catalogo: list[dict], lt: Leitura
         for g in cat["grupos"]:
             itens = []
             for it in g["itens"]:
-                item = {"id": it["id"], "concluido": _estado_item(g["fonte"], it.get("chave"), lt), "medalha": None}
+                item = {"id": it["id"], "concluido": _estado_item(g["fonte"], g["campo"], it.get("chave"), lt), "medalha": None}
                 if "conjunto" in it:
                     item["conjunto"] = it["conjunto"]
                 itens.append(item)
@@ -244,13 +251,13 @@ def montar(cab: header.Cabecalho, fonte: dict, catalogo: list[dict], lt: Leitura
             grupo = {"id": g["id"], "campo": g["campo"], "lido": lido, "total": total,
                      "concluidos": concluidos, "minimo_100": g["minimo_100"], "itens": itens}
             if g["fonte"] == "compendio":
-                comp = lt.compendio if lt else None
+                comp = lt.compendios.get(g["campo"]) if lt else None
                 grupo["registros_no_save"] = len(comp) if comp else None
                 grupo["registrados_no_save"] = sum(comp.values()) if comp else None
                 lido = lido or comp is not None
                 grupo["lido"] = lido
             if lido:
-                campos_lidos.update({g["campo"], CAMPO_DA_FONTE[g["fonte"]]})
+                campos_lidos.update(c for c in (g["campo"], CAMPO_DA_FONTE[g["fonte"]]) if c)
             grupos.append(grupo)
         com_total = [g for g in grupos if g["total"] is not None]
         com_leitura = [g for g in com_total if g["concluidos"] is not None]
@@ -300,7 +307,7 @@ def ler_estado(dados: bytes, chave: Path | None, campos_local: Path | None) -> t
         return None, "sem_mapa_local"
     if not crypto.chave_valida(k, dados):
         return None, "chave_nao_confere"
-    secoes = {x.secao for x in (mapa.inventario, mapa.compendio, mapa.icones_ativos, mapa.icones_inativos) if x}
+    secoes = {x.secao for x in mapa.listas()}
     try:
         campos = ler_campos_do_texto_plano(crypto.descriptografar(dados, k), secoes)
     except (crypto.FormatoInesperado, pso.PsoInvalido):

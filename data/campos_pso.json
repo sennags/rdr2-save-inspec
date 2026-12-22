@@ -29,6 +29,46 @@
       "ativos": "CODE:27445ed6.cdc91b7d>abb312ba.78807d00[]",
       "inativos": "CODE:27445ed6.cdc91b7d>abb312ba.2c7d7f9e[]",
       "tipo": "u32 = joaat(nome do ícone)"
+    },
+    "compendio_plantas": {
+      "lista": "CODE:27445ed6.5894e79c>693aafde.eee36950.e412ca79[]",
+      "id_membro": "e6e17f14",
+      "flags_significado": {
+        "1c495a94": "registrado"
+      },
+      "tipo": "bool"
+    },
+    "compendio_cavalos": {
+      "lista": "CODE:27445ed6.5894e79c>693aafde.eee36950.2b157d85[]",
+      "id_membro": "e6e17f14",
+      "flags_significado": {
+        "1c495a94": "registrado"
+      },
+      "tipo": "bool"
+    },
+    "compendio_peixes": {
+      "lista": "CODE:27445ed6.5894e79c>693aafde.eee36950.23872670[]",
+      "id_membro": "e6e17f14",
+      "flags_significado": {
+        "1c495a94": "registrado"
+      },
+      "tipo": "bool"
+    },
+    "compendio_armas": {
+      "lista": "CODE:27445ed6.5894e79c>693aafde.eee36950.6d87975f[]",
+      "id_membro": "e6e17f14",
+      "flags_significado": {
+        "d46aa2a6": "registrado"
+      },
+      "tipo": "bool"
+    },
+    "compendio_equipamentos": {
+      "lista": "CODE:27445ed6.5894e79c>693aafde.eee36950.ecb7072b[]",
+      "id_membro": "e6e17f14",
+      "flags_significado": {
+        "4b93008b": "registrado"
+      },
+      "tipo": "bool"
     }
   }
 }

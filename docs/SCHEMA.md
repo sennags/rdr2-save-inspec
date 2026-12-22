@@ -50,7 +50,7 @@ Em todos os casos diferentes de `lido`, todo `concluido` é `null`, `campos_lido
 - `total`: número de itens do catálogo; `null` quando o grupo ainda não tem catálogo (ex.: missões).
 - `concluidos`: itens com `concluido: true`; `null` quando nada foi lido.
 - `minimo_100`: quanto do grupo o jogo exige para o 100% (vem do catálogo, não do save). `0` = não conta para o 100%; `null` = conta, mas o número ainda não foi conferido (ex.: missões da história, pedidos de caça, plantas exóticas do Algernon). Nas cartas de cigarro o `12` é **um conjunto completo**, não 12 cartas quaisquer. Os números seguem checklists públicos de 100% (PowerPyx, GamesRadar) e ainda precisam ser conferidos no menu Progresso do jogo.
-- `registros_no_save` / `registrados_no_save` (só no compêndio): tamanho da lista do save e quantos registros estão registrados, inclusive os animais que o catálogo ainda não nomeia.
+- `registros_no_save` / `registrados_no_save` (só no compêndio): tamanho da lista do save e quantos registros estão registrados, inclusive os itens que o catálogo ainda não nomeia. No compêndio o catálogo pode nomear menos itens que o `minimo_100`; a referência é a lista do save.
 - `medalha`: só faz sentido em missões; até haver leitura, é sempre `null`.
 - `conjunto` (só nas cartas de cigarro): id do conjunto, para agrupar na tela.
 
@@ -60,7 +60,7 @@ Em todos os casos diferentes de `lido`, todo `concluido` é `null`, `campos_lido
 |---|---|---|---|---|
 | `inventario` | o item está no inventário com quantidade ≥ 1 | o inventário foi lido e o item não está nele | inventário não lido | `inventario_quantidade` + o do grupo (ex.: `cartas_de_cigarro`) |
 | `icone_mapa` | o ícone está na lista de ativos | o ícone está na lista de inativos | o ícone não está em nenhuma das listas, ou elas não foram lidas | `icones_mapa` + o do grupo (`esculturas_rupestres`, `ossos_dinossauro`, `lendarios_mapa`) |
-| `compendio` | o registro do animal está ligado como registrado | o registro existe e não está registrado | o animal não está na lista do save, ou ela não foi lida | `compendio_animais` |
+| `compendio` | o registro do item está ligado como registrado | o registro existe e não está registrado | o item não está na lista do save, ou ela não foi lida | o do grupo: cada lista do compêndio é um campo (`compendio_animais`, `compendio_plantas`, `compendio_cavalos`, `compendio_peixes`, `compendio_armas`, `compendio_equipamentos`) |
 
 O marcador "estudado" do compêndio não é exportado: o significado dele ainda é HIPÓTESE em `campos.md`.
 
@@ -68,10 +68,10 @@ O marcador "estudado" do compêndio não é exportado: o significado dele ainda 
 
 | Categoria | Grupos com leitura | Grupos ainda sem leitura |
 |---|---|---|
-| `colecionaveis` | cartas de cigarro (144; 100%: 1 conjunto de 12), esculturas rupestres (10), ossos de dinossauro (30) | apanhadores de sonhos (20), relíquias de família (não contam), plantas exóticas, túmulos (9), pontos de interesse (1), pedidos de caça, caça ao tesouro (1 cadeia) |
+| `colecionaveis` | cartas de cigarro (144; 100%: 1 conjunto de 12), esculturas rupestres (10), ossos de dinossauro (30), apanhadores de sonhos (21 ícones; 100%: 20) | relíquias de família (não contam), plantas exóticas, túmulos (9), pontos de interesse (1), pedidos de caça, caça ao tesouro (1 cadeia) |
 | `desafios` | — | 9 categorias × 10 etapas (catálogo pronto, estado `null`) |
-| `compendio` | animais (98 nomeados de 178 registros do save; 100%: 50) | peixes (10), plantas (20), cavalos (10), equipamentos (10), gangues (6), armas (48) |
-| `lendarios` | animais lendários (16; 100%: 5) | peixes lendários (13) |
+| `compendio` | animais (98 nomeados de 178 registros; 100%: 50), plantas (43 de 43; 20), cavalos (19 de 19; 10), peixes (15 de 30; 10), armas (32 de 64; 48), equipamentos (5 de 79; 10) | gangues (6) |
+| `lendarios` | animais lendários (16; 100%: 5) | peixes lendários (13; catálogo pronto, campo ainda HIPÓTESE) |
 | `missoes`, `estranhos` | — | sem catálogo de itens (roadmap R2 e R5); estranhos: 10 linhas de missão |
 | `eventos` | — | recompensas (5), encontros aleatórios (25), emboscada de gangue (1), esconderijos de gangues (6) |
 | `jogador` | — | atributos no máximo (vida, vigor, Olho Morto), vínculo com o cavalo no nível 4 |

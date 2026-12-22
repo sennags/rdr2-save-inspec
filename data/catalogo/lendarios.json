@@ -79,7 +79,47 @@
       "campo": null,
       "fonte": null,
       "minimo_100": 13,
-      "itens": []
+      "itens": [
+        {
+          "id": "peixe_lendario_black_bass_boca_grande"
+        },
+        {
+          "id": "peixe_lendario_perca_das_rochas"
+        },
+        {
+          "id": "peixe_lendario_black_bass_boca_pequena"
+        },
+        {
+          "id": "peixe_lendario_peixe_sol_azul"
+        },
+        {
+          "id": "peixe_lendario_bagre_cabecudo"
+        },
+        {
+          "id": "peixe_lendario_peixe_agulha"
+        },
+        {
+          "id": "peixe_lendario_muskellunge"
+        },
+        {
+          "id": "peixe_lendario_perca"
+        },
+        {
+          "id": "peixe_lendario_lucio_corrente"
+        },
+        {
+          "id": "peixe_lendario_lucio_barbatana_vermelha"
+        },
+        {
+          "id": "peixe_lendario_salmao_vermelho"
+        },
+        {
+          "id": "peixe_lendario_esturjao"
+        },
+        {
+          "id": "peixe_lendario_truta_steelhead"
+        }
+      ]
     }
   ]
 }

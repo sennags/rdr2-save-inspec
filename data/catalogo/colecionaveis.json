@@ -908,10 +908,95 @@
     },
     {
       "id": "apanhadores_de_sonhos",
-      "campo": null,
-      "fonte": null,
+      "campo": "apanhadores_de_sonhos",
+      "fonte": "icone_mapa",
       "minimo_100": 20,
-      "itens": []
+      "itens": [
+        {
+          "id": "apanhador_de_sonhos_01",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_00"
+        },
+        {
+          "id": "apanhador_de_sonhos_02",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_01"
+        },
+        {
+          "id": "apanhador_de_sonhos_03",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_02"
+        },
+        {
+          "id": "apanhador_de_sonhos_04",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_03"
+        },
+        {
+          "id": "apanhador_de_sonhos_05",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_04"
+        },
+        {
+          "id": "apanhador_de_sonhos_06",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_05"
+        },
+        {
+          "id": "apanhador_de_sonhos_07",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_06"
+        },
+        {
+          "id": "apanhador_de_sonhos_08",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_07"
+        },
+        {
+          "id": "apanhador_de_sonhos_09",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_08"
+        },
+        {
+          "id": "apanhador_de_sonhos_10",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_09"
+        },
+        {
+          "id": "apanhador_de_sonhos_11",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_10"
+        },
+        {
+          "id": "apanhador_de_sonhos_12",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_11"
+        },
+        {
+          "id": "apanhador_de_sonhos_13",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_12"
+        },
+        {
+          "id": "apanhador_de_sonhos_14",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_13"
+        },
+        {
+          "id": "apanhador_de_sonhos_15",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_14"
+        },
+        {
+          "id": "apanhador_de_sonhos_16",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_15"
+        },
+        {
+          "id": "apanhador_de_sonhos_17",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_16"
+        },
+        {
+          "id": "apanhador_de_sonhos_18",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_17"
+        },
+        {
+          "id": "apanhador_de_sonhos_19",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_18"
+        },
+        {
+          "id": "apanhador_de_sonhos_20",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_19"
+        },
+        {
+          "id": "apanhador_de_sonhos_21",
+          "chave": "MAP_COLLECTABLE_DREAMCATCHER_20"
+        }
+      ]
     },
     {
       "id": "reliquias_de_familia",

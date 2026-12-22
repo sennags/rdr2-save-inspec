@@ -17,7 +17,7 @@ O registro detalhado de cada sessão (comandos, saídas e decisões no momento e
 | Exportador | `rdr2save/exportar.py` | gera o `progresso.json` (validado por `schema/progresso.schema.json`) a partir do catálogo e dos campos CONFIRMADOS |
 | Site local | `server/app.py` + `web/` | checklist de 100% em http://127.0.0.1:8000, seletor de save e botão Recarregar |
 
-Testes: `pytest` → **170 passed, 1 skipped** (o pulado é o teste com o executável real, que só roda com `RDR2_TESTAR_EXE=1`).
+Testes: `pytest` → **171 passed, 1 skipped** (o pulado é o teste com o executável real, que só roda com `RDR2_TESTAR_EXE=1`).
 
 ## O que o save realmente expõe
 
@@ -35,10 +35,15 @@ Todos na seção `CODE`, achados pelo joaat do nome interno do item (detalhes e 
 | Ossos de dinossauro | idem (30 ícones) | 22/30 |
 | Animais lendários | ícone "riscado" ativo no mapa | 12/16 |
 | Compêndio de animais | lista de 178 registros `cmpndm_*` com 2 `bool`; exportado só o "registrado" | 59/98 nomeados (105/178 no save) |
+| Compêndio: plantas, cavalos, peixes, armas, equipamentos | listas irmãs da de animais, 1 `bool` "registrado" cada (conferidas com o Compêndio do jogo em 2026-12-21) | plantas 22/43, cavalos 15/19, peixes 3/30, armas 28/64, equipamentos 27/79 (no save do dia 16) |
+| Apanhadores de sonhos | ícone `MAP_COLLECTABLE_DREAMCATCHER_00`–`20` ativo no mapa | 1/21 |
 
 ### Hipóteses (não exportadas)
 
 - O 1º `bool` do compêndio ser "estudado" (forte: nunca aparece ligado sem o 2º).
+- Peixes lendários pelo ícone riscado no mapa (13 nomes; nenhum pescado, como no relato, mas falta um caso positivo). O catálogo já lista os 13, sem leitura.
+- Túmulos pelos ícones `MAP_GRAVE_<nome>` (6 de 9 nomes) e gangues do compêndio (6 registros com contagens, sem `bool`).
+- Os 15 últimos registros do compêndio de peixes serem os lendários (nenhum nome resolve).
 - O `%` do título ser o do menu, e a missão do título ser a última concluída.
 - Os 8 ossos inativos serem os do epílogo.
 - Vender um conjunto de cartas tirar as cartas do inventário (o checklist as mostraria como não possuídas).
@@ -48,14 +53,14 @@ Todos na seção `CODE`, achados pelo joaat do nome interno do item (detalhes e 
 
 ### Ainda não mapeado
 
-Desafios (catálogo pronto, estado `null`), missões e medalhas, estranhos, apanhadores de sonhos, relíquias, plantas, peixes (inclusive lendários), tempo de jogo, honra, roupas do caçador e melhorias do acampamento. Cada um exige um par de saves pelo [PROTOCOLO_DIFF.md](docs/PROTOCOLO_DIFF.md) ou uma lista de nomes internos.
+Desafios (catálogo pronto, estado `null`; ficam numa lista de estatísticas sem nomes conhecidos, exigem par), missões e medalhas, estranhos, relíquias, túmulos, peixes lendários, gangues, tempo de jogo, honra, roupas do caçador e melhorias do acampamento. Cada um exige um par de saves pelo [PROTOCOLO_DIFF.md](docs/PROTOCOLO_DIFF.md) ou uma lista de nomes internos.
 
 ## Limitações conhecidas
 
 - **Chave por build:** a chave foi achada no `RDR2.exe` do build `13773296`. Uma atualização do jogo pode trocá-la; nesse caso o exportador devolve `chave_nao_confere` e mostra só o cabeçalho. A rotina que acha a chave (`rdr2save/localizar_chave.py`) existe **só localmente**, fora do repositório público: um clone precisa obter a chave por conta própria.
 - **Idioma:** o parser do cabeçalho só conhece o título em PT-BR. Em outro idioma, os campos ficam `null` e o título bruto é preservado.
 - **Nomes em PT-BR:** escritos por nós e ainda não conferidos com a grafia do jogo (`data/i18n/pt-BR.json`).
-- **Compêndio:** 98 dos 178 animais têm nome no catálogo; o registro 166 (provavelmente o Tatanka) não resolve.
+- **Compêndio:** 98 dos 178 animais têm nome no catálogo; o registro 166 (provavelmente o Tatanka) não resolve. Armas (32 de 64) e equipamentos (5 de 79) também só têm parte dos nomes: a contagem do grupo no site é a dos itens nomeados, e a linha "save: x/y registrados" mostra a da lista inteira.
 - **Recarregar** só copia os slots listados no `config.local.toml`. Slots novos precisam entrar no config.
 - O site mostra só `samples/atual/` (outras jogadas ficam de fora, por decisão) e não atualiza sozinho.
 - O esquema da `CODE` varia entre saves (3 versões vistas). Os caminhos de `data/campos_pso.json` valem para as amostras atuais do build `13773296`.
@@ -97,7 +102,7 @@ Sem chave, tudo além do cabeçalho fica `null`. Com a chave em `keys/rdr2_pc.ke
 
 ## Roadmap
 
-- **Novos campos** (um par de saves cada): desafios, apanhadores de sonhos, peixes, plantas. Aparecem no site sem mudar a interface, só o catálogo e o exportador.
+- **Novos campos** (um par de saves cada): desafios, peixes lendários (confirmar no primeiro pescado), túmulos, gangues. Aparecem no site sem mudar a interface, só o catálogo e o exportador.
 - **R2 — Inspetor de missões:** missões que faltam no capítulo, onde começam, pré-requisitos e as que já foram perdidas. Precisa do estado das missões no save e de um catálogo escrito à mão.
 - **R3 — Tradução:** outro arquivo em `data/i18n/`.
 - **R4 — Honra e dinheiro no site:** o dinheiro já é lido; a honra exige um par.
