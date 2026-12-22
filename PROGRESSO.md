@@ -100,6 +100,31 @@ Sem chave, tudo além do cabeçalho fica `null`. Com a chave em `keys/rdr2_pc.ke
 | Idioma | catálogo por `id` estável; nomes em `data/i18n/<idioma>.json` |
 | Stack do site | FastAPI + HTML/JS/CSS sem framework, só em `127.0.0.1` |
 
+## Pistas para os grupos sem catálogo (2026-12-21)
+
+Levantadas na sessão 3, no save do dia 16, e ainda não usadas. Os scripts que as geraram ficam só localmente em `relatorios/scripts_nomes/` (ignorado). Eles cruzam strings do trainer, lidas em `"rb"` só em memória, e nomes por padrão com o joaat de todos os valores do save. `detalhe.txt` traz a lista de ícones por prefixo e as listas do compêndio.
+
+**Método que funcionou:** testar o joaat de nomes candidatos contra uma lista do save. Primeiro as strings do trainer; depois padrões como `MAP_<CATEGORIA>_<NN>` ou `cmpndm_<nome>`, com combinações de 1 a 3 palavras. É rápido: milhões de candidatos em menos de 1 minuto.
+
+**Ícones do mapa com nome** (lista de ativos e de inativos). Dos 1.690 ícones, ~280 têm nome; os outros ~1.400 continuam sem nome.
+
+| Prefixo | Ativos | Inativos | Grupo candidato do catálogo |
+|---|---|---|---|
+| `MAP_HIDEOUT_*` | 7 | 3 | `esconderijos_de_gangue` (o 100% pede 6) |
+| `MAP_SHACK_*` e `MAP_SPECIAL_SHACK_*` | 6 | 23 | `cabanas` |
+| `MAP_HOMESTEAD_*` | 11 | 2 | `pontos_de_interesse` |
+| `MAP_LANDMARK_*` e `MAP_SPECIAL_LANDMARK_*` | 19 | 37 | `pontos_de_interesse` |
+| `MAP_DISCOVERABLE_*` e `MAP_DISCOVERABLETEXT_*` | 7 | 57 | `pontos_de_interesse` |
+| `MAP_SETTLEMENT_*`, `MAP_EVENTAREA_*` | 6 | 6 | — |
+| `MAP_GRAVE_<nome>` (6 de 9 nomes) | 0 | 6 | `tumulos` (campo `tumulos`, HIPÓTESE) |
+
+**Cuidado com o significado de "ativo":** nas esculturas, ossos e apanhadores, ativo quer dizer coletado. Num esconderijo ou numa cabana, pode querer dizer só "revelado no mapa", e não "limpo" ou "visitado". Antes de usar, confira com o jogador (como na sessão 3) ou faça um par de saves.
+
+**O que não resolveu:**
+- **desafios e estatísticas:** a lista de 2.682 estatísticas e as listas vizinhas são chaveadas por hash, sem nomes conhecidos. Precisam de par;
+- **estranhos, missões, recompensas, encontros aleatórios, acampamento:** nenhuma lista óbvia apareceu. A seção `CODE` tem outras estruturas com nomes de missão e de personagens (cumprimentos do acampamento, ids de missão curtos), ainda não exploradas;
+- **15 peixes lendários do compêndio, 32 armas, 74 equipamentos, 4 gangues e 80 animais:** ainda sem nome.
+
 ## Roadmap
 
 - **Novos campos** (um par de saves cada): desafios, peixes lendários (confirmar no primeiro pescado), túmulos, gangues. Aparecem no site sem mudar a interface, só o catálogo e o exportador.
